@@ -20,19 +20,24 @@ jobs:
       - name: Check out source
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - name: Install XcodeGen
-        env:
-          XCODEGEN_VERSION: 2.49.1
+        run: brew install xcodegen
+      - name: Select newest installed stable Xcode
         run: |
-          curl --fail --location --retry 3 \
-            "https://github.com/yonaskolb/XcodeGen/releases/download/${XCODEGEN_VERSION}/xcodegen.zip" \
-            --output "$RUNNER_TEMP/xcodegen.zip"
-          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP/xcodegen"
-          executable=$(find "$RUNNER_TEMP/xcodegen" -type f -name xcodegen | head -n 1)
-          test -n "$executable"
-          chmod +x "$executable"
-          mkdir -p "$RUNNER_TEMP/bin"
-          cp "$executable" "$RUNNER_TEMP/bin/xcodegen"
-          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          candidate=$(python3 - <<'PY'
+          import glob
+          import re
+          candidates = []
+          for path in glob.glob('/Applications/Xcode_*.app'):
+              match = re.search(r'Xcode_([0-9]+(?:\.[0-9]+)*)\.app$', path)
+              if match:
+                  candidates.append((tuple(map(int, match[1].split('.'))), path))
+          if not candidates:
+              raise SystemExit('No stable Xcode installation found')
+          print(max(candidates)[1])
+          PY
+          )
+          sudo xcode-select --switch "$candidate/Contents/Developer"
+          xcodebuild -version
       - name: Build unsigned iPhone package
         run: bash scripts/build.sh
       - name: Install and launch on simulator
