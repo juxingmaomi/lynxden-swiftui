@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      simulator:
+        description: Also run the optional simulator startup check
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -50,6 +56,8 @@ jobs:
       - name: Build unsigned iPhone package
         run: bash scripts/build.sh
       - name: Install and launch on simulator
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.simulator }}
+        timeout-minutes: 8
         run: bash scripts/simulator-smoke.sh
       - name: Upload package and validation artifacts
         if: always()

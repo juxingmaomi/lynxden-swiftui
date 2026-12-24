@@ -10,7 +10,9 @@
 
 公开仓库的 GitHub Actions 使用标准 `macos-15-intel` 机器，运行 XcodeGen 生成工程，再通过 Xcode 构建。显式指定机器类型，避免默认标签切换。
 
-每次提交和手动运行都会生成未签名的 `LynxDenProbe.ipa`、模拟器启动检查截图及工具版本记录。IPA 必须在本地签名后才能安装。
+每次提交和手动运行都会生成未签名的 `LynxDenProbe.ipa` 和工具版本记录。IPA 必须在本地签名后才能安装。
+
+模拟器启动检查是手动运行时可选的检查，最多运行八分钟；成功时额外生成启动截图。首次测试中这一阶段长时间未完成，因此初始验证优先使用真实 iPhone。构建通过不代表模拟器或真机运行已经通过。
 
 本地 Mac 可以使用 `xcodegen generate` 生成工程，然后打开 `LynxDenProbe.xcodeproj`。最低部署版本是 iOS 17。
 
