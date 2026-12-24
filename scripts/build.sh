@@ -25,6 +25,10 @@ xcodebuild \
   }
 
 device_app=build/device/Build/Products/Release-iphoneos/LynxDenProbe.app
+# Reserve a valid signature container for the local Linux signing tool.
+# This ad-hoc signature contains no developer credentials or provisioning profile.
+/usr/bin/codesign --force --sign - "$device_app"
+/usr/bin/codesign --verify --strict "$device_app"
 mkdir -p build/package/Payload
 ditto "$device_app" build/package/Payload/LynxDenProbe.app
 (
