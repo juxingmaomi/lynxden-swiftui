@@ -20,7 +20,16 @@ jobs:
       - name: Check out source
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - name: Install XcodeGen
-        run: brew install xcodegen
+        env:
+          XCODEGEN_VERSION: 2.49.1
+        run: |
+          curl --fail --location --retry 3 \
+            "https://github.com/yonaskolb/XcodeGen/releases/download/${XCODEGEN_VERSION}/xcodegen.zip" \
+            --output "$RUNNER_TEMP/xcodegen.zip"
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP/xcodegen-release"
+          mkdir -p "$RUNNER_TEMP/xcodegen-install"
+          bash "$RUNNER_TEMP/xcodegen-release/xcodegen/install.sh" "$RUNNER_TEMP/xcodegen-install"
+          echo "$RUNNER_TEMP/xcodegen-install/bin" >> "$GITHUB_PATH"
       - name: Select newest installed stable Xcode
         run: |
           candidate=$(python3 - <<'PY'
