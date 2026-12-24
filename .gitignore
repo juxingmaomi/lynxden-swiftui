@@ -1,0 +1,12 @@
+.DS_Store
+build/
+*.xcodeproj/
+*.xcworkspace/
+*.ipa
+*.xcresult/
+*.mobileprovision
+*.p12
+*.pem
+.env
+.env.*
+xcuserdata/

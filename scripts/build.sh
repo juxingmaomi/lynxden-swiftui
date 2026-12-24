@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+mkdir -p build/artifacts
+{
+  sw_vers
+  xcodebuild -version
+  xcodebuild -showsdks
+  xcodegen --version
+} > build/artifacts/toolchain.txt
+
+xcodegen generate
+
+xcodebuild \
+  -project LynxDenProbe.xcodeproj \
+  -scheme LynxDenProbe \
+  -configuration Release \
+  -sdk iphoneos \
+  -destination 'generic/platform=iOS' \
+  -derivedDataPath build/device \
+  CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+  build > build/artifacts/device-build.log 2>&1 || {
+    tail -n 100 build/artifacts/device-build.log
+    exit 1
+  }
+
+device_app=build/device/Build/Products/Release-iphoneos/LynxDenProbe.app
+mkdir -p build/package/Payload
+ditto "$device_app" build/package/Payload/LynxDenProbe.app
+(
+  cd build/package
+  /usr/bin/zip -q -r ../artifacts/LynxDenProbe.ipa Payload
+)
+
+/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$device_app/Info.plist"
+file "$device_app/LynxDenProbe"

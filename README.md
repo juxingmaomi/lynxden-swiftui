@@ -1,0 +1,25 @@
+# LynxDen SwiftUI
+
+独立的原生 iPhone 客户端试验工程。保留现有 LynxDen 后端、数据和 PWA。
+
+第一阶段验证：GitHub 云端 Xcode 构建 → Windows 本地免费签名 → iPhone 运行。
+
+当前页面只使用虚构状态，可点击按钮验证界面响应；不连接后端，不读取健康数据。
+
+## 构建
+
+公开仓库的 GitHub Actions 使用标准 `macos-15` 机器，运行 XcodeGen 生成工程，再通过 Xcode 构建。
+
+每次提交和手动运行都会生成未签名的 `LynxDenProbe.ipa`、模拟器启动检查截图及工具版本记录。IPA 必须在本地签名后才能安装。
+
+本地 Mac 可以使用 `xcodegen generate` 生成工程，然后打开 `LynxDenProbe.xcodeproj`。最低部署版本是 iOS 17。
+
+## 文件职责
+
+- `Sources/App/`：App 入口。
+- `Sources/Features/Probe/`：独立的构建与交互试验页面。
+- `Sources/Core/`：共享的构建信息。
+- `project.yml`：Xcode 工程配置。
+- `scripts/`：构建和模拟器启动检查。
+
+初始包标识为 `dev.weiwei.lynxdenprobe`。在确认手机现有测试 App 的处理方式前，不覆盖或卸载任何 App。
