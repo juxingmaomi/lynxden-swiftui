@@ -8,7 +8,7 @@
 
 ## 构建
 
-公开仓库的 GitHub Actions 使用标准 `macos-15` 机器，运行 XcodeGen 生成工程，再通过 Xcode 构建。
+公开仓库的 GitHub Actions 使用标准 `macos-15-intel` 机器，运行 XcodeGen 生成工程，再通过 Xcode 构建。显式指定机器类型，避免默认标签切换。
 
 每次提交和手动运行都会生成未签名的 `LynxDenProbe.ipa`、模拟器启动检查截图及工具版本记录。IPA 必须在本地签名后才能安装。
 
