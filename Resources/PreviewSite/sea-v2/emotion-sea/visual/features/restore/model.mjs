@@ -1,0 +1,2 @@
+export const sampleBackup={format:'xk-chat-backup',backupVersion:2,createdAt:'2026-12-17T06:37:00.000Z',chat:{turns:[{id:'synthetic-restore-turn'}],summaries:[]}};
+export function previewBackup(text){const value=JSON.parse(text);if(value.format!=='xk-chat-backup'||![1,2].includes(value.backupVersion)||!Array.isArray(value.chat?.turns))throw Error('请选择本项目格式的合成聊天备份。');return {turns:value.chat.turns.length,summaries:value.chat.summaries?.length??0,version:value.backupVersion};}

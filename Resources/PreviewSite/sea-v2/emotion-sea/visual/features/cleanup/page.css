@@ -1,0 +1,25 @@
+html[data-sea-v2] [data-feature=cleanup]{--feature-card:#f4f2ec;--feature-hair:#ddd9cd;font-size:16px}
+html[data-sea-v2][data-theme=harbor] [data-feature=cleanup]{--feature-card:#1e2d40;--feature-hair:#35485e}
+html[data-sea-v2] [data-feature=cleanup] .sf-card{background:var(--feature-card)}
+html[data-sea-v2][data-device=phone] [data-feature=cleanup]{--feature-card:rgba(255,254,251,.56);font:16px/1.7 var(--sv-sans)}
+html[data-sea-v2][data-device=phone][data-theme=harbor] [data-feature=cleanup]{--feature-card:rgba(14,30,46,.54)}
+html[data-sea-v2][data-device=phone] [data-feature=cleanup] .sf-check{font:14px/1.55 var(--sv-sans)}
+html[data-sea-v2][data-device=phone] [data-feature=cleanup] button{font-family:var(--sv-sans)}
+html[data-sea-v2][data-device=phone] [data-feature=cleanup] .sf-field :is(input,select,textarea){font:14px/1.7 var(--sv-sans)}
+html[data-sea-v2] [data-feature=cleanup] .cleanup-options{display:grid;gap:8px;margin:14px 0}
+html[data-sea-v2] [data-feature=cleanup] .cleanup-row{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:stretch;gap:2px}
+html[data-sea-v2] [data-feature=cleanup] button.cleanup-choice{display:flex;align-items:center;justify-content:space-between;text-align:left;min-width:0;width:100%;padding:12px 14px;border-left:4px solid #e4a54f;border-radius:4px;background:var(--feature-card)}
+html[data-sea-v2] [data-feature=cleanup] .cleanup-options section:first-child .cleanup-choice{border-left-color:transparent}
+html[data-sea-v2] [data-feature=cleanup] .cleanup-choice[aria-pressed=true]{background:var(--sv-amber-soft);border-color:var(--sv-amber-edge)}
+html[data-sea-v2] [data-feature=cleanup] .cleanup-main{display:flex;flex-direction:column;gap:6px;font-size:13px}
+html[data-sea-v2] [data-feature=cleanup] .cleanup-events{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+html[data-sea-v2] [data-feature=cleanup] .cleanup-event{padding:2px 7px;border-radius:12px;background:#7496e826;color:#668dc5;font:11px/1.5 var(--sv-sans)}
+html[data-sea-v2] [data-feature=cleanup] .cleanup-events small{font-size:11px;color:var(--sv-amber)}
+html[data-sea-v2] [data-feature=cleanup] .cleanup-check{visibility:hidden;padding-left:8px;color:var(--sv-amber)}
+html[data-sea-v2] [data-feature=cleanup] .cleanup-choice[aria-pressed=true] .cleanup-check{visibility:visible}
+html[data-sea-v2] [data-feature=cleanup] button.cleanup-expand{padding:0;min-width:44px;display:grid;place-items:center;border-radius:4px}
+html[data-sea-v2] [data-feature=cleanup] .cleanup-original{padding:12px 14px;border-left:2px solid var(--sv-hair);font-size:12px}
+html[data-sea-v2] [data-feature=cleanup] .cleanup-original pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.8 var(--sv-serif);max-height:50dvh;overflow:auto}
+html[data-sea-v2] [data-feature=cleanup] .cleanup-selection{font-size:12px;color:var(--sv-soft)}
+html[data-sea-v2] [data-feature=cleanup] .cleanup-warning{padding:12px;border:1px solid var(--sv-amber-edge);border-radius:10px;color:var(--sv-amber);font-size:12px}
+html[data-sea-v2][data-device=phone] [data-feature=cleanup] :is(button.cleanup-choice,button.cleanup-expand){border-radius:16px;background:var(--feature-card);backdrop-filter:var(--sv-card-blur)}

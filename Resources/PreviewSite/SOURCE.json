@@ -1,0 +1,2433 @@
+{
+  "purpose": "Offline UI preview; no production data or backend connection",
+  "source": "Reviewed deployed sea-v2-assets snapshot on 2026-12-25",
+  "original_files": [
+    {
+      "file": "core/feature-identity.mjs",
+      "sha256": "cb07f18e3cc2e5995e86e987e2afb2f28d0ad38e3588178df324fbd3253ed715",
+      "bytes": 472
+    },
+    {
+      "file": "core/page.mjs",
+      "sha256": "a09f26e246375f982716617692fb256069d347966a85705618bd7434368c2d68",
+      "bytes": 772
+    },
+    {
+      "file": "core/reading.mjs",
+      "sha256": "e47e46d22c385346ba802276cbfa5a029973e96bf213dbd5e4f2284c6d4d1b44",
+      "bytes": 3348
+    },
+    {
+      "file": "core/request-id.mjs",
+      "sha256": "e601e3c6c4ded9c53d1713752d0dc9ad48651959853c9d1ec6fc732162f58946",
+      "bytes": 449
+    },
+    {
+      "file": "core/transport/chat.mjs",
+      "sha256": "fcde279f79110b3ee21bf8e585bb627224bd47ee7d0fd6ff9341799ddabd24d3",
+      "bytes": 5527
+    },
+    {
+      "file": "core/transport/cleanup.mjs",
+      "sha256": "538e2bd15e4045e20f397fadeb6475f6e160339900149a63f366b5f2ce5309ed",
+      "bytes": 1305
+    },
+    {
+      "file": "core/transport/codex-auth.mjs",
+      "sha256": "f06c4d433dece7ae50fed29a2372bdb208c1ba87ffa89b884cce95d7d8a7136c",
+      "bytes": 1639
+    },
+    {
+      "file": "core/transport/edit.mjs",
+      "sha256": "de23ca1d3755d9eddb5d0a063de9a867739d18b1ce90aa7b366558d907158e7f",
+      "bytes": 4225
+    },
+    {
+      "file": "core/transport/features.mjs",
+      "sha256": "cc3e0de36758c7ffbe575dcb206f50ef8553571e8d990d7a80f4d5352400a91a",
+      "bytes": 10205
+    },
+    {
+      "file": "core/transport/full-restore.mjs",
+      "sha256": "8a33d374b52aca39508746bf596c4efda92820b4592b51a756b030cf9855f23c",
+      "bytes": 2708
+    },
+    {
+      "file": "core/transport/generation-port.mjs",
+      "sha256": "1a1f538c2763f1205eaf178e40520c33222128650ff78716ad79b69e46c04d10",
+      "bytes": 5267
+    },
+    {
+      "file": "core/transport/generation.mjs",
+      "sha256": "29e917f257f338aa4324d72f70c404c076f79a7072525635c531391a5e45d79c",
+      "bytes": 1086
+    },
+    {
+      "file": "core/transport/history.mjs",
+      "sha256": "c415e846b05367e9e234c5ac196d062997a0fc803da2bea8dff1c21580cd74b8",
+      "bytes": 1228
+    },
+    {
+      "file": "core/transport/illustration.mjs",
+      "sha256": "526c56d8ae5f78a794984edc6cf3d72ed72129a44a36f654993d6fa0076c9852",
+      "bytes": 1240
+    },
+    {
+      "file": "core/transport/message-actions.mjs",
+      "sha256": "a257578bb7971e0eaff021216967a1c7d377d36d36270819fb7167829fdc2205",
+      "bytes": 4911
+    },
+    {
+      "file": "core/transport/message-media.mjs",
+      "sha256": "9d4c49aeab32dddd3c8b1968f1e3e9df573f52924dff92e91f80c9f3279ea161",
+      "bytes": 4487
+    },
+    {
+      "file": "core/transport/phone.mjs",
+      "sha256": "5e0456782331fcbbbe2a57276621934412db564f1601348aeac6ee53ce30bf0b",
+      "bytes": 4478
+    },
+    {
+      "file": "core/transport/proactive-actions.mjs",
+      "sha256": "464b23af3f1229d0b0e4f4dce7210ce7a6e77d475cc6e75710f0e74770cad175",
+      "bytes": 2872
+    },
+    {
+      "file": "core/transport/read-source.mjs",
+      "sha256": "48982e55d67d214fde5f92992ff0b882b6a61e93e5f64e810b9c22c918f9059b",
+      "bytes": 2526
+    },
+    {
+      "file": "core/transport/reply-stream.mjs",
+      "sha256": "15c2c0e626615957601f5cddcde308884a856e25ecfcfd1ee1d6451fb8fa7fa7",
+      "bytes": 2227
+    },
+    {
+      "file": "core/transport/shared-draft.mjs",
+      "sha256": "dff94fb7a82392972cfbce2b804dea23c6be78b195de274142edd47f5cd204bd",
+      "bytes": 1846
+    },
+    {
+      "file": "core/transport/timeline.mjs",
+      "sha256": "64ab100296c477ec9c493a758287ff74d75c06604298b5080f35a993f232d54a",
+      "bytes": 2102
+    },
+    {
+      "file": "core/transport/tool-reference.mjs",
+      "sha256": "b7025dc64fe86683d272daaf7417e9986b63d3749d075f26a1e3a730e9b90b19",
+      "bytes": 1206
+    },
+    {
+      "file": "core/transport/voice.mjs",
+      "sha256": "f4f4ce366aa4d9ad929451cee5a52f68c03eff0672134fb8827ae72c9dcc337f",
+      "bytes": 2030
+    },
+    {
+      "file": "core/transport/work.mjs",
+      "sha256": "32d661b43ab2f95e480fbd10ccc2f53b4bce94a319a3d3df9cf787bdeb189ac2",
+      "bytes": 4712
+    },
+    {
+      "file": "emotion-sea/assets/avatar-sea.png",
+      "sha256": "8967f777683c1fddcab13774db26680ae40975f5e19a1b6d73f233a4fe4afcf0",
+      "bytes": 7591
+    },
+    {
+      "file": "emotion-sea/assets/boat.png",
+      "sha256": "a1498769b46719749e9090d77a05374bb982b78b31dc71d62e7edcb7ff821a84",
+      "bytes": 68157
+    },
+    {
+      "file": "emotion-sea/assets/coast-day.png",
+      "sha256": "fbdc4dd76a28f5336b196740876e850f878411a1ef378d639482e812b9aa862a",
+      "bytes": 2309103
+    },
+    {
+      "file": "emotion-sea/assets/coast-night.png",
+      "sha256": "5e08565d4dec4fa89baaa71f63fbfa7577c2ff5f4114d39c963650b29a9e466d",
+      "bytes": 2319950
+    },
+    {
+      "file": "emotion-sea/assets/coast.jpg",
+      "sha256": "178f1dd1dfaf2c1bc7f4d98f978b3ddee08f8f348dd1daaff30c507186903950",
+      "bytes": 297165
+    },
+    {
+      "file": "emotion-sea/assets/desktop-bay-day.webp",
+      "sha256": "fd9722369502482530c1f1aa90be8a7f3c64a18a8089ab750c8c6b778a55c58b",
+      "bytes": 150296
+    },
+    {
+      "file": "emotion-sea/assets/desktop-bay-night.webp",
+      "sha256": "058fb80f82993d3185ff55bfdb3f9a2d3e16e08a5da15bbf5f5023dd615c3bcd",
+      "bytes": 139320
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/0.woff2",
+      "sha256": "d60a324910e5e18e7ab4f3dc3f69d7bd8f3638035aff128f71c3b28c25066a63",
+      "bytes": 55192
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/1.woff2",
+      "sha256": "4ab341c30a59fceda3f6bfbeb92a6d36850c37c03efb6b1e9bfb75ccaf42789f",
+      "bytes": 5336
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/10.woff2",
+      "sha256": "d6cc4dffdca68e27bad68cebe6f156c2279a34a0a15dd1c005381feb872fbc72",
+      "bytes": 56560
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/100.woff2",
+      "sha256": "949e05c7753d8e0621304d84f6ad4adfc8f54c895d725fa7cc53e94890d04f04",
+      "bytes": 55928
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/101.woff2",
+      "sha256": "063dc3ac314af527feda77a090c03b712bc490fecce68df7944fe51057109acb",
+      "bytes": 57120
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/102.woff2",
+      "sha256": "ce3260419e65e635192b1ee16421dc57ac97f82d02deeab8f229a4b5bb9ad985",
+      "bytes": 56056
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/103.woff2",
+      "sha256": "8148823093d59dc8e9fc42d5c9694434f71c8957bdb1f34f943b93311a91d5d4",
+      "bytes": 51736
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/104.woff2",
+      "sha256": "a52e00ede92fa989ac1094c3ed89a5d24ae973f9213ff823fd78f4e430a3627b",
+      "bytes": 52316
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/105.woff2",
+      "sha256": "923b3af4bf941c9febe1eb45f0af0135734e645bea8291ed74de5b746fcd42a9",
+      "bytes": 50056
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/106.woff2",
+      "sha256": "cc84353ebae501c514a39721aeee4358c3e0ad2c8ea5480bbb6686bc47ee7736",
+      "bytes": 50340
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/107.woff2",
+      "sha256": "bcc46214fbc7741f150c3fcbb8f9fce140a12044071a0daef0dbf15f1dafef19",
+      "bytes": 51412
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/108.woff2",
+      "sha256": "e176e6ec700e7a876954d492ce5e18d38b0b7802357cf386b3e54e91d7af14f0",
+      "bytes": 64868
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/109.woff2",
+      "sha256": "46310219a68c1e3b232dc4e7bccd2e64f35634acab061003624dcf3cf859f4bb",
+      "bytes": 59988
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/11.woff2",
+      "sha256": "c77354de755c94a8333b4ebfd2497c49b1212a99c8d72957cf0cc721de985786",
+      "bytes": 56920
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/110.woff2",
+      "sha256": "60b60e76330bdd38b221601809182cf02cf4bc3ae3aa3dd9b7fa5643ad4d9de2",
+      "bytes": 57052
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/111.woff2",
+      "sha256": "a4bd60fb28a4974b921aafa2165cd485315515213434d0edcaf2765f36a52a44",
+      "bytes": 57668
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/112.woff2",
+      "sha256": "c926195fdd87afd78bf5bb4f400a7c4cb187f10884d1dd63db1e118b27f5fadd",
+      "bytes": 54772
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/113.woff2",
+      "sha256": "10af72da36ee8dbd7f2fa09022f67858e958a9855a49c9902ac89df3ee5d8abc",
+      "bytes": 57376
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/114.woff2",
+      "sha256": "8f6d729ba030a0d45f3cd8d0d9ac38f55d2e9b57d7719819d253eacac22aaf24",
+      "bytes": 50412
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/115.woff2",
+      "sha256": "4bfcce34d426c1dcb87683070351b4cbdcdf52ffa1127dfad1c48883889ec505",
+      "bytes": 52288
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/116.woff2",
+      "sha256": "df04ef6ce5fea03e0b51b3e6cc987488dcb3438f3fdec022bebe2bce3d86b4aa",
+      "bytes": 48628
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/117.woff2",
+      "sha256": "46cba36bc7d0b53f029b72880d92d9a5f80c0baa951a70d4724e8c5fe2d0c81e",
+      "bytes": 50324
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/118.woff2",
+      "sha256": "ca9328c4de32a9228c0a00a12f698bcfb60b691a91ee56fc399d8332d62d8018",
+      "bytes": 49040
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/119.woff2",
+      "sha256": "741c5f127b371317e9e34fb5c07ea89a6963e4991459d0b5a2b304897944f2ea",
+      "bytes": 54300
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/12.woff2",
+      "sha256": "1f232c5c599be1db76fcf435c9af1b72514f269ab86a6ff6c65a365803ca21bf",
+      "bytes": 57268
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/120.woff2",
+      "sha256": "7abae09ba425a599efa9fc45e1e027db5ed638d7ba6c258725648c2222da4bfb",
+      "bytes": 50356
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/121.woff2",
+      "sha256": "e1ee6a4beb35accc68d05fd0a21e59bcd49df819ecfe61d124eb0195112ef55e",
+      "bytes": 48164
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/122.woff2",
+      "sha256": "57b191f4dda8d4cacd4612b2236afa53adcf939f9896dfd197ecb0b7463518b7",
+      "bytes": 48704
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/123.woff2",
+      "sha256": "1132185689562a5d30f8af895e640cbcaf75e7c6998a32264102e76aa8a53738",
+      "bytes": 51732
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/124.woff2",
+      "sha256": "93c148e3399963632fe4ab461b7fd52854081c0e155edfaad64b62e7c1afc3e3",
+      "bytes": 48820
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/125.woff2",
+      "sha256": "da8b35dd2d32c347f515be60deeb1a70cf73ec7e8e827b1676bdacad5e72a086",
+      "bytes": 51380
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/126.woff2",
+      "sha256": "e39aada9e4636d00e975e9ee321666f7e9b971682037c37e1e22ba3dfd18d091",
+      "bytes": 49256
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/127.woff2",
+      "sha256": "c4a07a6ba4c464f10f3a1375c151d29873c7076a3d6f36256da5a8de17810760",
+      "bytes": 49108
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/128.woff2",
+      "sha256": "45f32c9b727bf737f0961a38957d3462a0fba247b32520a6f7e6f81389ee4d80",
+      "bytes": 50512
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/129.woff2",
+      "sha256": "7b6ca21a06bdf3ee465b9f5b77bcb761db0d6fd18d7b78778d5a53c7e6157634",
+      "bytes": 49028
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/13.woff2",
+      "sha256": "a40e77ff3509206f01c4a72f6e7e119a36c6ee6b101ffc3be916046e5cc3a236",
+      "bytes": 57604
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/130.woff2",
+      "sha256": "f2b48c844be86f50550f44521da68f5862a46d397eb22a1e44b780d1bf8aece3",
+      "bytes": 49536
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/131.woff2",
+      "sha256": "15601d08fede1061c194f4fc8f23df81c3d40a136c023fa18220ab1698058e16",
+      "bytes": 48492
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/132.woff2",
+      "sha256": "fd9c0d1b369ce0b0af3f26471d7be566f3a82d1a2244f9b3adbbc04088ad7df8",
+      "bytes": 43212
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/133.woff2",
+      "sha256": "eafee93b9d603c4122f242fd0bcf248eda469bb133111be8ccbf7497aeebfcb7",
+      "bytes": 51512
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/134.woff2",
+      "sha256": "dded6cae083235436e4219e6bc8934f0b96c9ffb01272b6ae87cd5439631130e",
+      "bytes": 48040
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/135.woff2",
+      "sha256": "be8958ee657088b5d575a7a8c222e414dd3604e6e7cfcfa1888bdbba82bd5c20",
+      "bytes": 45620
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/136.woff2",
+      "sha256": "cf2118d61ca727db7329b2b39f6bb15f3f488dccc842f914550008245d798099",
+      "bytes": 51200
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/137.woff2",
+      "sha256": "f55c5140e9d0560cd78d89c7cf3b0254c3151bcf89d959d4d7989bc1558a8712",
+      "bytes": 49292
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/138.woff2",
+      "sha256": "daf68e2d57d1f4437c477fbab25d3b4f87bfeea34469f1e22bc08f891249241a",
+      "bytes": 46540
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/139.woff2",
+      "sha256": "3f6ec05e96c799ed6ea5d35296cb84d40d7efd9636a8a0a21486378af9b034f1",
+      "bytes": 49048
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/14.woff2",
+      "sha256": "c2952e9810f3efd25da11d6c16eaa0707b3fe108714eef15f9e067ae12ed9aa7",
+      "bytes": 56180
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/140.woff2",
+      "sha256": "26284a144b8854376e42433e92852589e9b9cb901c02b58f21e0e0047bd68668",
+      "bytes": 49364
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/141.woff2",
+      "sha256": "24984b9462d15253dc21b7741614ede68c11a8fae84d16728d687b6b2bbf7e87",
+      "bytes": 51592
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/142.woff2",
+      "sha256": "de3ebf09a2c983301013804c6db80e9ffb891e81e5c53f5713498727f1a31efe",
+      "bytes": 46296
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/143.woff2",
+      "sha256": "006446083001ac28cdccbb770f323516ba560c281b78be4cc46cc422b2418ddf",
+      "bytes": 49820
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/144.woff2",
+      "sha256": "353143b106ca9975d09fede4b3c65959579f46b47bb08c56d95dea8686015eab",
+      "bytes": 46476
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/145.woff2",
+      "sha256": "f27042810377f0e0557164a396e36a81c8fc87bf9d2e8d9e9a14c50b4f00a412",
+      "bytes": 49600
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/146.woff2",
+      "sha256": "b0e9616859b6eaaa4b2977b07e58ad2c2165ad685d558236f8b4742e31d5d51e",
+      "bytes": 42384
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/147.woff2",
+      "sha256": "079e2d55c0588047e69332979eccc4dfc8a5bcc656cd68fc13ad94752571c2db",
+      "bytes": 45460
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/148.woff2",
+      "sha256": "23712b2908d61bcec135357d4b9c897f8c2bda716ce3254a5b299e459e98978d",
+      "bytes": 41832
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/149.woff2",
+      "sha256": "05499f1e965fcbaf22bb84beaeb55e25fd4a3cf0e2cd872462e8f825d0f44735",
+      "bytes": 48408
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/15.woff2",
+      "sha256": "c6d3ee71cb2460b5fb58800e77551981696ef5986a8f7e3e0768a140145ff64a",
+      "bytes": 56548
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/150.woff2",
+      "sha256": "a5abd686b1030f1756dddab49145f1c775edab672abcdbb855a90ff1fc34810b",
+      "bytes": 47088
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/151.woff2",
+      "sha256": "1f4573fd0a9781addb5dc4085cd517db002658c4a6e9f98453e33f498122d3fd",
+      "bytes": 56768
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/152.woff2",
+      "sha256": "07310b2a9bccc511e065f085986961e7584e7d1d092309a5806db27d5cde0216",
+      "bytes": 75212
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/153.woff2",
+      "sha256": "770c42172207f4fbc26194bdbab6c1deda8246def3d07b9596cf736d258955c3",
+      "bytes": 7056
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/16.woff2",
+      "sha256": "4b12ad435ebd3ae86fa6cc7da9c9f35a1c6f7334d09e38cce3e3e9a93a1dbc5d",
+      "bytes": 57236
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/17.woff2",
+      "sha256": "fd3c6eba2672f6698af01e93143e542e4d5605ea5895c2ec3291c08249082c60",
+      "bytes": 57392
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/18.woff2",
+      "sha256": "7e04b652ecadfbd5a53b493c72d5cc42cc04e22d55739e5090987d554ae968b2",
+      "bytes": 56756
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/19.woff2",
+      "sha256": "2c99c89ee97bd9fb3388792ad63e4ba479be176440f0d5366fed4967775fa45f",
+      "bytes": 57092
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/2.woff2",
+      "sha256": "2884958999634ad431ea414344353f033ad5ef28e819e044f37546b8963bf711",
+      "bytes": 6748
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/20.woff2",
+      "sha256": "8c1d73ec6b12a5e5e2ab88bcb483fff78cdac9b6ff68741a12521de2f5779d8d",
+      "bytes": 57368
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/21.woff2",
+      "sha256": "5e3b2643308b6969f9dd4ec28351fd9105fa59b1cf315ce2a6196c9620a4fc27",
+      "bytes": 29888
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/22.woff2",
+      "sha256": "b78dc13c55d6d8461b1a355463cc63ac0e7198c462e0659885078be30577b57f",
+      "bytes": 57312
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/23.woff2",
+      "sha256": "ee0dabde2a9060977aa84c05a2df550b8249518c973174b1cd81f37f9b961c00",
+      "bytes": 58104
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/24.woff2",
+      "sha256": "cb5ab2a8c262cdf0f1277ce849e5bbdebc676f5983d012912d5df0c59fc72eba",
+      "bytes": 57152
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/25.woff2",
+      "sha256": "dcce33141dd6da7e2cb92c968029aeb814b241dfb9122455af52b7a1ea576320",
+      "bytes": 59312
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/26.woff2",
+      "sha256": "74b3b6ca86a6dac8492d3f64bd97eff0bd716ea0dcdf9f20f33166e35b7a4943",
+      "bytes": 58724
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/27.woff2",
+      "sha256": "34cd447d61873523bc2c4d24326b672e7654fea9b0cc7a7d8f5fea529bfdf285",
+      "bytes": 57604
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/28.woff2",
+      "sha256": "095b533f98cfe6f492c212ea2146cdfb7bf84dbad35129f395ab34b4e258e73d",
+      "bytes": 58960
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/29.woff2",
+      "sha256": "97d955b3024a2a5d45c862dc8ceac4fe9ae1e2a57e5399c7bba9bcce6e32dc95",
+      "bytes": 57964
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/3.woff2",
+      "sha256": "1197c5138e29734d39ef25f15ca339a14eea6a8b8f69d974b9feac6028ec4813",
+      "bytes": 60116
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/30.woff2",
+      "sha256": "1f11e996ae64e2c3c34462b3a4de15f0db0ac41cb7e7f67d34d82b481affa1ae",
+      "bytes": 59028
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/31.woff2",
+      "sha256": "78c9c223cad995a803d9062dfad4e38af2c21569312a00d6599862fac29ee7b0",
+      "bytes": 59496
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/32.woff2",
+      "sha256": "9617c3ddf11e2a4a232c2909bea99da854d3db1d28b783e35b8dc3eefd2d4b98",
+      "bytes": 37672
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/33.woff2",
+      "sha256": "8efcc315104bc6e7a63266d7a39905a9c74591a587bf8e756fb61595dac83cfa",
+      "bytes": 56192
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/34.woff2",
+      "sha256": "cb45e099f0cafcbc17a9d62f961cca08f034124a2764d51f0553bad430b5d5cc",
+      "bytes": 56292
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/35.woff2",
+      "sha256": "4a6ac25fc05b29c780cd058ad0a395bffeac2f266b5640f35df62583f6130c75",
+      "bytes": 55412
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/36.woff2",
+      "sha256": "9d5e0699131a7b62b9f070f3cd569ecb5cb8d8c964bf898029cf35b1c8c15a9c",
+      "bytes": 55056
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/37.woff2",
+      "sha256": "ddeb33b98b4e87e80a507191f833d1f9aec9766929679e4e857a08c8fdc6defb",
+      "bytes": 56356
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/38.woff2",
+      "sha256": "669de8e167999ae60f12f0ee3be712791e462ce12736f85bbc3ede545060aeeb",
+      "bytes": 56084
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/39.woff2",
+      "sha256": "7667a915d84ae8dd3ad77ecb667feca9b0380dc31d32935d4090176fa91c2b0e",
+      "bytes": 55704
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/4.woff2",
+      "sha256": "aea44bf4bfb8db4a8f6f04844d051f75c2c86a8a69ae4434034e35befe1b0277",
+      "bytes": 56168
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/40.woff2",
+      "sha256": "3688ce08c17ff477c7d8c39cb41bc885ad9f9ebbd8ffddefd3f3db1fa6189b26",
+      "bytes": 54120
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/41.woff2",
+      "sha256": "7297da666d4251da4e39c50d1cd7452cba1e143eebe22f5e48e062dec724595b",
+      "bytes": 54348
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/42.woff2",
+      "sha256": "d1b67b6bf0a47b37d2da674f1296c65ad8ca94a15f569447fd73c396eb02753c",
+      "bytes": 53844
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/43.woff2",
+      "sha256": "ebef8d8f598a2b5737f1c8fdcaf095bde81037b3a931275691f0116e9104676f",
+      "bytes": 53620
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/44.woff2",
+      "sha256": "f51dc602249840d197c84914795953c2eedc032349855a2bdbe1c19d7edf370e",
+      "bytes": 53116
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/45.woff2",
+      "sha256": "2351b6585e89d28637901a1e91520dd39f1bda28334478b001efc8941482271e",
+      "bytes": 53632
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/46.woff2",
+      "sha256": "412e804654c69e8ef0db752d6953df969ef4e8364dbcef064de060e9d8c48a35",
+      "bytes": 53156
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/47.woff2",
+      "sha256": "32bb8169269dfcefa85893268b9a857e8500bb265dc3fe9296087a0f7b5fcbdf",
+      "bytes": 50012
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/48.woff2",
+      "sha256": "cbaee148c6cd2353c293d37b5b71246b6ef504b7f2746c630465cf1d199860a3",
+      "bytes": 110272
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/49.woff2",
+      "sha256": "e734b6fb7d9ca14d9806ab44adb4d9954ca29316846e8dffae95c8448c67367f",
+      "bytes": 57952
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/5.woff2",
+      "sha256": "35386ea577eb5dd114b24fa3a1cf372909ea65561a52f00f1f07d25e36f6eb85",
+      "bytes": 56008
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/50.woff2",
+      "sha256": "5c0fadedfb74b585dd09487748616c5f2d8a544b38d61cf3c489d93c0d51afaa",
+      "bytes": 66576
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/51.woff2",
+      "sha256": "3d438dfa4c7b8a94357196197d388521dd8358da10c4037c4f09c40bb94cbb15",
+      "bytes": 26700
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/52.woff2",
+      "sha256": "8202d182455e17339c2b7a135bcb81b0b4a31a6c5e7cdeb7f1c0cac1619f652c",
+      "bytes": 57744
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/53.woff2",
+      "sha256": "0bac3db6defe14c1efc75c972096c0142fe029282884ae3860470f53a65ad0cb",
+      "bytes": 57392
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/54.woff2",
+      "sha256": "d4aeee613158d202c8fdb82323771fe0b3fd846562275e84c68181bcff9949ac",
+      "bytes": 56400
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/55.woff2",
+      "sha256": "5352a3fe1ebcd5dc451b9c11c27733832a6f1d1ca22f8b8d413558079d3fe8c6",
+      "bytes": 59140
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/56.woff2",
+      "sha256": "84fbecfe910c40537312c34bc05718a8f3fe8e0ba1e428d78e0be70f617f655f",
+      "bytes": 53028
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/57.woff2",
+      "sha256": "0146e503c46d67114fdb78b5c8f537b1098e8f4ff61d208624a194546d27ff0b",
+      "bytes": 56336
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/58.woff2",
+      "sha256": "fd8a1fa5b8d6f4f08f3eddb61439342ef9f00d3dad0c97152f753f993edf2e3a",
+      "bytes": 58272
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/59.woff2",
+      "sha256": "fc3ddd49cfeb385d70e0a09a1aee258da20ed46a752a5ad8051da97afccc966f",
+      "bytes": 54716
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/6.woff2",
+      "sha256": "81c9f5db15b0541ba10d85852c9389ccbc8476f190d58dc8c3b1467e7edf2529",
+      "bytes": 55424
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/60.woff2",
+      "sha256": "f3d8ecf1fd79d78841c938fa167052b02c0caad798eba965ec518dc1b9b05eff",
+      "bytes": 51296
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/61.woff2",
+      "sha256": "98cd3a8df672e7c5c2f8a2f954086d75d8d10cec052ca3ea4b8534b9cb9c9086",
+      "bytes": 53080
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/62.woff2",
+      "sha256": "589bf0c76c85710a52632f8d28efd0c9d630b040f7a0960dd47f7da60e8e533e",
+      "bytes": 62132
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/63.woff2",
+      "sha256": "1ac0e1dda9b4763d11b96cb9571a336b60317ca3493ae1077782d76d2c22ee1f",
+      "bytes": 59628
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/64.woff2",
+      "sha256": "550a9ddfcc3bc6bfdf76c97e5628aff016bf7023d8fc8b1fd5176c829da51285",
+      "bytes": 57400
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/65.woff2",
+      "sha256": "ed62ef25b8dd530283e359e1883170ef6e5a4a4c353998cba7f228aa59ae2eff",
+      "bytes": 51344
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/66.woff2",
+      "sha256": "711a6b64ae5adeb8daf4a97657d1e219ec5c35fda0233899959d30165e974e5d",
+      "bytes": 49820
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/67.woff2",
+      "sha256": "3ff5989921ca17e997d513dc1259defc95306decb308c0e482092096e66e39fe",
+      "bytes": 49476
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/68.woff2",
+      "sha256": "bf6104d8508fdcd05c3ac03b77b0e5286ad24c897720f94a7785bf299ec633f5",
+      "bytes": 52972
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/69.woff2",
+      "sha256": "c277222e752dccebbbd123caee205e6dd40307acba53ba8bc7adda2091bed535",
+      "bytes": 51100
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/7.woff2",
+      "sha256": "0f44a3ee91701201d600c3d09ce8ba427ed7785b5e4ab3a55358ee64c724b85b",
+      "bytes": 56120
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/70.woff2",
+      "sha256": "aad3d3350625d182ce66e1d31e3055d0b3f9839efcf33b058330ebd6f6a575b7",
+      "bytes": 51620
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/71.woff2",
+      "sha256": "4f0824e79949a3c3ecf6bae001f07f5d13d419c13812f695c6fb8c56773cc031",
+      "bytes": 52064
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/72.woff2",
+      "sha256": "996e9e5bbf3ada0ec5ae504cbc954d749ddae8d5ccc2b71055f5d919e45d5c36",
+      "bytes": 47660
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/73.woff2",
+      "sha256": "915de0c64b872ef67987476dcdeb1d51d960d06caf0081cc32531fde8a75a3ae",
+      "bytes": 52236
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/74.woff2",
+      "sha256": "19f562b8e25b9e08407d7fe7489c29d1f2049ae826e6e6390a3336b57434f905",
+      "bytes": 52772
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/75.woff2",
+      "sha256": "dd0c9f3583126128008140b2dd0b1bc6fbe63e1c930d716aad419e8f48196121",
+      "bytes": 52244
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/76.woff2",
+      "sha256": "0c6f027d9aca8fb64b7266c1d0445c9d07aa8be8c7e55ab878db8fd896656750",
+      "bytes": 48920
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/77.woff2",
+      "sha256": "dee3ca2e0e3b1b6919586a9dc1d16d9435aa8c2a7c823ccb3fae6fb1b128d58e",
+      "bytes": 52172
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/78.woff2",
+      "sha256": "9c999f07f8a9c084e63fa6c13f30ab8d2225557b3f5f84206c87c13851c0427e",
+      "bytes": 48408
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/79.woff2",
+      "sha256": "49aea383b58507e38497fba49b5695cd9faf4fc5e2f6cbaae2ba82279a946dc4",
+      "bytes": 47760
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/8.woff2",
+      "sha256": "a328671df6d00c6a1932856dd82415ade20709a084e3355c62d676e6ee2ffe4c",
+      "bytes": 55676
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/80.woff2",
+      "sha256": "f97ca5930a86ad4ee15904f67e9a17d9a1f746c048f58eef10b59ca49b48723c",
+      "bytes": 51164
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/81.woff2",
+      "sha256": "25cb108d5499b8f8c9891007e026bf667da5aa84662c86664598fbd66ccd46ba",
+      "bytes": 53284
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/82.woff2",
+      "sha256": "8fdb056ea158c5ef21b7b31094329c6726c1964180b6c1547d901b514f7d2733",
+      "bytes": 46084
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/83.woff2",
+      "sha256": "3f10c64e7eef83f2462174d0fc85a9c65c2684123cb173f9b660e829f8d8104d",
+      "bytes": 46708
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/84.woff2",
+      "sha256": "f7bcee4ebf223f2cdd7e2e702d51d4b657e978e1953075119f1731de3509284a",
+      "bytes": 48788
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/85.woff2",
+      "sha256": "8dcd735127f73b017fe852d673c2392766641845f10da33b52150f974ec68da0",
+      "bytes": 49996
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/86.woff2",
+      "sha256": "0aa748c9f4b1d1310706f2b2692f102327ae0ddaa1382145a7c9ca14514e442d",
+      "bytes": 45404
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/87.woff2",
+      "sha256": "f0a711943112696af38d467cefeca1f14cd53cd04b5ffa41327122fbad89438d",
+      "bytes": 48608
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/88.woff2",
+      "sha256": "e2655f69c769f663edee8a715ef44c8a7309a2d088209a4a4f266f0f93471e1e",
+      "bytes": 52756
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/89.woff2",
+      "sha256": "378edfca98727002753dc628f1f0ed24422ae025ad144fa369a05e203f7b8571",
+      "bytes": 55536
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/9.woff2",
+      "sha256": "f434208314c6d3f51b2a92d155effa03152e205d26fe931d667a25713bbe4aaf",
+      "bytes": 56208
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/90.woff2",
+      "sha256": "ced23e561e999aa6d772c9f9057cbd1452f82758333faa8e5681715d3850238b",
+      "bytes": 58968
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/91.woff2",
+      "sha256": "45586b3013b1f936d84f94f01f8aedceabd208891c63d8a847c5d3dddcd33693",
+      "bytes": 58408
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/92.woff2",
+      "sha256": "8dc0f6715d94283465d5d3630380c28a1e4f3b49e93c664b2e9edc2fd6dfa6f8",
+      "bytes": 52828
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/93.woff2",
+      "sha256": "db0c3ed50b5a62c43f694c0d0f34d8defe8e8fa79ce5c253c7531ccb9ac9dff1",
+      "bytes": 54296
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/94.woff2",
+      "sha256": "e61d20777bbce5e7e87f59388a71fd1c45d6dcb2fd53b78f19e758c21720d3d9",
+      "bytes": 55044
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/95.woff2",
+      "sha256": "6f846276672628789542d90278fbcbbbf23ee68ed04cb6d66a7676a7f175c6b4",
+      "bytes": 53804
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/96.woff2",
+      "sha256": "fe8450389d102ccc16cb00e86a4e58b0c61368e73bbc6bdf80a94b135cff0a5f",
+      "bytes": 58248
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/97.woff2",
+      "sha256": "5cc4248bfcf8959f93a4bf2f4342b228ebec612f9f3d39ee0876561d62a8f09c",
+      "bytes": 49916
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/98.woff2",
+      "sha256": "70ed7f5c6bcf1dbd2d4f550ec97ce754b0280a476d4a6c6b30d405b6b7dd8ca6",
+      "bytes": 55908
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/99.woff2",
+      "sha256": "a1d1da30e22548756eae2c74ddff17823d438cfc014f8e942a80ccf727fe348b",
+      "bytes": 56072
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/NOTICE.txt",
+      "sha256": "0f05be77e8ebb4f719587c03bc04dd2237fcea40bd9b3c8298a886003e29ed18",
+      "bytes": 263
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/OFL-1.1.txt",
+      "sha256": "8eea8287e5876b539670cadb82e99f9a7afddec6f6730811be1daf25d2e9bcfd",
+      "bytes": 4016
+    },
+    {
+      "file": "emotion-sea/assets/han-serif/type.css",
+      "sha256": "667c3d46a36c49f9a51cc4c2e5555dd38022118a3dbfa1e568e1c8139eaecb96",
+      "bytes": 159034
+    },
+    {
+      "file": "emotion-sea/assets/lighthouse-day.webp",
+      "sha256": "f3c0d9f60fba8b4d77594234483e18bbd88737ef75242b705c32b3b5d5d010d7",
+      "bytes": 306446
+    },
+    {
+      "file": "emotion-sea/assets/lighthouse-night.webp",
+      "sha256": "c92436e7dd7a3331a204cd16543e8dad37094a423135b347aaff4679d1261ee2",
+      "bytes": 323018
+    },
+    {
+      "file": "emotion-sea/assets/lynx-paw.svg",
+      "sha256": "9130edd1891794f4445657a8d2608719999cafe64302cb146ab368b12b147e62",
+      "bytes": 604
+    },
+    {
+      "file": "emotion-sea/assets/muse-day-desktop.webp",
+      "sha256": "c6071847b356dd332a6836646b6221122d270cd524f651d03c05fe180cd9481e",
+      "bytes": 98094
+    },
+    {
+      "file": "emotion-sea/assets/muse-day-mobile.webp",
+      "sha256": "e174bbb17c8ef2b051df4223efed7b3691c3eb58a2e01965c3403e45cabcd9c8",
+      "bytes": 35850
+    },
+    {
+      "file": "emotion-sea/assets/muse-night-desktop.webp",
+      "sha256": "032ef2ead4c0e3bfafc26c209293c5efb1955f47afe838a34df37c77ee6a5cb5",
+      "bytes": 55124
+    },
+    {
+      "file": "emotion-sea/assets/muse-night-mobile.webp",
+      "sha256": "8002ff4e85c31a05d07dc1ffcbc6215f1da7fb809ab334dac629aa608224a0e9",
+      "bytes": 134522
+    },
+    {
+      "file": "emotion-sea/features/chat/anchors.mjs",
+      "sha256": "d1cc84625523810a2ac074dd44819a4f88eb2b6530d861f838a1cec7ced404a5",
+      "bytes": 935
+    },
+    {
+      "file": "emotion-sea/shared/dom.mjs",
+      "sha256": "fb3d5bb4c9f3eccc3f32bc4718d917851984546670603ca18558778151a92871",
+      "bytes": 927
+    },
+    {
+      "file": "emotion-sea/visual/app.html",
+      "sha256": "89a554c974d6c637bc9e13547d37d40d8e4b0e756260c903ef29b205440918f3",
+      "bytes": 1926
+    },
+    {
+      "file": "emotion-sea/visual/app.mjs",
+      "sha256": "d66e1601140dc094a2a2b6b2629781b9d99715b1c42e35cda7c37820af240610",
+      "bytes": 64
+    },
+    {
+      "file": "emotion-sea/visual/chat/actions.css",
+      "sha256": "ad40c591473b6479c733c1dd8e74ffafab199d9d15aef29925f86282fc8cd235",
+      "bytes": 7874
+    },
+    {
+      "file": "emotion-sea/visual/chat/actions.mjs",
+      "sha256": "f8192628aaaaf8dc112d6b4cb2e454aedcc8583cc21ee3bd56c89bb384c0d148",
+      "bytes": 9854
+    },
+    {
+      "file": "emotion-sea/visual/chat/appearance-view.mjs",
+      "sha256": "4bd0ab3789e19e0372ca7d217a3b9196959084c3792aea7c092121aadac13a10",
+      "bytes": 2295
+    },
+    {
+      "file": "emotion-sea/visual/chat/appearance.css",
+      "sha256": "a754e825be26388f0da907aa430e7facfe3608bb13175cb8b4b7b5eb5480b511",
+      "bytes": 366
+    },
+    {
+      "file": "emotion-sea/visual/chat/attachment-upload.mjs",
+      "sha256": "222eb58e492603ff2259281525eb4fb3d0918ab531a0fec0eace94d74729ae5a",
+      "bytes": 1279
+    },
+    {
+      "file": "emotion-sea/visual/chat/auxiliary.css",
+      "sha256": "46f5dc8c57847dd3207d45ca7f9f43813a09e995b5824ab1f339e53da189016e",
+      "bytes": 1048
+    },
+    {
+      "file": "emotion-sea/visual/chat/auxiliary.mjs",
+      "sha256": "37ea02730fd6d1c05ed2b3385bf28fb278167bec70d278087332af1fd14666c9",
+      "bytes": 13744
+    },
+    {
+      "file": "emotion-sea/visual/chat/composer-draft.mjs",
+      "sha256": "f8864de620d3f3c6f8d10fe4127625ab56d67959a8be506e559f270724934657",
+      "bytes": 2415
+    },
+    {
+      "file": "emotion-sea/visual/chat/composer-view.mjs",
+      "sha256": "7ba47a23459ad5c969e9c8b9349bedd5ab4c959b13f26ecf61bca9987a7ef5a1",
+      "bytes": 7757
+    },
+    {
+      "file": "emotion-sea/visual/chat/composer.css",
+      "sha256": "b6e9b7b20466d09eb39113386bdcaf7523a9f4e0b65014b153dad999e67d5369",
+      "bytes": 4420
+    },
+    {
+      "file": "emotion-sea/visual/chat/composer.mjs",
+      "sha256": "e26c4dc9c8ab0624fb766f3cb4da066ac61eb8e365a92f1bd8ced787f7f3032c",
+      "bytes": 8780
+    },
+    {
+      "file": "emotion-sea/visual/chat/connected-actions.mjs",
+      "sha256": "96eb3560bd9f13e6f48744ee9abd867ec30ff891694f70d77b1e23f7e549eb37",
+      "bytes": 7505
+    },
+    {
+      "file": "emotion-sea/visual/chat/context-row.mjs",
+      "sha256": "e2236c96bfa86a717756408053431d9141d401c696decf7d8b405413be9bcdbf",
+      "bytes": 4620
+    },
+    {
+      "file": "emotion-sea/visual/chat/controller.mjs",
+      "sha256": "d9b3338a97d70e4dfdd38e55896dd6a6977e4135a7996c6ecda1e9d259e175a8",
+      "bytes": 20516
+    },
+    {
+      "file": "emotion-sea/visual/chat/copy-message.mjs",
+      "sha256": "a54f81d37f5214b425a0d8ebcc9878cfe203c9fb90182a78d0db965a76254b5c",
+      "bytes": 1055
+    },
+    {
+      "file": "emotion-sea/visual/chat/creation-actions.mjs",
+      "sha256": "77684341c5cec5f8e4f54c31f5be7360d289c0485d2122e72c8afd3a3c7d0bed",
+      "bytes": 3983
+    },
+    {
+      "file": "emotion-sea/visual/chat/deep-links.mjs",
+      "sha256": "b5952b8a67b7c64916f6b57840f199af4d6a8f1800c3e85498467f9974e2d023",
+      "bytes": 2670
+    },
+    {
+      "file": "emotion-sea/visual/chat/detail-view.mjs",
+      "sha256": "3c70aa3eef92856c22a652f1febfffe7bfd57ba5076068c4da8e3786145e7299",
+      "bytes": 7406
+    },
+    {
+      "file": "emotion-sea/visual/chat/experience.css",
+      "sha256": "8a3546f085ef49480eb439c910618a383f36a61e8dbb5a85092e838dc7fa4ee1",
+      "bytes": 6564
+    },
+    {
+      "file": "emotion-sea/visual/chat/favorite-action.mjs",
+      "sha256": "e292542710af5b58fee8ff7705ee47897ba78d8fecc8581ccc9aa4439e5306ac",
+      "bytes": 2624
+    },
+    {
+      "file": "emotion-sea/visual/chat/folio.mjs",
+      "sha256": "457895ce17cc270b1e393c8e0433872adf3d7e6ae80b1c4017c91fcd3e42dbfb",
+      "bytes": 4044
+    },
+    {
+      "file": "emotion-sea/visual/chat/gestures.mjs",
+      "sha256": "89d16760e29c7cd0f8165ba5bfa22ad51d4723a9bcb1dadb45d269e6e5e4c682",
+      "bytes": 2332
+    },
+    {
+      "file": "emotion-sea/visual/chat/historical-reader.mjs",
+      "sha256": "bd6d60bae9dd91c48931d04b9041685724d9944be744bdb4a3aedbfe3ccc2728",
+      "bytes": 4907
+    },
+    {
+      "file": "emotion-sea/visual/chat/historical-reply.mjs",
+      "sha256": "ecf35aa814a756bc47df4f034a6f4b5b773941fc0a8206e0f28ba6260940aaa8",
+      "bytes": 870
+    },
+    {
+      "file": "emotion-sea/visual/chat/history-records.mjs",
+      "sha256": "12350006c7e7ca2e4d36c53209c8f6b314bcba9acdd96ab2584109764ee36d7a",
+      "bytes": 3913
+    },
+    {
+      "file": "emotion-sea/visual/chat/icons.mjs",
+      "sha256": "5862a3aa1c2b45a3fc654ab9a6ac9b583b11fde55e42ea8a9177ad301de6bbf0",
+      "bytes": 582
+    },
+    {
+      "file": "emotion-sea/visual/chat/illustration-messages.css",
+      "sha256": "70d2921d6e8311aae52f62136f53210b246802c5b188d9808b900e82f3426103",
+      "bytes": 1558
+    },
+    {
+      "file": "emotion-sea/visual/chat/illustration-messages.mjs",
+      "sha256": "13be0c589fc222e504053cab3c373cff7d40fef097d2e2a2923eb3ad89575ea6",
+      "bytes": 6755
+    },
+    {
+      "file": "emotion-sea/visual/chat/inline-editor.mjs",
+      "sha256": "6dda347361aa8e113f9473a308507e99409ea5a26e258f18e47768717effc17f",
+      "bytes": 7798
+    },
+    {
+      "file": "emotion-sea/visual/chat/limited-editor.mjs",
+      "sha256": "941776ff4a154f3e7c577300a763b8c677cb6273758e02e108936c897616aa70",
+      "bytes": 1198
+    },
+    {
+      "file": "emotion-sea/visual/chat/message.mjs",
+      "sha256": "ba64d18f30432984f1681303411b4079a300801864422dbadd545d274ec66263",
+      "bytes": 4729
+    },
+    {
+      "file": "emotion-sea/visual/chat/operation-store.mjs",
+      "sha256": "bc1c46ae6afb24a952ebdfe48083cbab172b655a36d41e404c7b6348b8d67137",
+      "bytes": 1671
+    },
+    {
+      "file": "emotion-sea/visual/chat/proactive-actions.mjs",
+      "sha256": "4e81df4c6e6f390727aaa45864bc8a328fad33ecbe5dd1dddad807977eac8278",
+      "bytes": 3963
+    },
+    {
+      "file": "emotion-sea/visual/chat/reading-draft.mjs",
+      "sha256": "d2b41606dc8ea1d1fc15a21736a4621edb461650c17123bf53a97edcd449ef96",
+      "bytes": 868
+    },
+    {
+      "file": "emotion-sea/visual/chat/render-parts.mjs",
+      "sha256": "1b9827d7259ae2b3519748214f55e34fbc08dffbd6e2551dd14ccda3df1517dc",
+      "bytes": 5774
+    },
+    {
+      "file": "emotion-sea/visual/chat/reply-blocks.mjs",
+      "sha256": "6b54eeb01de742bdcbb9892d0576a7636e9e0bb843f416b3c11dc99b38cd212f",
+      "bytes": 1887
+    },
+    {
+      "file": "emotion-sea/visual/chat/reply-navigation.mjs",
+      "sha256": "97ccf9373a5335410258779caba7bdbf5592f6689c630e8813097db6d1920420",
+      "bytes": 989
+    },
+    {
+      "file": "emotion-sea/visual/chat/reply-parts.mjs",
+      "sha256": "30192fa925f73eb07579e5673796ffb428803e604ab3e5689ab5b7908ef207b2",
+      "bytes": 4365
+    },
+    {
+      "file": "emotion-sea/visual/chat/reply-view.mjs",
+      "sha256": "ee4426eaa7c77e74ce3d2ee7c79ea455ded798f4a7ad0bdafb3dbb478a73e6f8",
+      "bytes": 5641
+    },
+    {
+      "file": "emotion-sea/visual/chat/retry-review.mjs",
+      "sha256": "8c0bd237d709fc3e2ad0c8ec0d92fae93d72ffaa6b66b7111ef4e82a7e36cfbf",
+      "bytes": 3819
+    },
+    {
+      "file": "emotion-sea/visual/chat/send-composer.mjs",
+      "sha256": "4818ab353532615deb37d66d3106ed8551bfc80c6e2e3932bc8f8a7fc33e8aaa",
+      "bytes": 18083
+    },
+    {
+      "file": "emotion-sea/visual/chat/send-flow.mjs",
+      "sha256": "11e602f6afad2d395b1b8e82756a4b99c5ffd0e1e8a900942b85f5c0890f17a2",
+      "bytes": 4909
+    },
+    {
+      "file": "emotion-sea/visual/chat/shared-draft.mjs",
+      "sha256": "97b1c1ccfc7af59e5c50097f386a99e23d25534c4a67ad307b0a7a35d7c2e913",
+      "bytes": 6418
+    },
+    {
+      "file": "emotion-sea/visual/chat/shortcut-menu.mjs",
+      "sha256": "4bd845835c773277e3a68ad9f3f92f5cad690ae14e7fcca92d3012bf9884506a",
+      "bytes": 3079
+    },
+    {
+      "file": "emotion-sea/visual/chat/shortcuts.css",
+      "sha256": "6676ea1d244c161c454f731951e2984b44c9a3b20d62be875e14daf2782a70e4",
+      "bytes": 774
+    },
+    {
+      "file": "emotion-sea/visual/chat/text.mjs",
+      "sha256": "114a2c1f22c07979835b49677b4b255b8885d143fbfbe2b3b64e39f0da6e5af7",
+      "bytes": 2488
+    },
+    {
+      "file": "emotion-sea/visual/chat/theater-actions.mjs",
+      "sha256": "0f6a2bc205d33f16bb208323305937ab5967deba25a273c444c8f35093628d97",
+      "bytes": 3822
+    },
+    {
+      "file": "emotion-sea/visual/chat/theater-messages.mjs",
+      "sha256": "4737e87dfa018b41de97bd65314583de634deea1393cb6900ce26cec6e616d7a",
+      "bytes": 5491
+    },
+    {
+      "file": "emotion-sea/visual/chat/theme-hotspot.mjs",
+      "sha256": "81e9114a91f9f15d7e4d7f09965c680c2d7d94f372b3e12d18cf4a2d8c8ce0a3",
+      "bytes": 2543
+    },
+    {
+      "file": "emotion-sea/visual/chat/tool-approvals.mjs",
+      "sha256": "11057a3447652c0e5d8253875eb4e30846278d48d56acebd64a283161c941930",
+      "bytes": 4074
+    },
+    {
+      "file": "emotion-sea/visual/chat/toy-control-view.mjs",
+      "sha256": "b4cd4fdb0dfe95276c54dd1b7ec14a17a74fb31ed96d68c71997ee1123e47850",
+      "bytes": 2659
+    },
+    {
+      "file": "emotion-sea/visual/chat/usage-indicators.mjs",
+      "sha256": "ae740fe96b40e2fb2d22573f89ea97c2695a62740bc8edef779cff839c90681a",
+      "bytes": 5829
+    },
+    {
+      "file": "emotion-sea/visual/chat/voice-card.mjs",
+      "sha256": "670e86be31bae10e67fdab0a5d3a204dfc9b6b5237bce08cc038539f2da0e307",
+      "bytes": 11354
+    },
+    {
+      "file": "emotion-sea/visual/chat/waiting.mjs",
+      "sha256": "168879e29273799c753653301aec8f9fd4087916a339804b8249ec2031f147ed",
+      "bytes": 2878
+    },
+    {
+      "file": "emotion-sea/visual/connected.mjs",
+      "sha256": "31b2a68f5a91865fe0c4b7ec176985a0f956cf71e20a16544b82eba7cd890908",
+      "bytes": 9509
+    },
+    {
+      "file": "emotion-sea/visual/features/appearance/connected.mjs",
+      "sha256": "fce291c637656afef37273ce09c93d2a38c85bc515f2bde3b134cb7821556942",
+      "bytes": 7322
+    },
+    {
+      "file": "emotion-sea/visual/features/appearance/model.mjs",
+      "sha256": "847c991bebb5652b5df357dcf187bd78cc740d6b0e65e57eed0763b8622d28d1",
+      "bytes": 1004
+    },
+    {
+      "file": "emotion-sea/visual/features/appearance/page.css",
+      "sha256": "dfbdf7155bd928c598b099c73dc105dd511e75d78bfc2bc7c150664f3e6e94ee",
+      "bytes": 2081
+    },
+    {
+      "file": "emotion-sea/visual/features/appearance/page.mjs",
+      "sha256": "0680162202e2b3f64afaf8ba34a192b6acae772b9c2eccfe10d489a101cc31c6",
+      "bytes": 4407
+    },
+    {
+      "file": "emotion-sea/visual/features/appearance/prepare.mjs",
+      "sha256": "cec821b2d128d02cb6c9021cd80a9e6f96263da07fc5a2f99bc9cca67b4f4e6a",
+      "bytes": 1173
+    },
+    {
+      "file": "emotion-sea/visual/features/appearance/ui.mjs",
+      "sha256": "ec7dd573ff0cf33bd6229a1f662c603106d33d795051ccd455fa0fa499930283",
+      "bytes": 44
+    },
+    {
+      "file": "emotion-sea/visual/features/appearance/wallpapers.mjs",
+      "sha256": "0b24d4432b91794c4151ee61c8aad26ec9a712834f3d14c644eea8ad58e22083",
+      "bytes": 1146
+    },
+    {
+      "file": "emotion-sea/visual/features/backup/backup.css",
+      "sha256": "194826e1320c8da71408ae009c4677b24c4513f1d075476aeea402c8324e7acb",
+      "bytes": 1045
+    },
+    {
+      "file": "emotion-sea/visual/features/backup/connected.mjs",
+      "sha256": "9f16843caa788621f8a52011599818ea0dc23773729692831ef2ae7c6609d1f7",
+      "bytes": 9129
+    },
+    {
+      "file": "emotion-sea/visual/features/backup/model.mjs",
+      "sha256": "9339ea6d3b1f4dc2080cc43df0534b58da6d603f2b80c90d633931fabf7bd7f8",
+      "bytes": 1791
+    },
+    {
+      "file": "emotion-sea/visual/features/backup/page.mjs",
+      "sha256": "fb4fb2ffe4bafa7a5844948141bb4580f0ad16db51644a217463b54c8d9b247e",
+      "bytes": 4682
+    },
+    {
+      "file": "emotion-sea/visual/features/body/connected.mjs",
+      "sha256": "be129bffc69e5e2e8dd50ec0a97e9ac57b274d772bf5d8ad3014ab8fbbfbf1ec",
+      "bytes": 13844
+    },
+    {
+      "file": "emotion-sea/visual/features/body/curve.mjs",
+      "sha256": "e033625f107ebfc8666bcc74693a43b71747f5bb491398284ed935a2e26e1670",
+      "bytes": 1231
+    },
+    {
+      "file": "emotion-sea/visual/features/body/page.css",
+      "sha256": "aa852bcfefd99b841a62c824822b43e2afe88ea948bcdafb1b3d6d38fba09e05",
+      "bytes": 6170
+    },
+    {
+      "file": "emotion-sea/visual/features/body/page.mjs",
+      "sha256": "2540c15c09e71bc7c038f5e81188c98365e6d05dc16dda25b4e2a6f5be701ebf",
+      "bytes": 6778
+    },
+    {
+      "file": "emotion-sea/visual/features/call/call-language.mjs",
+      "sha256": "675e1df61934d897c77fdeecaf7c5a248a030c2142b2fcb43866d4620f6d7a86",
+      "bytes": 1421
+    },
+    {
+      "file": "emotion-sea/visual/features/call/connected.mjs",
+      "sha256": "2d157c1d5d7666980251f68cf72b7a2455353c9a01c18d77119bbdcaad36537b",
+      "bytes": 24518
+    },
+    {
+      "file": "emotion-sea/visual/features/call/dictation-controls.mjs",
+      "sha256": "78067d7ec96f831250c4bfc1cf56427801ee3b130973a49b0acf39c948a487b6",
+      "bytes": 1829
+    },
+    {
+      "file": "emotion-sea/visual/features/call/microphone.mjs",
+      "sha256": "24e24649dd48b2d23565d06a4019389dcbf90becac52a3b8b07bd8b9c2124f17",
+      "bytes": 1683
+    },
+    {
+      "file": "emotion-sea/visual/features/call/model.mjs",
+      "sha256": "5843c0334e67f0c116dbf2af05c543cf67829cb2ec15662ff0b555cffc82f06d",
+      "bytes": 1340
+    },
+    {
+      "file": "emotion-sea/visual/features/call/page.css",
+      "sha256": "e9235630cc57a280c9515e966be03cd949c310a5e11c22b0df13310a789e3e21",
+      "bytes": 3350
+    },
+    {
+      "file": "emotion-sea/visual/features/call/page.mjs",
+      "sha256": "70c3b2db064f2ec9c1c19790371683cc464fb2c4ac6cc4c370bd42d6101b1c4f",
+      "bytes": 7046
+    },
+    {
+      "file": "emotion-sea/visual/features/call/pcm-worklet.mjs",
+      "sha256": "2084f26b4143354defa2eedf09c55cdff0bb2acb0a9c202f12fb35652d2da427",
+      "bytes": 448
+    },
+    {
+      "file": "emotion-sea/visual/features/call/phone-playback.mjs",
+      "sha256": "e9cb0f20f2c5f60a1a4018a3f36eb508269d543da6614305a8fbfb3730430a0c",
+      "bytes": 5864
+    },
+    {
+      "file": "emotion-sea/visual/features/call/spatial-playback.mjs",
+      "sha256": "2d6cd892ca3d633aada6773e81cea9ca1b5612d08c2710675d039bb597e28b53",
+      "bytes": 2300
+    },
+    {
+      "file": "emotion-sea/visual/features/call/utterances.mjs",
+      "sha256": "90a417c55e9b9eb38856fdebcf0e34fb6177693d94398e1517655082ad6cad84",
+      "bytes": 1958
+    },
+    {
+      "file": "emotion-sea/visual/features/cleanup/connected.mjs",
+      "sha256": "138645c94a9d4e30e0164759cf2e547c7fe060d4ab8c0f822c6f85a61392763a",
+      "bytes": 7902
+    },
+    {
+      "file": "emotion-sea/visual/features/cleanup/page.css",
+      "sha256": "bdb5bf052d1efbe19251a2407ef53a2809721c2f7dfd89de2c14498aeb1ba5f5",
+      "bytes": 3223
+    },
+    {
+      "file": "emotion-sea/visual/features/cleanup/page.mjs",
+      "sha256": "ef4ce8888cd753cdd53c2810a2f1c839153fd48ecf97d45a0340215059516d7d",
+      "bytes": 5234
+    },
+    {
+      "file": "emotion-sea/visual/features/co-reading/connected.mjs",
+      "sha256": "d7f430187a0ffac1ee94aa344531268cde48d4ef03c27b9e7360a5f4862717a8",
+      "bytes": 10532
+    },
+    {
+      "file": "emotion-sea/visual/features/co-reading/draft.mjs",
+      "sha256": "ec6a55b6faa0eced765101f092d371b1e31951b06cf74e3025f094ac1d9f59f5",
+      "bytes": 1123
+    },
+    {
+      "file": "emotion-sea/visual/features/co-reading/model.mjs",
+      "sha256": "7d68bdc97aeb3787ea2558447e1b8b1e250fe0d35bc28622541d35f80b24f934",
+      "bytes": 909
+    },
+    {
+      "file": "emotion-sea/visual/features/co-reading/page.css",
+      "sha256": "24241b588b37bcecc7ca0445cf267d69057337b005c0f64bde09685256838897",
+      "bytes": 2094
+    },
+    {
+      "file": "emotion-sea/visual/features/co-reading/page.mjs",
+      "sha256": "4dfdc0a508f45c902b4744871c41d432341f32b6352d9bdda188b7183265df24",
+      "bytes": 6097
+    },
+    {
+      "file": "emotion-sea/visual/features/connection/connected.mjs",
+      "sha256": "6cdc27e9699700030eb9e8893681fd6ba4f439168f65abbf1b947cb57638b8da",
+      "bytes": 23652
+    },
+    {
+      "file": "emotion-sea/visual/features/connection/page.css",
+      "sha256": "f1a8de298e15802cc4b160728d0e67c1d71c5ba032d9b2686b1d452cbe618716",
+      "bytes": 1180
+    },
+    {
+      "file": "emotion-sea/visual/features/connection/page.mjs",
+      "sha256": "15d1ef98c03e22d0391c46b5eafd6108f118977ea1326f32ccb34d1f25a0095d",
+      "bytes": 7147
+    },
+    {
+      "file": "emotion-sea/visual/features/devices/connected-model.mjs",
+      "sha256": "d04fb73f0b239a1946b06cdb1026338b0e49f2544d51fb0899835352e9e295f2",
+      "bytes": 1651
+    },
+    {
+      "file": "emotion-sea/visual/features/devices/connected.mjs",
+      "sha256": "c89ae3a5bb90d1f23437c9a8c85537d95a11ff48281dcb407fc94897e1476120",
+      "bytes": 12767
+    },
+    {
+      "file": "emotion-sea/visual/features/devices/devices.css",
+      "sha256": "16c79ac40557812985cb90b62733db4e1772c5e4b07b2bfaaaba1468820cd547",
+      "bytes": 743
+    },
+    {
+      "file": "emotion-sea/visual/features/devices/page.mjs",
+      "sha256": "2e951c37fbcfc0bc5c22c0524e9b847248076e6703d8b499d7ed6cfb3e8a6299",
+      "bytes": 3772
+    },
+    {
+      "file": "emotion-sea/visual/features/diagnostics/client-records.mjs",
+      "sha256": "4df7ec118c143b09349b009aff139a0c0d16e6077d73f0a62ca541d0b974ac24",
+      "bytes": 758
+    },
+    {
+      "file": "emotion-sea/visual/features/diagnostics/connected.mjs",
+      "sha256": "a493b7539e37f1dccb151b54092a8201eff2d94a024490ce92aea17eef0b9aca",
+      "bytes": 8940
+    },
+    {
+      "file": "emotion-sea/visual/features/diagnostics/diagnostics.css",
+      "sha256": "531c15259ef6573b15429362e034d92955fc728ed688d5babd9a2372e967f8e2",
+      "bytes": 719
+    },
+    {
+      "file": "emotion-sea/visual/features/diagnostics/model.mjs",
+      "sha256": "4b13e16556dfcf3b6a58e90271faf9998edfec141660cd963fc8b3d62b8be734",
+      "bytes": 2216
+    },
+    {
+      "file": "emotion-sea/visual/features/diagnostics/page.mjs",
+      "sha256": "2b75e345aaf3436737ee258b0250c3a2909d9c1950f647ad0bb0437d700bab9c",
+      "bytes": 1746
+    },
+    {
+      "file": "emotion-sea/visual/features/diagnostics/port.mjs",
+      "sha256": "530d6f92f1ab680d934de9e98b0ac8e571e450631dfd4e5932653ff20b1b4063",
+      "bytes": 751
+    },
+    {
+      "file": "emotion-sea/visual/features/diagnostics/report.mjs",
+      "sha256": "e9ebc6ce42d450af9424a34b4670f596aa373db38474c5d52ffbe1cc78dbade7",
+      "bytes": 2431
+    },
+    {
+      "file": "emotion-sea/visual/features/engawa/connected.mjs",
+      "sha256": "9501e72f7fdbc74f15bcc0e3bfafce4fc83e62dad50c23e91298eaddb674c1de",
+      "bytes": 13975
+    },
+    {
+      "file": "emotion-sea/visual/features/engawa/model.mjs",
+      "sha256": "2283627620d9f7eb1f29af557766d47bab3ccce9fcff017b993e6f23c5486c27",
+      "bytes": 849
+    },
+    {
+      "file": "emotion-sea/visual/features/engawa/page.css",
+      "sha256": "ad3ab866c356143bb6c17eedbc8f5be2549badae9780e9e52c907275e760f199",
+      "bytes": 2949
+    },
+    {
+      "file": "emotion-sea/visual/features/engawa/page.mjs",
+      "sha256": "ca730a6484a540c87ca21a639c1054880c5f449eb3371c22ee88d2ff51adf4b2",
+      "bytes": 8243
+    },
+    {
+      "file": "emotion-sea/visual/features/engawa/port.mjs",
+      "sha256": "f56b0c340b0c7f9eaf4f1f52af20dbcfd447112e46e4152d6d42412d269c524b",
+      "bytes": 2842
+    },
+    {
+      "file": "emotion-sea/visual/features/favorites/connected.mjs",
+      "sha256": "af042d321c40aec8755d5b5603e214c2afab812f311b53657a81d0345c5b576e",
+      "bytes": 9261
+    },
+    {
+      "file": "emotion-sea/visual/features/favorites/model.mjs",
+      "sha256": "6ddb09ed1d7cc348914658d3bb7218ce27fabfefa422ca0a97404a1a31364187",
+      "bytes": 622
+    },
+    {
+      "file": "emotion-sea/visual/features/favorites/page.css",
+      "sha256": "a8d2033d6d80d4de7f8f03ec1bdbb537d4bfc817e89eb77538c1af8da80ad100",
+      "bytes": 5993
+    },
+    {
+      "file": "emotion-sea/visual/features/favorites/page.mjs",
+      "sha256": "1b5b10584604898fde07bccc6d3c26e5c2c3e36f1b86c408f91683c3902fb50d",
+      "bytes": 5222
+    },
+    {
+      "file": "emotion-sea/visual/features/illustration/connected-model.mjs",
+      "sha256": "cc240dfb5c184ef797d71967d8ed195686c0502004e152e442521acc26cc5f50",
+      "bytes": 7318
+    },
+    {
+      "file": "emotion-sea/visual/features/illustration/connected.mjs",
+      "sha256": "b9612465b0993fe09c2da4d8df9f83b88a0d009ac002a9b3ed5063650a8b993a",
+      "bytes": 30339
+    },
+    {
+      "file": "emotion-sea/visual/features/illustration/gallery-view.mjs",
+      "sha256": "ff42f3fc69c6fa9fa1cc074458b72b4f36a3a5e25d369b1b4fb960b9f0bba63e",
+      "bytes": 3614
+    },
+    {
+      "file": "emotion-sea/visual/features/illustration/job-actions.mjs",
+      "sha256": "b4d47b42eb40d6bd3b5fd2cabbf0caf57250f31c346170b7887500814fdc8a42",
+      "bytes": 2637
+    },
+    {
+      "file": "emotion-sea/visual/features/illustration/job-editor.mjs",
+      "sha256": "799d0317af598eab2ba4593a83efccb578b67a77e67c0c824737583197948157",
+      "bytes": 8185
+    },
+    {
+      "file": "emotion-sea/visual/features/illustration/model.mjs",
+      "sha256": "d677605825fc52dfd04737e3d70d21442e64a7678f5a5ba389083545cf298e14",
+      "bytes": 1589
+    },
+    {
+      "file": "emotion-sea/visual/features/illustration/page.css",
+      "sha256": "56fcdd642b28f997abc88970bf94abdec9e3f6d833dac299ac8288d40dfa9e98",
+      "bytes": 3480
+    },
+    {
+      "file": "emotion-sea/visual/features/illustration/page.mjs",
+      "sha256": "be43d1c18464cc1415b0f4fcfbfb5ea9bf63a66d7254f0d230cf1b1479baa5c5",
+      "bytes": 12117
+    },
+    {
+      "file": "emotion-sea/visual/features/illustration/planner-view.mjs",
+      "sha256": "40071f3f6dcae4daa493459b009e9f9d0e82689cacfeb0269d485e6c2a992853",
+      "bytes": 5653
+    },
+    {
+      "file": "emotion-sea/visual/features/licenses/connected.mjs",
+      "sha256": "c0faa6b00b1adecd8b1d4bcf3db1dad0b7ebdd4a16a41d586264bce915acf54b",
+      "bytes": 2378
+    },
+    {
+      "file": "emotion-sea/visual/features/licenses/page.mjs",
+      "sha256": "cccc5f573b2402c07843dc994bd8d9dac657a18f084f21eaa7a32f46afac8b5c",
+      "bytes": 1409
+    },
+    {
+      "file": "emotion-sea/visual/features/memory/auxiliary.css",
+      "sha256": "f83b3aa5a1985093f56a1100923185017dcf14f7435308c5510a48d45e005294",
+      "bytes": 1142
+    },
+    {
+      "file": "emotion-sea/visual/features/memory/auxiliary.mjs",
+      "sha256": "82831144c9b8dfa8e39f393cdbafed4b162a6d2c0be752cf3e1a72daf867a9ce",
+      "bytes": 8337
+    },
+    {
+      "file": "emotion-sea/visual/features/memory/connected-auxiliary.mjs",
+      "sha256": "64b547abf00bc23c9b294f906c1b501b5190cdd7d5fc5b121af3c121392cc851",
+      "bytes": 15515
+    },
+    {
+      "file": "emotion-sea/visual/features/memory/connected.mjs",
+      "sha256": "ebbc2711a93b03e3ab6512ee11f05054c45df1beda67d446a3ffad83d5ec2fd1",
+      "bytes": 21392
+    },
+    {
+      "file": "emotion-sea/visual/features/memory/connection-editor.mjs",
+      "sha256": "d08daca8b4d1b76d47ef06f6ced3ae7ffb10bd817f85e23d366341b9988b6340",
+      "bytes": 5441
+    },
+    {
+      "file": "emotion-sea/visual/features/memory/page.css",
+      "sha256": "c7e951991bd8e5503b96c15db79e8674b2a33c3d4eb62c9abe7361e24e649414",
+      "bytes": 5725
+    },
+    {
+      "file": "emotion-sea/visual/features/memory/page.mjs",
+      "sha256": "c491b4f244a53e3879579b3d54b043032b7f140e4e677b47f63c12af5d7c2019",
+      "bytes": 11857
+    },
+    {
+      "file": "emotion-sea/visual/features/more/browser-maintenance.mjs",
+      "sha256": "9a8e2d276742efa9a7437d6aa22a4dc861cc433525080924e55f947cc284df46",
+      "bytes": 11354
+    },
+    {
+      "file": "emotion-sea/visual/features/more/connected.mjs",
+      "sha256": "4d602f23b73b815b84c3b06a4c5dcc343eb82bd1c0da8f4986d084a771846f4a",
+      "bytes": 11735
+    },
+    {
+      "file": "emotion-sea/visual/features/more/more.css",
+      "sha256": "9cf903a1335294295641da88d10df8424b3837cffafd48dafd10167d2f2be9c9",
+      "bytes": 504
+    },
+    {
+      "file": "emotion-sea/visual/features/more/page.mjs",
+      "sha256": "080f86eaaad59d982a2ca9b7a97219221eca10bb1983c6a5e7f48fb51d4ad543",
+      "bytes": 2863
+    },
+    {
+      "file": "emotion-sea/visual/features/more/port.mjs",
+      "sha256": "6946b50e862a453528843063d958dde7107fb597bd6d731944c0ac77814abf93",
+      "bytes": 2093
+    },
+    {
+      "file": "emotion-sea/visual/features/music/assets/chevron.svg",
+      "sha256": "1fd1549e5368f02c235ccfc1c1c432c7998a5ce8fd3fcc0472b06bce1bdd3f9f",
+      "bytes": 194
+    },
+    {
+      "file": "emotion-sea/visual/features/music/connected.mjs",
+      "sha256": "6d2144e99e6cc6b511df57fee1a95b753d90887bb4eb70e9fa80b64f2fff8ec1",
+      "bytes": 13111
+    },
+    {
+      "file": "emotion-sea/visual/features/music/model.mjs",
+      "sha256": "168e667466194440e6fce41868c51b24ac6897baa39e226ce0071a1d19603b49",
+      "bytes": 900
+    },
+    {
+      "file": "emotion-sea/visual/features/music/page.css",
+      "sha256": "09d5edd26e1093eeb0ed56961291e02af2232b2331a5ba886751fb8e644ce65f",
+      "bytes": 4365
+    },
+    {
+      "file": "emotion-sea/visual/features/music/page.mjs",
+      "sha256": "6bf574ce31e9d4c8a928a89b610f961b220c429d8b59cf69a1f2c65c09d4e4f6",
+      "bytes": 6830
+    },
+    {
+      "file": "emotion-sea/visual/features/music/playback.mjs",
+      "sha256": "5a0948f3bdbe974dc7ae5ddffba149d74bdcea94f9ed4a45d90d515a1ccd9b7f",
+      "bytes": 4153
+    },
+    {
+      "file": "emotion-sea/visual/features/music/track.mjs",
+      "sha256": "d4b18716ef6734f54eaf0160bf825f4a2d7eed4a367eff939bc1e1ab7bdbfa40",
+      "bytes": 1952
+    },
+    {
+      "file": "emotion-sea/visual/features/night-ferry/assets/moonsea.jpg",
+      "sha256": "a81272e5d9fd13094b3cc5a13d14a82f095c06d46140722e4a5990d955ecf125",
+      "bytes": 384699
+    },
+    {
+      "file": "emotion-sea/visual/features/night-ferry/connected.mjs",
+      "sha256": "eb1b4cd56f42843d52baa9106c4d34863481d1d84b64c5f15f3bd33142f3e8da",
+      "bytes": 11127
+    },
+    {
+      "file": "emotion-sea/visual/features/night-ferry/LICENSE.txt",
+      "sha256": "37695f9c0874d69f57ad15399a5c3d2f33480c8bcb77e29bfe290d298580b4db",
+      "bytes": 1061
+    },
+    {
+      "file": "emotion-sea/visual/features/night-ferry/model.mjs",
+      "sha256": "94b958e12303727d3790c4d2bc7186d07a2b32c48c34249610a3a4e18e5dac0f",
+      "bytes": 1118
+    },
+    {
+      "file": "emotion-sea/visual/features/night-ferry/NOTICE.txt",
+      "sha256": "8e41d8ab514b303282437f8219f8dee05257c9c33b1daa1d0eca7b0ee12db8c4",
+      "bytes": 763
+    },
+    {
+      "file": "emotion-sea/visual/features/night-ferry/page.css",
+      "sha256": "58d32cdf9880b0637063926e52dde9b7ba91b034819d9e8c3969930eff3b926f",
+      "bytes": 629
+    },
+    {
+      "file": "emotion-sea/visual/features/night-ferry/page.mjs",
+      "sha256": "342e447ca88a6c6d7a7969374767de0807f89b430e328f5a3115c257d342afc5",
+      "bytes": 4629
+    },
+    {
+      "file": "emotion-sea/visual/features/night-ferry/UPSTREAM-NOTICE.txt",
+      "sha256": "2b74417ed15675e35c625132901f83a6d1f43543d6da8674d1124c5845c8718d",
+      "bytes": 1341
+    },
+    {
+      "file": "emotion-sea/visual/features/notes/connected.mjs",
+      "sha256": "6f31f165eb843fe6d919ca1128a9d8bc6382f8cf0ecd03af78ea82498fc305af",
+      "bytes": 11222
+    },
+    {
+      "file": "emotion-sea/visual/features/notes/model.mjs",
+      "sha256": "8746ec17df19f9ab78f049b9978c6243215c4ede1f45aca2bce6d82d6c2f84c7",
+      "bytes": 420
+    },
+    {
+      "file": "emotion-sea/visual/features/notes/page.css",
+      "sha256": "c140271690559b55f11bc7cb1a109c4be0643300f29c277c3582a8814be8c52c",
+      "bytes": 4963
+    },
+    {
+      "file": "emotion-sea/visual/features/notes/page.mjs",
+      "sha256": "7138f514eedc18d960cdfd596307fbdd852026ae01e4ac2471402e1b3f44a805",
+      "bytes": 5576
+    },
+    {
+      "file": "emotion-sea/visual/features/notes/time.mjs",
+      "sha256": "7080d30bec35961964deb4d5649d4838c356a5850c1336edb630c5dc93507ace",
+      "bytes": 647
+    },
+    {
+      "file": "emotion-sea/visual/features/photos/connected.mjs",
+      "sha256": "b5f837d22cd1ac3ab9e549e7064cc2370e7f89fdc738526306c27163c0f09d07",
+      "bytes": 6180
+    },
+    {
+      "file": "emotion-sea/visual/features/photos/page.css",
+      "sha256": "5f0e56cdd6a8752db3cea9b3bff6271c55ff549f447e0170dc2b6a0fb27201d8",
+      "bytes": 2915
+    },
+    {
+      "file": "emotion-sea/visual/features/photos/page.mjs",
+      "sha256": "e7a372d1e2bb3e63f435f3ea37fde859ea73bde53af583a0d74f29eeb29b7e21",
+      "bytes": 2961
+    },
+    {
+      "file": "emotion-sea/visual/features/presence/connected.mjs",
+      "sha256": "d39e27cf83cd1775be4193af016078f64e5a1b9b18fdd8e13c2a5e4667ebfd61",
+      "bytes": 10576
+    },
+    {
+      "file": "emotion-sea/visual/features/presence/page.css",
+      "sha256": "4be6f2be071c5257d9e01214914a6c03fe5b1c276ca1cd7e55844047c173aef8",
+      "bytes": 2318
+    },
+    {
+      "file": "emotion-sea/visual/features/presence/page.mjs",
+      "sha256": "1126c96ac3ceed65af0a4ac019e94adb04b9df6c53b215b936ff4a0ec39cf6e5",
+      "bytes": 3317
+    },
+    {
+      "file": "emotion-sea/visual/features/prompt/connected-receipts.mjs",
+      "sha256": "fbc14616e12a529b8655e069ec379b8e07982031a0042238f49a3d970cc786db",
+      "bytes": 4167
+    },
+    {
+      "file": "emotion-sea/visual/features/prompt/connected.mjs",
+      "sha256": "6c2e4e8517b766227aa4e9eda7580a39b7cc7c465ce9dfcfb6a16e314cca6906",
+      "bytes": 24328
+    },
+    {
+      "file": "emotion-sea/visual/features/prompt/model.mjs",
+      "sha256": "0f545ef91ffc2a8bbe785027ea309268a2958a492111e8e4c4b8ff2971343ae2",
+      "bytes": 1422
+    },
+    {
+      "file": "emotion-sea/visual/features/prompt/page.css",
+      "sha256": "aedb037ffc7c2bad44f2c98c898bc8e7f9b15d08d4c22a551476f55a537148f8",
+      "bytes": 2310
+    },
+    {
+      "file": "emotion-sea/visual/features/prompt/page.mjs",
+      "sha256": "5a9af2cdf778828c1f699827a3bdca9342c6b272d9a0b42557120d994294a389",
+      "bytes": 13103
+    },
+    {
+      "file": "emotion-sea/visual/features/requests/connected.mjs",
+      "sha256": "ddfdf521c66af8dac6b6be66096e89fd734ca674af3c77acd12a82cff375fceb",
+      "bytes": 5932
+    },
+    {
+      "file": "emotion-sea/visual/features/requests/model.mjs",
+      "sha256": "234ab742a9cedf76501548af377b510d1eea305fe2b3447ca54ef5f0f782903a",
+      "bytes": 1580
+    },
+    {
+      "file": "emotion-sea/visual/features/requests/page.mjs",
+      "sha256": "46cde9d59a115572a15051dde30f130f1f439c3b5adf26f0ac9fd13791df34fe",
+      "bytes": 3430
+    },
+    {
+      "file": "emotion-sea/visual/features/requests/projection.mjs",
+      "sha256": "b5ba9f39067ad42c7d61444cd4944cdc6b012745dd11d719684d9c0826a22071",
+      "bytes": 1624
+    },
+    {
+      "file": "emotion-sea/visual/features/requests/requests.css",
+      "sha256": "72cbfb71d0bd857209e952bfaa3387a614fd58e5769461fd0de30604905e0ffb",
+      "bytes": 2075
+    },
+    {
+      "file": "emotion-sea/visual/features/restore/connected.mjs",
+      "sha256": "c0804347a4d9ddb10985166eeec0738ed71f85473fc64416af014c7c0bdadc77",
+      "bytes": 11247
+    },
+    {
+      "file": "emotion-sea/visual/features/restore/model.mjs",
+      "sha256": "fed9ddebb1838c986b72e5995d0025445d4a85e339119b68b888f84575e0c730",
+      "bytes": 512
+    },
+    {
+      "file": "emotion-sea/visual/features/restore/page.mjs",
+      "sha256": "4a2eb10654fbb193094616f1e0d2cb936d8525283b0ee17d23bca16d2a0c5cb7",
+      "bytes": 2281
+    },
+    {
+      "file": "emotion-sea/visual/features/restore/port.mjs",
+      "sha256": "09f20fc7a5cb793e23fa596373f21080cb6439d012ca3bbd59fcae037c2ff828",
+      "bytes": 980
+    },
+    {
+      "file": "emotion-sea/visual/features/restore/restore.css",
+      "sha256": "c3212ea1634a20d9a13a1b716d60d82e79671ea50810a0324fb92b8931d5cfa5",
+      "bytes": 176
+    },
+    {
+      "file": "emotion-sea/visual/features/restore/selection.mjs",
+      "sha256": "ef5df70960f5d2b2e33cedd455d49c5697c01a7915ef88d119555cbeb6f96b31",
+      "bytes": 1431
+    },
+    {
+      "file": "emotion-sea/visual/features/scene/connected.mjs",
+      "sha256": "a47d86bb03527d9dfd484a9cd0a2129240f3af88a9eecba9dfc2549bc06f39d0",
+      "bytes": 8881
+    },
+    {
+      "file": "emotion-sea/visual/features/scene/page.css",
+      "sha256": "1c61cc852e627a2b83e8214052c6f92087a4e595a5b5a9aa768519748f72ef50",
+      "bytes": 1708
+    },
+    {
+      "file": "emotion-sea/visual/features/scene/page.mjs",
+      "sha256": "92cef6d1f30dd7365bd25f64aed933d27bfbe689f2e63411dab8553199289141",
+      "bytes": 4356
+    },
+    {
+      "file": "emotion-sea/visual/features/settings/connected.mjs",
+      "sha256": "db1e6c1164a65d02561f941de39348fc29fb079f8825e110de2f79af914c9078",
+      "bytes": 4290
+    },
+    {
+      "file": "emotion-sea/visual/features/settings/page.css",
+      "sha256": "4765145f82f6bfb1532c7d501c57944d4967761939a0c6d3108ce0b4c4acba7a",
+      "bytes": 2037
+    },
+    {
+      "file": "emotion-sea/visual/features/settings/page.mjs",
+      "sha256": "2e7b82a27674b8be868967defdaf8f4896a70bcf6d0648baea44790b5d78620b",
+      "bytes": 4225
+    },
+    {
+      "file": "emotion-sea/visual/features/sound/connected.mjs",
+      "sha256": "f5d37746922a04fd0e8ef01deb09c9c00fe27da84d91874aaaee8aa7e7806d2d",
+      "bytes": 21694
+    },
+    {
+      "file": "emotion-sea/visual/features/sound/feature-audio.mjs",
+      "sha256": "179c03509098331a6ebcd6e2984077ffd19835ec5c491522149bdff87a06f037",
+      "bytes": 2489
+    },
+    {
+      "file": "emotion-sea/visual/features/sound/materials-view.mjs",
+      "sha256": "d39a784accd219942243726f0aa10437b22adfc611340cde3437b4004a3a3e86",
+      "bytes": 3069
+    },
+    {
+      "file": "emotion-sea/visual/features/sound/media-session.mjs",
+      "sha256": "0ed44dcece183e42c4b80a11516cf2e3f01af83f53e9a6ae95eb6134751e9fc1",
+      "bytes": 4909
+    },
+    {
+      "file": "emotion-sea/visual/features/sound/model.mjs",
+      "sha256": "ca3029adb52a097926d428ade7973429cae66d36c0bb00153b326fbefc3df5f5",
+      "bytes": 2036
+    },
+    {
+      "file": "emotion-sea/visual/features/sound/page.css",
+      "sha256": "bd514dad76a5a568ebfb7c524f451533dfc05e01ffd866c9db50f9a9e06777da",
+      "bytes": 2508
+    },
+    {
+      "file": "emotion-sea/visual/features/sound/page.mjs",
+      "sha256": "487f274045e26c44405cc68246da296a14f9aef0606a6d8a5d5214ebf7134836",
+      "bytes": 4854
+    },
+    {
+      "file": "emotion-sea/visual/features/sound/process-view.mjs",
+      "sha256": "5badb34ab8a91b2a635f0e6e34531478403092cd9f21f7b28f538778fa3e02ea",
+      "bytes": 2125
+    },
+    {
+      "file": "emotion-sea/visual/features/sound/voice-view.mjs",
+      "sha256": "21e8e4a49a284fdceb1a539a7c9b0815759a14b2b09ff2db0a39b1bbd9c7ed58",
+      "bytes": 2861
+    },
+    {
+      "file": "emotion-sea/visual/features/storage/connected.mjs",
+      "sha256": "833d5f010cf5626ad1081640d4bf1a4f7bb1546c975d51709baf330f2a9de870",
+      "bytes": 4461
+    },
+    {
+      "file": "emotion-sea/visual/features/storage/model.mjs",
+      "sha256": "53607cb94b79bbbe90ba9886d3ec9e9b6ab62c2ba26544f64e80b48fc09e317a",
+      "bytes": 518
+    },
+    {
+      "file": "emotion-sea/visual/features/storage/page.mjs",
+      "sha256": "5b022edb2c8e94d9b62a7399c28c6d67cb6d51878fd297550913e8102420f6b9",
+      "bytes": 1068
+    },
+    {
+      "file": "emotion-sea/visual/features/storage/storage.css",
+      "sha256": "254b513aa7119b255b639cb0bdaab33653b147d6ff4417661e3d4d5ffd198a21",
+      "bytes": 199
+    },
+    {
+      "file": "emotion-sea/visual/features/summary/connected.mjs",
+      "sha256": "4cd339d806ba4e70a7b4a29aa3d926a8895fd0944eb22d78a8d49355cec90d58",
+      "bytes": 11623
+    },
+    {
+      "file": "emotion-sea/visual/features/summary/page.css",
+      "sha256": "a8b3f637731fd1c1137da625fee5f99def440439706bd52488f59c04fff4af99",
+      "bytes": 2617
+    },
+    {
+      "file": "emotion-sea/visual/features/summary/page.mjs",
+      "sha256": "04c68fcef4d77dec87c24cd3645bba14fea5d1beaf16c2e2e76802b046d0f047",
+      "bytes": 5017
+    },
+    {
+      "file": "emotion-sea/visual/features/theater/connected.mjs",
+      "sha256": "3b3ec9a3a2e42549094709d767913e4cbd2b181af6e0c1908633d1e4883bca1f",
+      "bytes": 20777
+    },
+    {
+      "file": "emotion-sea/visual/features/theater/model.mjs",
+      "sha256": "2ac2e5efa9fc3f73a298bb4a363f486d1889ef710772569ea222cf8b84081199",
+      "bytes": 589
+    },
+    {
+      "file": "emotion-sea/visual/features/theater/page.css",
+      "sha256": "5df38df3cc31eeef2966dc072f206af0ab1425e810071c89091cfe2bb3c0650f",
+      "bytes": 2296
+    },
+    {
+      "file": "emotion-sea/visual/features/theater/page.mjs",
+      "sha256": "6de228b66321353765e8f8cdffe3bdb9a24487ff1250ec7ec08ec462da503dab",
+      "bytes": 10204
+    },
+    {
+      "file": "emotion-sea/visual/features/thought/connected.mjs",
+      "sha256": "2cb74e986aaffa8d8934722a1cbde14d28bd253a05f6820b087d464c942b2b9d",
+      "bytes": 10214
+    },
+    {
+      "file": "emotion-sea/visual/features/thought/page.css",
+      "sha256": "332546e6f6271a5d2265acda4af7cd21c2defc8f42b4ed82ac690f658cc34c6d",
+      "bytes": 7197
+    },
+    {
+      "file": "emotion-sea/visual/features/thought/page.mjs",
+      "sha256": "caebed70efb0b05982e22c4897a83e0238e7c8a9cba943bdeb50579322d12726",
+      "bytes": 8482
+    },
+    {
+      "file": "emotion-sea/visual/features/usage/connected.mjs",
+      "sha256": "b7c79579d2adc64d63586fd33ca0ccebda67844d4c9d549e0bb3f60ed3c9f2eb",
+      "bytes": 5239
+    },
+    {
+      "file": "emotion-sea/visual/features/usage/model.mjs",
+      "sha256": "251cb4990fc641282130d6b8eaf08ad0db55ef5365fb6db4dda4d157af398206",
+      "bytes": 1952
+    },
+    {
+      "file": "emotion-sea/visual/features/usage/page.mjs",
+      "sha256": "1b31c50aed2920bfcba8b722be7a2617ab780b71d378d863b5235e9b4a82740b",
+      "bytes": 1608
+    },
+    {
+      "file": "emotion-sea/visual/features/usage/usage.css",
+      "sha256": "518194370c0eb2e89dde765b15cd9139aceb162da3a7dab660242d602ac63351",
+      "bytes": 1686
+    },
+    {
+      "file": "emotion-sea/visual/features/wake/connected.mjs",
+      "sha256": "8298e14a47e20d1fcb57e7aa1a884586df2eeb9042d07658c59d53ebe2cdf4f7",
+      "bytes": 15336
+    },
+    {
+      "file": "emotion-sea/visual/features/wake/page.css",
+      "sha256": "a94c08a71b845457e73e2bc6b872480d51e985f22ffa980c53b7dfd52d9343da",
+      "bytes": 4511
+    },
+    {
+      "file": "emotion-sea/visual/features/wake/page.mjs",
+      "sha256": "8926443cf9395e21a27b8fe6dd261e44463c6f5ffc4773f0de8aafdc7479d2dc",
+      "bytes": 7738
+    },
+    {
+      "file": "emotion-sea/visual/features/wake/record-view.mjs",
+      "sha256": "f61fcbdb9cb245f1c0ef012538845e176e6246ddaa5e9fb7d3a833c7364b03cc",
+      "bytes": 2239
+    },
+    {
+      "file": "emotion-sea/visual/features/watch/connected.mjs",
+      "sha256": "36f90d22b5edeb96d9446f365a95c9bf85edc805df7275d8d8d9239303b5a1af",
+      "bytes": 6906
+    },
+    {
+      "file": "emotion-sea/visual/features/watch/page.css",
+      "sha256": "9154d3cafc30921b79b2e386f257d732decf7b40502191de59a0b5dc1bf54e9e",
+      "bytes": 1449
+    },
+    {
+      "file": "emotion-sea/visual/features/watch/page.mjs",
+      "sha256": "1bba6ff1f94a5c69c1c2412e32f63eccd472dfa722344629e51646d7c58465cb",
+      "bytes": 2110
+    },
+    {
+      "file": "emotion-sea/visual/features/worldbook/connected.mjs",
+      "sha256": "349a90db3104786ba4cd5477d77e56111ea6c4f47512f0f1d4e25217c5b6248c",
+      "bytes": 18968
+    },
+    {
+      "file": "emotion-sea/visual/features/worldbook/files.mjs",
+      "sha256": "bc92fc9ac75b445b2081437dcaaab461c94973ec2d9b18da62d00192bb97e366",
+      "bytes": 1421
+    },
+    {
+      "file": "emotion-sea/visual/features/worldbook/LICENSE.txt",
+      "sha256": "571cb1147ff7fee39eb28e4dbc7508971c758d4e96b8666021e862eff7d4dcb3",
+      "bytes": 1066
+    },
+    {
+      "file": "emotion-sea/visual/features/worldbook/model.mjs",
+      "sha256": "9119057db3ede14dd2e262f40145a0e22bf34a08193d30eaa6d1efb62ca3c62d",
+      "bytes": 4540
+    },
+    {
+      "file": "emotion-sea/visual/features/worldbook/NOTICE.txt",
+      "sha256": "b900949756d2afebcc429068fc75fcdc1570d8c78bf8ffa474b2b113b4e2349c",
+      "bytes": 376
+    },
+    {
+      "file": "emotion-sea/visual/features/worldbook/page.css",
+      "sha256": "18674491365b9baa09338de0861315190598942dba6ee62339aeb1b475ec7246",
+      "bytes": 4320
+    },
+    {
+      "file": "emotion-sea/visual/features/worldbook/page.mjs",
+      "sha256": "af01b67080f47618a3900af2b53238ebbf2c9897c410745d8520c30e613789ee",
+      "bytes": 12019
+    },
+    {
+      "file": "emotion-sea/visual/pages/calendar/archive.mjs",
+      "sha256": "a3953c90eafce0e43e53a46f05d1bafe79bb9c335d4cb85cad4f3a7f1ad9a4d4",
+      "bytes": 2568
+    },
+    {
+      "file": "emotion-sea/visual/pages/calendar/calendar.css",
+      "sha256": "3a0055b7dcc8ede7e59a05faf378769dce04723f6e22bed39ae2d38ac4205b65",
+      "bytes": 11770
+    },
+    {
+      "file": "emotion-sea/visual/pages/calendar/connected.mjs",
+      "sha256": "43bbb0727d827c9f0d87e82d95bf615bdf7e22d5c2a4d42ef8ae1699dd4fa311",
+      "bytes": 12079
+    },
+    {
+      "file": "emotion-sea/visual/pages/calendar/model.mjs",
+      "sha256": "3df11ed8567a48ffe8de50e2d8abfbce4a6e5d5a7cf7addec7c86847198c1070",
+      "bytes": 2686
+    },
+    {
+      "file": "emotion-sea/visual/pages/calendar/page.mjs",
+      "sha256": "8546be0c96ce3819dac67b1d6babd41385423a20e859896de334ffc491ad7495",
+      "bytes": 3622
+    },
+    {
+      "file": "emotion-sea/visual/pages/home/home.css",
+      "sha256": "5606dfebd80a0ade35dfa69cfc4d62f1dc0aa9f8c8942280776a62f6ce33df7e",
+      "bytes": 762
+    },
+    {
+      "file": "emotion-sea/visual/pages/home/page.mjs",
+      "sha256": "23e42de6c6b0693debd58278d21df82f85bc686af5ff48ac3a52e7be01ac64eb",
+      "bytes": 1844
+    },
+    {
+      "file": "emotion-sea/visual/pages/hub/desktop.css",
+      "sha256": "f6f1c12761c3a055aad43a62c608a0c818dbc6add5d0dbb9a46806e288fa64f8",
+      "bytes": 1659
+    },
+    {
+      "file": "emotion-sea/visual/pages/hub/desktop.mjs",
+      "sha256": "985d0e27ce131d5871e8715b84654213878d571174b8843a9e29f42629a45f1a",
+      "bytes": 3327
+    },
+    {
+      "file": "emotion-sea/visual/pages/hub/destinations.mjs",
+      "sha256": "9a1a34c188a9ac0abe5b3838540b05bc678c48d6caad0cfca8d6c5ae781ef295",
+      "bytes": 1059
+    },
+    {
+      "file": "emotion-sea/visual/pages/hub/hub.css",
+      "sha256": "73974e62b317bf4778223bf851715a21ea7a07ecd3eca3c10072fb8badb80f91",
+      "bytes": 6212
+    },
+    {
+      "file": "emotion-sea/visual/pages/hub/page.mjs",
+      "sha256": "74eee3cd578e86c4bf4f04566cfbf51534427c91733efd7dcf43e3a9ef613cb8",
+      "bytes": 4229
+    },
+    {
+      "file": "emotion-sea/visual/pages/now/connected.mjs",
+      "sha256": "ded6aba1e41eb00e4a007f0cdac8874b9d31500803e88b87a691e1c1b020a1e7",
+      "bytes": 9684
+    },
+    {
+      "file": "emotion-sea/visual/pages/now/curves.mjs",
+      "sha256": "0a3455ff49adc4a962e3e23247c1997d7a0430e188b8245d9e52a9022a2fb19a",
+      "bytes": 5329
+    },
+    {
+      "file": "emotion-sea/visual/pages/now/now.css",
+      "sha256": "005a9caf288555eb46bd25add715f246300bb15245637976551b1868d0921061",
+      "bytes": 12106
+    },
+    {
+      "file": "emotion-sea/visual/pages/now/page.mjs",
+      "sha256": "a490076f60b63b8b2d8b99e79564763c16fc5810676be68c14ac6fd53d3f2256",
+      "bytes": 5244
+    },
+    {
+      "file": "emotion-sea/visual/registry.mjs",
+      "sha256": "cb0349cf440202e23906b3cdfd393b7f285d4739388ce5b17ed9002e2bab2a46",
+      "bytes": 2560
+    },
+    {
+      "file": "emotion-sea/visual/sea-manifest.webmanifest",
+      "sha256": "a700829fe090385b7077ec34bd2d3b92ac00067ef5ff25e7c8c998b7a42381d3",
+      "bytes": 379
+    },
+    {
+      "file": "emotion-sea/visual/sea-worker.mjs",
+      "sha256": "9fde5966d80f1200a0bf20f1a3bd565bfdb836ec935d4c707a11af2d352d2c4d",
+      "bytes": 1272
+    },
+    {
+      "file": "emotion-sea/visual/shared/controls.css",
+      "sha256": "3e2203b0b458c5e2171a60bd1c21601730828a720773aeb7d27cdf3b8b262417",
+      "bytes": 7119
+    },
+    {
+      "file": "emotion-sea/visual/shared/controls.mjs",
+      "sha256": "d8acdd40194a2a7d2609e28dd72b6a3b7e84cfd2ea57d9a4a05f615789600b03",
+      "bytes": 5704
+    },
+    {
+      "file": "emotion-sea/visual/shared/depth.css",
+      "sha256": "49d5b6d500d1af0890ff4168adcfa29d09d27c8c73188bb7ae65648c3c827450",
+      "bytes": 2699
+    },
+    {
+      "file": "emotion-sea/visual/shared/dom.mjs",
+      "sha256": "072c563a5d1dcb38604ac7161f0c0e6c1c4fccacc61fea452c224a8814608e7b",
+      "bytes": 370
+    },
+    {
+      "file": "emotion-sea/visual/shared/edge-back.mjs",
+      "sha256": "f33697f54ca5b98318bda60c35ad1aaabd588fdaf2fd3a7f4e71c7e9e074eb08",
+      "bytes": 4762
+    },
+    {
+      "file": "emotion-sea/visual/shared/feature-resource.mjs",
+      "sha256": "2c10bed0227cbcbf508b406af5df49481b545c9c8bb59f85294db1deaf28d579",
+      "bytes": 4839
+    },
+    {
+      "file": "emotion-sea/visual/shared/glass/dock.mjs",
+      "sha256": "99ae2ac856df1bbe67116556d4810d1732bf7c7c1cf60f207f94298e749f1da5",
+      "bytes": 8130
+    },
+    {
+      "file": "emotion-sea/visual/shared/glass/material.css",
+      "sha256": "bd5bc7002020fc49e7e6b533ea071feea31369d9602c621803ff2fd29de2bf4e",
+      "bytes": 847
+    },
+    {
+      "file": "emotion-sea/visual/shared/glass/official/engine.mjs",
+      "sha256": "b9eb492db8a033a0d5e99c7f545d11d7f5c16c4a19e8b0b1ff6209b7164bf3ca",
+      "bytes": 181142
+    },
+    {
+      "file": "emotion-sea/visual/shared/glass/official/engine.ts",
+      "sha256": "59740922602553684212aded79fae149e0284843b67629c0f46af0b89c3686d1",
+      "bytes": 181142
+    },
+    {
+      "file": "emotion-sea/visual/shared/glass/official/LICENSE.txt",
+      "sha256": "d2efc5797d974d50e4a7e6270bd6564be163ce3406d58398c5ddbc886e08d669",
+      "bytes": 1080
+    },
+    {
+      "file": "emotion-sea/visual/shared/glass/official/NOTICE.txt",
+      "sha256": "ff854a7536d7b447922660e328edb1629076a2e95f3aa248a569192e16fa1a3e",
+      "bytes": 584
+    },
+    {
+      "file": "emotion-sea/visual/shared/glass/shell-material.mjs",
+      "sha256": "dcc2f0c4aa82fbbc6c15477be95617741314b09bb91a2d6731930af4adc47dd0",
+      "bytes": 7872
+    },
+    {
+      "file": "emotion-sea/visual/shared/icons.mjs",
+      "sha256": "66978fbfed81e589e0dca708a56538cf32cb689e652d3a40f1835c35a0c57dd3",
+      "bytes": 943
+    },
+    {
+      "file": "emotion-sea/visual/shared/navigation.css",
+      "sha256": "2b0d4fe54e48045ac0c080c60c2c72d043512d6da86fe1f6fcdd743f3c3b17a8",
+      "bytes": 6313
+    },
+    {
+      "file": "emotion-sea/visual/shared/navigation.mjs",
+      "sha256": "956d44b6ddb56f5bf074c7722d0a2d32fe49dec22cc735d52f1da5882fbbea30",
+      "bytes": 11773
+    },
+    {
+      "file": "emotion-sea/visual/shared/notice.mjs",
+      "sha256": "bdf29044e95709cf9f22d6f715f63ed6360b4ce2c427ede35f4b473d52596585",
+      "bytes": 4081
+    },
+    {
+      "file": "emotion-sea/visual/shared/page-protection.mjs",
+      "sha256": "91a82d33e5b9cb345e96dd1572f339fae12752c6a32888fd8055f05c0108ff82",
+      "bytes": 1572
+    },
+    {
+      "file": "emotion-sea/visual/shared/page-state.css",
+      "sha256": "6674e0e9c29d331b43a82eebc7cb9709aefde5711871f8320738af132171f765",
+      "bytes": 1548
+    },
+    {
+      "file": "emotion-sea/visual/shared/page-state.mjs",
+      "sha256": "8eaa56ba122299cbbe57a55955513a4495647ae2b85531a23d978de6f5fa342d",
+      "bytes": 1762
+    },
+    {
+      "file": "emotion-sea/visual/shared/preference-state.mjs",
+      "sha256": "12a1a96b3de40deccbb3b053071606277e758661a7782a151db73d8784bfe31e",
+      "bytes": 898
+    },
+    {
+      "file": "emotion-sea/visual/shared/push-destination.mjs",
+      "sha256": "b72a19efc94aad7270289c8e5c2e0ebe94b562d8032e04410a55e5923f8ba1a8",
+      "bytes": 442
+    },
+    {
+      "file": "emotion-sea/visual/shared/theater-body.mjs",
+      "sha256": "900df571f25353744f30802bcbf1b9529cb4b126ee604493f1458a07db70c8b1",
+      "bytes": 1094
+    },
+    {
+      "file": "emotion-sea/visual/shell/background.css",
+      "sha256": "3d2bed000e4f2c23d49759747fd9fac7f8f19f50138e106f4683c9bc23888c0a",
+      "bytes": 773
+    },
+    {
+      "file": "emotion-sea/visual/shell/dom.mjs",
+      "sha256": "7985b5e59521ce24d004928418ecb748e9558ad1eae46f74bc0e8ed64cd85e8c",
+      "bytes": 1151
+    },
+    {
+      "file": "emotion-sea/visual/shell/shell.css",
+      "sha256": "555536c862204cd449cd041eaaeb4d87ae8ea49f035e8cb8989556fa0ab7bc91",
+      "bytes": 15230
+    },
+    {
+      "file": "emotion-sea/visual/shell/shell.mjs",
+      "sha256": "3dd527c6092777d969d3e8868f9dc022bc30528110b4c566f57a3628872e6d3b",
+      "bytes": 19149
+    },
+    {
+      "file": "emotion-sea/visual/styles/base.css",
+      "sha256": "6c1f4bc2d45a659ee539713a54fa8c880e3bc1a6b452f37414d37a2271b3678c",
+      "bytes": 6469
+    },
+    {
+      "file": "emotion-sea/visual/styles/chat.css",
+      "sha256": "4b7b2909c045c605983d458c049da4c1c3b92e3799260f917b6940e1685c1979",
+      "bytes": 14228
+    },
+    {
+      "file": "emotion-sea/visual/styles/desktop.css",
+      "sha256": "484b6faa499956f613c78a9334cdb1d938edda1af9a4e5366145c79261d4f6f7",
+      "bytes": 24275
+    },
+    {
+      "file": "emotion-sea/visual/styles/overlays.css",
+      "sha256": "ef3a98471af2c2c812cda5cff8ce1829a4541e94283009d86f968f713e84c0fe",
+      "bytes": 9811
+    },
+    {
+      "file": "emotion-sea/visual/styles/phone.css",
+      "sha256": "bb16540d874b131abba4aba2c8085d16b3814b3201ec12cc1fadb8b0d9788fb5",
+      "bytes": 13874
+    },
+    {
+      "file": "emotion-sea/visual/work-live.html",
+      "sha256": "e6445ebc31a0f59ab7ec9270ddf1234a9d48157dbe3a714eb31caac3a2e5fc7a",
+      "bytes": 737
+    },
+    {
+      "file": "emotion-sea/visual/work/app.mjs",
+      "sha256": "a85117eb274efb08280c4ad9974872faa6b57b27e22b17c879607f2d9657cf94",
+      "bytes": 955
+    },
+    {
+      "file": "emotion-sea/visual/work/attachments.mjs",
+      "sha256": "b01559d9d2f4a948b5bdef4e7608f51e1f33190a6af4f452cb1a749c4249fc18",
+      "bytes": 3558
+    },
+    {
+      "file": "emotion-sea/visual/work/connected.mjs",
+      "sha256": "5473cfceb2293e401245433f852937c2566861f3ed9783689e50275ab9a33115",
+      "bytes": 39466
+    },
+    {
+      "file": "emotion-sea/visual/work/files.mjs",
+      "sha256": "afdb353f3c9ab5cfc5312e13e4f90e67cde3b33138c4a4e979fd277ca437eff2",
+      "bytes": 7016
+    },
+    {
+      "file": "emotion-sea/visual/work/live.mjs",
+      "sha256": "0fa5a3f590c509587cd11d88d06bffc4b65dcc5a6184e6c57b4af552794a6e70",
+      "bytes": 4846
+    },
+    {
+      "file": "emotion-sea/visual/work/native-panels.mjs",
+      "sha256": "e3ff601a862aa9dc7f2310f315caab35090ef82763b61fc441dca5d7c6667cfe",
+      "bytes": 2200
+    },
+    {
+      "file": "emotion-sea/visual/work/resource.mjs",
+      "sha256": "1202c42f265c7f3c53faa3c7b154acf0b746e6ea21d7a5460f0991b08d416c5b",
+      "bytes": 12386
+    },
+    {
+      "file": "emotion-sea/visual/work/work.css",
+      "sha256": "48644a0e6503498184c15e511afd2949d497d7984187c471aefdd471e1de0acd",
+      "bytes": 21272
+    },
+    {
+      "file": "emotion-sea/visual/work/workspace.mjs",
+      "sha256": "f90149895c1e960ded96279d20c3eddae4aa5f0b6682c154c24d9a6c356ea4e4",
+      "bytes": 2649
+    }
+  ],
+  "entry_adaptation": "Preview app module, preview badge stylesheet, no PWA manifest",
+  "simulation_origin": "Existing synthetic visual-chat-runtime.mjs fixture; no production transport"
+}

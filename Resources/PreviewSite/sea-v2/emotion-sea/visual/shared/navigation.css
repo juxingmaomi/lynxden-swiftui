@@ -1,0 +1,43 @@
+html[data-sea-v2] .sea-v2-route{height:100%;min-height:0;overflow:auto;overscroll-behavior:contain;position:relative}
+html[data-sea-v2] .sea-v2-route-content{min-height:0;height:100%;position:relative}
+html[data-sea-v2] .sea-v2-route-head{position:sticky;z-index:15;top:0;display:flex;align-items:center;gap:14px;padding:12px 18px;color:var(--sv-ink);background:color-mix(in srgb,var(--sv-card-solid) 75%,transparent);backdrop-filter:var(--sv-card-blur);font:14px/1.5 var(--sv-sans);border-bottom:1px solid var(--sv-hair)}
+html[data-sea-v2] .sea-v2-route-head small{margin-left:auto;font-size:10px;color:var(--sv-faint)}
+html[data-sea-v2] .sea-v2-route-back{padding:5px 9px;border:0;border-radius:16px;background:transparent;font:inherit;color:var(--sv-amber)}
+html[data-sea-v2] .sea-v2-route-head+.sea-v2-route-content{height:calc(100% - 54px)}
+html[data-sea-v2][data-device=phone] .sea-v2-route-head{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+html[data-sea-v2][data-device=phone] .sea-v2-route-head{height:calc(72px + env(safe-area-inset-top,0px));padding:calc(16px + env(safe-area-inset-top,0px)) 18px 14px;background:rgba(248,252,255,.2);backdrop-filter:blur(12px);border-bottom:1px solid var(--sv-hair)}
+html[data-sea-v2][data-device=phone] .sea-v2-route-head>span{position:absolute;left:70px;right:70px;text-align:center;pointer-events:none;font:16px/1.4 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif}
+html[data-sea-v2][data-device=phone] .sea-v2-route-back{display:grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid var(--sv-edge);border-radius:50%;background:var(--sv-card);backdrop-filter:blur(12px);color:var(--sv-soft);font:27px/1 system-ui,sans-serif;padding:0}
+html[data-sea-v2][data-device=phone] .sea-v2-route-head+.sea-v2-route-content{height:calc(100% - 72px - env(safe-area-inset-top,0px))}
+html[data-sea-v2][data-device=desktop][data-route-kind=panel] .sea-v2-page-host{inset:0;z-index:95;border:0;overflow:hidden;pointer-events:none}
+html[data-sea-v2][data-device=desktop][data-route-kind=panel] .sea-v2-route{position:fixed;top:66px;left:50%;transform:translateX(-50%);width:min(760px,86vw);height:calc(100dvh - 94px);max-height:calc(100dvh - 94px);border:1px solid var(--sv-edge);border-radius:20px;background:rgba(248,252,255,.88);backdrop-filter:blur(22px) saturate(1.22);box-shadow:0 24px 64px rgba(2,10,18,.34),inset 0 1px 0 rgba(255,255,255,.24);pointer-events:auto;overflow:hidden}
+html[data-sea-v2][data-device=desktop][data-route-kind=panel][data-theme=harbor] .sea-v2-route{background:rgba(11,22,36,.88)}
+html[data-sea-v2][data-device=desktop][data-route-kind=panel] .sea-v2-route-head{height:60px;padding:16px 22px 12px;gap:12px;background:transparent;font:600 20px var(--sv-serif);letter-spacing:2px}
+html[data-sea-v2][data-device=desktop][data-route-kind=panel] .sea-v2-route-head small{font:10px/1.4 var(--sv-sans);letter-spacing:0}
+html[data-sea-v2][data-device=desktop][data-route-kind=panel] .sea-v2-route-back{border:1px solid var(--sv-hair);border-radius:6px;padding:6px 8px;min-height:28px;background:transparent;font:13px/1 system-ui,sans-serif;letter-spacing:0;color:var(--sv-soft)}
+html[data-sea-v2][data-device=desktop][data-route-kind=panel] .sea-v2-route-content{height:calc(100% - 60px);overflow:auto}
+html[data-sea-v2][data-device=desktop][data-route-kind=panel] .sea-v2-route-content>.sea-feature{padding:20px 22px}
+html[data-sea-v2][data-device=desktop][data-route-kind=panel] .sea-v2-route{display:flex;flex-direction:column}
+html[data-sea-v2][data-device=desktop][data-route-kind=panel] .sea-v2-route-head{flex:none}
+html[data-sea-v2][data-device=desktop][data-route-kind=panel] .sea-v2-route-content{flex:1 1 auto;min-height:0;height:auto}
+html[data-sea-v2][data-device=desktop][data-route-kind=panel] .sf-owner-slot{flex:none;padding:0!important;background:transparent;min-width:0}
+html[data-sea-v2][data-device=desktop][data-route-kind=panel] .sf-owner-tools{font:13px/1.5 var(--sv-serif);letter-spacing:0}
+html[data-sea-v2][data-device=desktop][data-route-kind=panel] .sf-owner-tabs{padding:9px 16px!important;border-bottom:1px solid var(--sv-hair);min-height:52px}
+html[data-sea-v2][data-device=desktop][data-route-kind=panel] .sf-owner-footer{padding:14px 22px!important;border-top:1px solid var(--sv-hair);background:rgb(251,250,246)}
+html[data-sea-v2][data-device=desktop][data-route-kind=panel][data-theme=harbor] .sf-owner-footer{background:rgb(22,32,46)}
+html[data-sea-v2][data-device=desktop] .sf-owner-tools .sea-desktop-settings-utilities{padding:0;border:0;flex-wrap:nowrap}
+html[data-sea-v2][data-device=desktop] .sf-owner-tabs .sea-desktop-settings-tabs{padding:0;border:0;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}
+html[data-sea-v2][data-device=desktop] .sea-v2-route[data-owner=settings] .sea-v2-route-head{height:67px}
+html[data-sea-v2] .sea-v2-panel-backdrop{position:fixed;inset:0;background:rgba(6,16,26,.3);backdrop-filter:blur(4px);pointer-events:auto}
+html[data-sea-v2][data-device=phone] .sea-v2-route.has-footer{display:flex;flex-direction:column;overflow:hidden}
+html[data-sea-v2][data-device=phone] .has-footer .sea-v2-route-head{flex:none}
+html[data-sea-v2][data-device=phone] .has-footer .sea-v2-route-content{flex:1 1 auto;min-height:0;height:auto;overflow:auto}
+html[data-sea-v2][data-device=phone] .sf-owner-slot{padding:0;flex:none;background:transparent}
+html[data-sea-v2][data-device=phone] .sf-owner-footer{padding:8px 16px;border-top:1px solid var(--sv-hair);background:var(--sf-card,var(--sv-card));backdrop-filter:var(--sv-card-blur)}
+html[data-sea-v2][data-device=phone] .sf-owner-tools{margin-left:8px;font-size:12px}
+html[data-sea-v2][data-device=phone] .sea-v2-route{display:flex;flex-direction:column;overflow:hidden}
+html[data-sea-v2][data-device=phone] .sea-v2-route-head{flex:none}
+html[data-sea-v2][data-device=phone] .sea-v2-route-content{flex:1 1 auto;height:auto;min-height:0;overflow:auto}
+html[data-sea-v2][data-fullscreen=true] :is(.sea-dock,.sea-v2-skybar,.dj-sidebar,.sea-v2-note-leaf,.sea-v2-demo-mark){display:none!important}
+html[data-sea-v2][data-fullscreen=true] .sea-v2-page-host{inset:0;z-index:200;border:0;overflow:hidden}
+html[data-sea-v2][data-device=phone][data-keyboard=true] .sea-v2-page-host{bottom:var(--sv-keyboard-inset,0px)}

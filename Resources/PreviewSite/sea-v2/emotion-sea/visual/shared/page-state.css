@@ -1,0 +1,9 @@
+html[data-sea-v2] .sea-v2-page-state-controls{position:relative;z-index:1;width:fit-content;margin:12px auto;padding:5px 10px;border:1px solid var(--sv-hair);border-radius:14px;color:var(--sv-faint);background:transparent;font:11px/1.4 system-ui,sans-serif}
+html[data-sea-v2] .sea-v2-page-state-controls summary{cursor:pointer}
+html[data-sea-v2] .sea-v2-page-state-controls select{display:block;margin:8px 0 2px;border:1px solid var(--sv-hair);border-radius:8px;padding:5px;color:var(--sv-ink);background:var(--sv-card-solid);font:12px/1.4 system-ui,sans-serif}
+html[data-sea-v2] .sea-v2-page-state-status{position:relative;margin:18px;padding:10px 14px;border:1px solid var(--sv-edge);border-radius:18px;color:var(--sv-ink);background:var(--sv-card);font:13px/1.5 system-ui,sans-serif}
+html[data-sea-v2] .sea-v2-page-state-status button{margin-left:10px;border:1px solid var(--sv-hair);border-radius:12px;padding:4px 8px;color:var(--sv-amber);background:transparent;font:inherit}
+html[data-sea-v2] .sea-v2-page-state-status[hidden],html[data-sea-v2] .sea-v2-page-state-status button[hidden],html[data-sea-v2] .sea-v2-page-state-hidden{display:none!important}
+/* Demonstration controls do not move the original page or its fixed footer. */
+html[data-sea-v2] .sea-v2-page-state-controls{position:fixed;left:6px;bottom:calc(3px + env(safe-area-inset-bottom,0px));z-index:125;margin:0;padding:1px 5px;font-size:9px;border-radius:8px;background:var(--sv-card-solid)}
+html[data-sea-v2] .sea-v2-page-state-controls[open]{padding:8px 10px;font-size:12px}

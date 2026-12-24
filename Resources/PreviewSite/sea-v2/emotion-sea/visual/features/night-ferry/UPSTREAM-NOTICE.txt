@@ -1,0 +1,21 @@
+Night Ferry by miya-tonya, MIT license (see LICENSE).
+Source: https://github.com/miya-tonya/night-ferry
+Pinned upstream commit: 24ad0cee1d63e812a7c11cd34f9ff473be1ab3b8 (2026-11-22).
+
+Lynx den integration patches (2026-11-25):
+- Keep original reader, writer tools, wishes, logs, themes and image approval pipeline.
+- Injectable network transport and enable/readiness gates; cancellable image searches
+  retain pending state on pause and can resume after re-enable or process restart.
+- Reject image-marker writes explicitly when the picture model is not configured.
+- Restrict Commons downloads to Wikimedia HTTPS origins, reject redirects, and
+  bound response/image decoding sizes. Keep article/image responses private.
+- Expose activity state and reader master-switch state to the host application.
+
+Local wrapper night-ferry-service.js supplies authentication integration, credential
+storage, configuration, model adapters, fixed UTC+08:00, and notification callbacks.
+
+Lynx den review continuation (2026-11-29):
+- Guide the writer to check/review images in the current bounded tool loop after
+  writing or rejecting, including when a 25-second check still reports searching.
+- Preserve the four-search-round cap, cancellation, host tool/time budgets and
+  normal-wake recovery. No image-ready wake callback or extra scheduler is added.

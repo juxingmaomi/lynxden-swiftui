@@ -1,0 +1,4 @@
+Clear Han Serif Regular, Version 1.10 (2024-02-25)
+Unmodified font subsets supplied by ZeoSeven, matching the Muse v04 stylesheet.
+Source: https://fontsapi.zeoseven.com/79/main/result.css
+License: SIL Open Font License 1.1; see OFL-1.1.txt and the font metadata.

@@ -1,0 +1,22 @@
+html[data-sea-v2] .sea-feature[data-feature=co-reading]{font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:16px}
+html[data-sea-v2] .cr-heading{font-size:20px;font-weight:600;line-height:1.5;margin:4px 0 20px}
+html[data-sea-v2] .cr-muted{font-size:14px;line-height:1.65;color:var(--sv-soft);margin:12px 0 16px}
+html[data-sea-v2] .cr-controls{border:0;padding:0;margin:0;min-width:0}
+html[data-sea-v2] .cr-card{border:1px solid var(--sv-edge);border-radius:22px;padding:16px;margin:0 0 14px;background:rgba(255,254,251,.36)}
+html[data-sea-v2][data-theme=harbor] .cr-card{background:rgba(14,28,44,.3)}
+html[data-sea-v2] .cr-card h3{font-size:14px;margin:0 0 12px}
+html[data-sea-v2] .cr-imports summary{font-size:14px;font-weight:500;cursor:pointer}
+html[data-sea-v2] .cr-imports[open]>summary{margin-bottom:16px}
+html[data-sea-v2] .cr-field{display:flex;flex-direction:column;gap:7px;margin:0 0 14px;font-size:14px}
+html[data-sea-v2] .cr-field select{width:100%;min-height:44px;border:1px solid var(--sv-hair);border-radius:13px;padding:6px 10px;color:var(--sv-ink);background:var(--sv-card);font:inherit}
+html[data-sea-v2] .cr-actions{display:flex;gap:8px;flex-wrap:wrap}
+html[data-sea-v2] .cr-excerpt{white-space:pre-wrap;overflow-wrap:anywhere;max-height:330px;overflow:auto;font-size:15px;line-height:1.7}
+html[data-sea-v2] .cr-annotation{border-top:1px solid var(--sv-hair);padding:10px 0}
+html[data-sea-v2] .cr-annotation summary{cursor:pointer}
+html[data-sea-v2] .cr-status{font-size:13px;color:var(--sv-soft)}
+html[data-sea-v2] .cr-library[hidden]{display:none}
+html[data-sea-v2] [data-feature=co-reading] .cr-enable{flex-direction:row-reverse;justify-content:space-between;font-size:15px;margin:20px 0 26px}
+html[data-sea-v2] .cr-heading{font-weight:600;margin:6px 0 24px}
+html[data-sea-v2][data-device=desktop] .sea-feature[data-feature=co-reading]{font-family:var(--sv-serif);padding:0}
+html[data-sea-v2][data-device=desktop] .cr-card{border-radius:4px;background:var(--sf-field)}
+html[data-sea-v2][data-device=desktop] .cr-field select{border-radius:4px}

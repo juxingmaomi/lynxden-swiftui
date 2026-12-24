@@ -1,0 +1,55 @@
+html[data-sea-v2] [data-feature=body]{--feature-card:#f4f2ec;--feature-hair:#ddd9cd;font-size:16px}
+html[data-sea-v2][data-theme=harbor] [data-feature=body]{--feature-card:#1e2d40;--feature-hair:#35485e}
+html[data-sea-v2] [data-feature=body] .sf-card{background:var(--feature-card)}
+html[data-sea-v2][data-device=phone] [data-feature=body]{--feature-card:rgba(255,254,251,.36);font:16px/1.7 var(--sv-sans)}
+html[data-sea-v2][data-device=phone][data-theme=harbor] [data-feature=body]{--feature-card:rgba(14,30,46,.34)}
+html[data-sea-v2][data-device=phone] [data-feature=body] .sf-check{font:14px/1.55 var(--sv-sans)}
+html[data-sea-v2][data-device=phone] [data-feature=body] button{font-family:var(--sv-sans)}
+html[data-sea-v2][data-device=phone] [data-feature=body] .sf-field :is(input,select,textarea){font:14px/1.7 var(--sv-sans)}
+html[data-sea-v2] [data-feature=body] .body-content{display:flex;flex-direction:column;gap:14px}
+html[data-sea-v2] [data-feature=body] .body-tabs{display:flex;gap:6px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--sv-hair)}
+html[data-sea-v2] [data-feature=body] .body-tabs button{padding:7px 11px;background:transparent;border:0;font-size:13px}
+html[data-sea-v2] [data-feature=body] .body-tabs button[aria-selected=true]{background:var(--sv-amber-soft)}
+html[data-sea-v2] [data-feature=body] .body-hero{background:var(--feature-card);border-radius:4px;padding:18px 18px 14px}
+html[data-sea-v2] [data-feature=body] .body-hero-main{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+html[data-sea-v2] [data-feature=body] .body-hr-num{font-size:44px;line-height:1;color:var(--sv-amber)}
+html[data-sea-v2] [data-feature=body] .body-hr-unit{font-size:14px;color:var(--sv-soft)}
+html[data-sea-v2] [data-feature=body] .body-trend{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--sv-soft)}
+html[data-sea-v2] [data-feature=body] .body-dot{width:8px;height:8px;border-radius:50%;background:var(--sv-amber);animation:body-pulse 1.6s ease-in-out infinite}
+html[data-sea-v2] [data-feature=body] .body-spark{width:100px;height:26px;flex:none}
+html[data-sea-v2] [data-feature=body] .body-spark path{fill:none;stroke:var(--sv-amber);stroke-width:1.5}
+html[data-sea-v2] [data-feature=body] .body-hero-sub{margin:10px 0 0;font-size:13px;color:var(--sv-soft)}
+html[data-sea-v2] [data-feature=body] .body-chord{background:var(--feature-card);border-radius:4px;padding:14px 18px}
+html[data-sea-v2] [data-feature=body] .body-chord-name{font-size:28px}
+html[data-sea-v2] [data-feature=body] .body-chord-meaning{font-size:13px;color:var(--sv-soft)}
+html[data-sea-v2] [data-feature=body] .body-chord-progression{font-size:13px;color:var(--sv-soft);margin:8px 0 0}
+html[data-sea-v2] [data-feature=body] .body-moment,html[data-sea-v2] [data-feature=body] .body-line{margin:0;background:var(--feature-card);border-radius:4px;padding:12px 14px;font-size:13px;line-height:1.7}
+html[data-sea-v2] [data-feature=body] .body-curve{background:var(--feature-card);border-radius:4px;padding:14px 14px 10px}
+html[data-sea-v2] [data-feature=body] .body-curve-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:var(--sv-soft)}
+html[data-sea-v2] [data-feature=body] .body-curve-range{display:flex;gap:4px}
+html[data-sea-v2] [data-feature=body] .body-curve-range button{padding:2px 9px;border-radius:8px;background:transparent;font:12px system-ui}
+html[data-sea-v2] [data-feature=body] .body-curve-range button[aria-pressed=true]{background:var(--sv-amber-soft)}
+html[data-sea-v2] [data-feature=body] .body-curve-legend{display:flex;gap:14px;margin-top:24px;font-size:11px;color:var(--sv-soft)}
+html[data-sea-v2] [data-feature=body] .body-curve-empty{font-size:12px;color:var(--sv-soft);padding:4px 0}
+html[data-sea-v2] [data-feature=body] .body-label{display:block;font-size:11px;color:var(--sv-faint);letter-spacing:.08em;margin-bottom:6px}
+html[data-sea-v2] [data-feature=body] .body-tags{display:flex;gap:6px;flex-wrap:wrap}
+html[data-sea-v2] [data-feature=body] .body-tags span{background:var(--sv-amber-soft);border-radius:4px;padding:5px 10px;font-size:13px}
+html[data-sea-v2] [data-feature=body] .body-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html[data-sea-v2] [data-feature=body] .body-tile{background:var(--feature-card);border-radius:4px;padding:10px 12px;min-width:0}
+html[data-sea-v2] [data-feature=body] .body-tile b{display:block;font-size:16px;font-weight:500;overflow-wrap:anywhere}
+html[data-sea-v2] [data-feature=body] .body-tile span{display:block;font-size:11px;color:var(--sv-faint);margin-top:2px}
+html[data-sea-v2] [data-feature=body] .body-tile i{display:block;height:3px;border-radius:2px;background:var(--sv-amber);margin-top:8px;opacity:.55}
+html[data-sea-v2] [data-feature=body] .body-fold summary{cursor:pointer;font-size:12px}
+html[data-sea-v2] [data-feature=body] .body-fold pre{white-space:pre-wrap;font:13px/1.8 var(--sv-serif)}
+html[data-sea-v2][data-device=phone] [data-feature=body] .body-tabs{display:none}
+html[data-sea-v2][data-device=phone] [data-feature=body] .body-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-sea-v2][data-device=phone] [data-feature=body] :is(.body-hero,.body-chord,.body-moment,.body-curve,.body-line){border-radius:4px;border:0}
+html[data-sea-v2][data-device=phone] [data-feature=body] .sf-card{border-radius:4px;padding:14px 18px}
+html[data-sea-v2][data-device=phone] [data-feature=body] .body-curve-range button{min-height:26px;padding:2px 7px}
+@keyframes body-pulse{0%,100%{opacity:.7}50%{opacity:1}}
+html[data-sea-v2] [data-feature=body] .body-history{display:block;width:100%;height:130px;margin-top:8px;overflow:visible}
+html[data-sea-v2] [data-feature=body] .body-history path{fill:none;stroke-width:1.7}
+html[data-sea-v2] [data-feature=body] .body-history-missing{stroke:var(--sv-amber)}
+html[data-sea-v2] [data-feature=body] .body-history-anxiety{stroke:var(--sv-soft)}
+html[data-sea-v2] [data-feature=body] .body-history-threshold{stroke:var(--sv-soft);stroke-dasharray:4 4}
+html[data-sea-v2] [data-feature=body] .body-history-event{fill:var(--sv-amber)}

@@ -1,0 +1,37 @@
+html[data-sea-v2] [data-feature=wake]{--feature-card:#f4f2ec;--feature-hair:#ddd9cd;font-size:16px}
+html[data-sea-v2][data-theme=harbor] [data-feature=wake]{--feature-card:#1e2d40;--feature-hair:#35485e}
+html[data-sea-v2] [data-feature=wake] .sf-card{background:var(--feature-card)}
+html[data-sea-v2][data-device=phone] [data-feature=wake]{--feature-card:rgba(255,254,251,.36);font:16px/1.7 var(--sv-sans)}
+html[data-sea-v2][data-device=phone][data-theme=harbor] [data-feature=wake]{--feature-card:rgba(14,30,46,.34)}
+html[data-sea-v2][data-device=phone] [data-feature=wake] .sf-check{font:14px/1.55 var(--sv-sans)}
+html[data-sea-v2][data-device=phone] [data-feature=wake] button{font-family:var(--sv-sans)}
+html[data-sea-v2][data-device=phone] [data-feature=wake] .sf-field :is(input,select,textarea){font:14px/1.7 var(--sv-sans)}
+html[data-sea-v2] [data-feature=wake] .wake-tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--sv-hair);padding-bottom:12px;margin-bottom:16px}
+html[data-sea-v2] [data-feature=wake] .wake-tabs button{padding:7px 11px;border:0;background:transparent;font-size:13px}
+html[data-sea-v2] [data-feature=wake] .wake-tabs button[aria-selected=true]{background:var(--sv-amber-soft);color:var(--sv-ink)}
+html[data-sea-v2] [data-feature=wake] .wake-card{padding:14px 16px;margin-bottom:14px;border:1px solid var(--sv-hair);border-radius:16px;background:var(--feature-card)}
+html[data-sea-v2] [data-feature=wake] .wake-card h3{margin:0 0 12px;font-size:14px;font-weight:600}
+html[data-sea-v2] [data-feature=wake] .wake-hero{border:1px solid var(--sv-amber-edge);border-radius:18px;padding:24px;margin-bottom:14px;background:linear-gradient(135deg,var(--sv-amber-soft),var(--sv-card))}
+html[data-sea-v2] [data-feature=wake] .wake-hero-mode{display:block;font:32px/1.2 var(--sv-serif);letter-spacing:.12em;margin-bottom:12px}
+html[data-sea-v2] [data-feature=wake] .wake-hero-why{font-size:14px;line-height:1.8;margin:0}
+html[data-sea-v2] [data-feature=wake] .wake-hero-detail{font-size:12px;color:var(--sv-soft);margin:8px 0 0}
+html[data-sea-v2] [data-feature=wake] .wake-line{display:flex;align-items:baseline;gap:12px;margin:10px 0;font-size:13px;line-height:1.7}
+html[data-sea-v2] [data-feature=wake] .wake-line-label{color:var(--sv-soft);font-size:12px;flex:0 0 108px}
+html[data-sea-v2] [data-feature=wake] .wake-line-value{min-width:0;overflow-wrap:anywhere}
+html[data-sea-v2] [data-feature=wake] .wake-log-row{padding:14px 16px;border:1px solid var(--sv-hair);border-radius:14px;background:var(--feature-card);margin-bottom:14px}
+html[data-sea-v2] [data-feature=wake] .wake-log-row>summary{display:flex;gap:12px;align-items:center;cursor:pointer;font-size:13px}
+html[data-sea-v2] [data-feature=wake] .wake-chip{border-radius:12px;padding:2px 8px;background:var(--sv-amber-soft);color:var(--sv-amber);font-size:11px}
+html[data-sea-v2] [data-feature=wake] .wake-log-result{margin-left:auto;color:var(--sv-soft);font-size:11px}
+html[data-sea-v2] [data-feature=wake] .wake-fold{border-top:1px solid var(--sv-hair);padding-top:10px;margin-top:12px}
+html[data-sea-v2] [data-feature=wake] .wake-fold summary{cursor:pointer;font-size:12px;color:var(--sv-soft)}
+html[data-sea-v2] [data-feature=wake] .wake-fold pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.7 var(--sv-serif);max-height:50dvh;overflow:auto}
+html[data-sea-v2] [data-feature=wake] .wake-prose{white-space:pre-wrap;font-size:14px;line-height:1.9}
+html[data-sea-v2][data-device=phone] [data-feature=wake] .wake-tabs{display:none}
+html[data-sea-v2][data-device=phone] [data-feature=wake] :is(.wake-card,.wake-hero){border-radius:20px;background:var(--feature-card);backdrop-filter:var(--sv-card-blur);padding:16px}
+html[data-sea-v2][data-device=phone] [data-feature=wake] .wake-hero-mode{font:24px/1.3 var(--sv-sans);letter-spacing:.02em;margin-bottom:12px}
+html[data-sea-v2][data-device=phone] [data-feature=wake] .wake-line{display:block;font:15px/1.6 var(--sv-sans);margin:12px 0}
+html[data-sea-v2][data-device=phone] [data-feature=wake] .wake-line-label{display:block;margin-bottom:4px;font:12px/1.5 var(--sv-sans)}
+html[data-sea-v2][data-device=phone] [data-feature=wake] .wake-card h3{font:600 14px/1.5 var(--sv-sans)}
+html[data-sea-v2] [data-feature=wake] .wake-mobile-pages{margin-top:18px}
+html[data-sea-v2] [data-feature=wake] .wake-mobile-pages summary{font-size:12px;cursor:pointer;color:var(--sv-soft)}
+html[data-sea-v2] [data-feature=wake] .wake-mobile-pages button{margin:10px 6px 0 0}

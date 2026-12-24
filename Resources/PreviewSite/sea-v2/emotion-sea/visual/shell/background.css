@@ -1,0 +1,5 @@
+/* 仅手机端切换背景：主页保留松树与猞猁（coast），聊天/此刻/日历/设置等全部其他页面用无猞猁灯塔图；PC 端始终保持横屏宽海湾图不缩放。 */
+html[data-sea-v2][data-device="phone"][data-surface]:not([data-surface="home"]) { --sv-wall:url('../../assets/lighthouse-day.webp'); }
+html[data-sea-v2][data-device="phone"][data-theme="harbor"][data-surface]:not([data-surface="home"]) { --sv-wall:url('../../assets/lighthouse-night.webp'); }
+html[data-sea-v2][data-device="phone"][data-surface]:not([data-surface="home"]):not([data-wall-custom="true"]) .sea-wall,
+html[data-sea-v2][data-device="phone"][data-surface]:not([data-surface="home"]):not([data-wall-custom="true"]) .sea-depth-wall { background-position:center top; }

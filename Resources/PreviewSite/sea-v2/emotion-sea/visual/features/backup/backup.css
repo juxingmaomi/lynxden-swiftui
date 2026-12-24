@@ -1,0 +1,8 @@
+html[data-sea-v2] [data-feature=backup] .sv-backup-form{display:grid;gap:2px;margin:12px 0}
+html[data-sea-v2] [data-feature=backup] .sv-backup-form>button{justify-self:start}
+html[data-sea-v2] [data-feature=backup] .sv-backup-saved{padding:12px 0;margin-top:14px;border-top:1px solid var(--sv-hair)}
+html[data-sea-v2] [data-feature=backup] .sv-backup-saved summary{cursor:pointer;font-size:13px}
+html[data-sea-v2] [data-feature=backup] .sv-backup-saved button{margin-right:8px}
+html[data-sea-v2][data-device=phone] [data-feature=backup] .sf-card{padding:16px;border:1px solid var(--sv-edge);border-radius:20px;background:var(--sv-card);backdrop-filter:var(--sv-card-blur);box-shadow:var(--sv-card-shadow)}
+html[data-sea-v2][data-device=phone] [data-feature=backup] .sf-field input{min-height:44px;border-radius:14px;background:rgba(255,255,255,.18);border:1px solid var(--sv-hair)}
+html[data-sea-v2][data-device=phone] [data-feature=backup] .sf-primary{border-radius:20px;background:var(--sv-amber-soft);color:var(--sv-amber);padding:10px 16px}

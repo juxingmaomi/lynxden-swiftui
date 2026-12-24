@@ -4,7 +4,7 @@ import SwiftUI
 struct LynxDenProbeApp: App {
     var body: some Scene {
         WindowGroup {
-            ProbeView()
+            OfflineShellView()
         }
     }
 }

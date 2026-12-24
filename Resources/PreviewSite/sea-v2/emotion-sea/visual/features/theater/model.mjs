@@ -1,0 +1,2 @@
+export const tabs=[['generate','生成'],['api','API'],['prompts','提示词'],['chat','聊天'],['worldbook','世界书'],['logs','日志'],['data','数据']];
+export function theaterModel(){return{mode:'',generation:'manual',tokens:20000,stream:true,beep:true,profile:'新配置',endpoint:'',model:'',prompts:[{name:'小剧场',tags:'',text:'写一段窗边的午后（合成）。',enabled:true}],worldbook:[],rules:[],episodes:[{id:'sample-episode',title:'已放入回复 · 预览样例',text:'阳光落在摊开的书页上，杯子里的茶还温着。',read:false}],dirty:false};}

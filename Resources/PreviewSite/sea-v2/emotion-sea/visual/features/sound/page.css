@@ -1,0 +1,26 @@
+html[data-sea-v2] [data-feature=sound]{padding:0;font-size:15px;line-height:1.5}
+html[data-sea-v2] .so-menu{border:1px solid var(--sv-edge);border-radius:20px;overflow:hidden;background:rgba(255,254,251,.36);margin:18px 16px}
+html[data-sea-v2] [data-feature=sound] .so-menu-row{display:block;width:100%;min-height:50px;padding:12px 18px;border:0;border-radius:0;background:transparent;font-size:16px;line-height:1.55;text-align:left}
+html[data-sea-v2] .so-menu-row+.so-menu-row{border-top:1px solid var(--sv-hair)!important}
+html[data-sea-v2] .so-menu-row i{float:right;font-style:normal;color:var(--sv-faint)}
+html[data-sea-v2] .so-tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--sv-hair);margin-bottom:16px;padding-bottom:8px}
+html[data-sea-v2][data-device=desktop] .so-tabs button{min-height:auto;border:0;border-radius:4px;padding:7px 10px;background:transparent;color:var(--sv-soft);font:13px var(--sv-serif)}
+html[data-sea-v2] .so-tabs button[aria-pressed=true]{background:var(--sv-amber-soft);color:var(--sv-amber)}
+html[data-sea-v2] [data-feature=sound]>h2{font-size:20px;margin:18px 0}
+html[data-sea-v2] .so-section{margin:18px 0}
+html[data-sea-v2] .so-section>h3{font-size:14px;font-weight:600;margin:18px 0 12px}
+html[data-sea-v2] .so-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+html[data-sea-v2] .so-fold{border:1px solid var(--sv-edge);border-radius:3px;padding:13px 16px;margin:14px 0}
+html[data-sea-v2] .so-fold summary{cursor:pointer;font-size:14px;font-weight:500}
+html[data-sea-v2] .so-fold>.sf-field{margin-top:14px}
+html[data-sea-v2] .so-muted,html[data-sea-v2] .so-status{font-size:13px;line-height:1.6;color:var(--sv-soft);margin:13px 0}
+html[data-sea-v2] .so-job{padding:12px;border-bottom:1px solid var(--sv-hair)}
+html[data-sea-v2][data-device=phone] [data-feature=sound]:not(:has(.so-menu)):not(:has(.so-child)){padding:18px 16px}
+html[data-sea-v2][data-device=phone] .so-fold{border-radius:20px;background:rgba(255,255,255,.76)}
+html[data-sea-v2][data-theme=harbor] .so-menu,html[data-sea-v2][data-theme=harbor] .so-fold{background:rgba(14,28,44,.3)}
+
+html[data-sea-v2] .so-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 0;width:100%}
+html[data-sea-v2] .so-footer[hidden]{display:none}
+html[data-sea-v2] .so-footer>.sf-save{margin-left:auto}
+html[data-sea-v2] .so-footer .sf-actions{margin:0}
+html[data-sea-v2] .so-footer>.mu-footer,html[data-sea-v2] .so-footer>.ca-footer{padding:0}

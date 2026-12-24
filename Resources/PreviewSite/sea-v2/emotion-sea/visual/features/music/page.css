@@ -1,0 +1,50 @@
+html[data-sea-v2] [data-feature=music]{padding:20px 0 0;font-size:15px;line-height:1.5}
+html[data-sea-v2] [data-feature=music]>h2{font-size:20px;margin:0 0 16px}
+html[data-sea-v2] .mu-card{background:rgba(255,253,247,.75);border:1px solid #ddd5c7;border-radius:3px;margin:0 0 15px;padding:18px}
+html[data-sea-v2] .mu-card h3{font-size:16px;font-weight:500;margin:0 0 14px}
+html[data-sea-v2] .mu-control{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+html[data-sea-v2] .mu-transport,html[data-sea-v2] .mu-play-options{display:flex;gap:10px;align-items:center}
+html[data-sea-v2] .mu-control .sf-field{margin:0;min-width:104px}
+html[data-sea-v2] .mu-control .sf-field>span{display:none}
+html[data-sea-v2] .mu-card input[type=range]{width:100%;accent-color:#a56706;margin-top:8px}
+html[data-sea-v2] .mu-search{display:flex;gap:10px;align-items:end}
+html[data-sea-v2] .mu-search .sf-field{margin:0;flex:1;min-width:0}
+html[data-sea-v2] .mu-search .sf-field:nth-child(2){flex:0 0 84px}
+html[data-sea-v2] .mu-search .sf-field>span{display:none}
+html[data-sea-v2] .mu-song{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+html[data-sea-v2] .mu-song button{white-space:normal;text-align:left}
+html[data-sea-v2] .mu-settings{margin:18px 0;color:#94784f}
+html[data-sea-v2] .mu-settings>summary{cursor:pointer;font-size:14px}
+html[data-sea-v2] .mu-status{font-size:13px;min-height:20px;margin:10px 0}
+html[data-sea-v2] .mu-json pre{white-space:pre-wrap;overflow-wrap:anywhere}
+html[data-sea-v2] .mu-floating{position:sticky;bottom:0;padding:12px;border-radius:18px;background:rgba(246,250,255,.94);box-shadow:0 4px 18px #29425033;display:flex;gap:10px;align-items:center}
+html[data-sea-v2][data-device=phone] [data-feature=music]{padding:33px 16px 16px}
+html[data-sea-v2][data-device=phone] .mu-card{border:1px solid rgba(255,255,255,.75);border-radius:20px;background:rgba(255,255,255,.76);padding:18px 16px;box-shadow:0 8px 20px #28464a08}
+html[data-sea-v2][data-device=phone] .mu-control{gap:8px}
+html[data-sea-v2][data-device=phone] .mu-control:has(.mu-transport){display:block}
+html[data-sea-v2][data-device=phone] .mu-play-options{margin-top:8px;gap:12px}
+html[data-sea-v2][data-device=phone] .mu-control button{border:0;background:rgba(255,255,255,.38)}
+html[data-sea-v2][data-device=phone] .mu-card h3{font-size:15px;line-height:21px;margin-bottom:12px}
+html[data-sea-v2][data-device=phone] .mu-card:first-of-type h3{font-size:16px;line-height:24px}
+html[data-sea-v2][data-device=phone] .mu-play-options select,html[data-sea-v2][data-device=phone] .mu-search select{appearance:none;padding:0 36px 0 13px;background-image:url('./assets/chevron.svg');background-repeat:no-repeat;background-position:right 13px center;background-size:15px}
+html[data-sea-v2][data-device=phone] .mu-settings{border-radius:20px;background:rgba(255,255,255,.76);padding:13px 16px;color:inherit}
+html[data-sea-v2][data-theme=harbor] .mu-card,html[data-sea-v2][data-theme=harbor] .mu-settings{background:rgba(20,32,49,.78);border-color:#dfedff26;color:#dce5ef}
+
+html[data-sea-v2] .mu-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 0;width:100%}
+html[data-sea-v2] .mu-footer[hidden]{display:none}
+html[data-sea-v2] .mu-footer>.sf-save{margin-left:auto}
+html[data-sea-v2] .mu-footer .sf-actions{margin:0}
+html[data-sea-v2] [data-feature=music]{padding:16px 0}
+html[data-sea-v2] [data-feature=music]>h2{line-height:30px;font-weight:700}
+html[data-sea-v2] .mu-card{padding:17px;margin-bottom:16px}
+html[data-sea-v2] .mu-card h3{font-size:15px;line-height:21px;margin-bottom:12px}
+html[data-sea-v2] .mu-card:first-of-type{padding:18px}
+html[data-sea-v2] .mu-card:first-of-type h3{font-size:18px;line-height:27px;margin-bottom:12px}
+html[data-sea-v2] .mu-lyrics{margin-top:12px;line-height:1.9}
+html[data-sea-v2][data-device=phone] [data-feature=music]{padding:33px 16px 16px}
+html[data-sea-v2][data-device=phone] .mu-card{padding:16px}
+html[data-sea-v2][data-device=phone] .mu-card:first-of-type{padding:18px}
+html[data-sea-v2][data-device=phone] .mu-card:first-of-type h3{font-size:18px;line-height:27px}
+html[data-sea-v2][data-device=phone] .mu-play-options{margin-top:10px}
+html[data-sea-v2][data-device=phone] .mu-control button{min-height:44px}
+html[data-sea-v2] .mu-card:first-of-type h3{font-weight:400}

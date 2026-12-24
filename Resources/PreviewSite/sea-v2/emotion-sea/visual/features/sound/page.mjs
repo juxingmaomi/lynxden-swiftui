@@ -1,0 +1,22 @@
+import {begin,loadStyle,el,button,field,toggle,select,saveAction,confirmation} from '../../shared/controls.mjs';
+import {tabs,soundModel} from './model.mjs';
+import {renderVoice} from './voice-view.mjs';import {renderProcess} from './process-view.mjs';import {renderMaterials} from './materials-view.mjs';
+import {mountPage as mountMusic} from '../music/page.mjs';import {mountPage as mountCall} from '../call/page.mjs';
+import {mountConnectedSound} from './connected.mjs';
+export function mountPage(ctx){
+ if(ctx.features!==undefined)return mountConnectedSound(ctx);
+ const root=begin(ctx.host,'sound');loadStyle(new URL('./page.css',import.meta.url));const s=ctx.state.get('visual-sound')??soundModel();ctx.state.set('visual-sound',s);let mode=tabs.some(([id])=>id===ctx.subsection)?ctx.subsection:(ctx.device==='desktop'?'music':''),disposed=false,child=null,save=null,status='',preview=0;const footer=el('div',{class:'so-footer'});const runtime={root,s,ctx,input,row,heading,render,get status(){return status;},set status(v){status=v;},get preview(){return preview;},set preview(v){preview=v;},get disposed(){return disposed;},get mode(){return mode;}};
+ function input(label,key,type='text',value=s[key]??''){const f=field(label,value,type);f.input.oninput=()=>{s[key]=type==='number'?Number(f.input.value):f.input.value;s.dirty=true;s.revision=(s.revision??0)+1;};return f.root;}
+ function row(...items){return el('div',{class:'so-actions'},...items);}
+ function heading(text,...items){return el('section',{class:'so-section'},el('h3',{},text),...items);}
+ function finish(){save=saveAction(ctx,{kind:'sound-settings',target:{id:'synthetic-sound'},label:'保存设置',payload:()=>({enabled:s.enabled,profile:s.profile,name:s.name,tags:s.tags,voice:s.voice,model:s.model,stability:s.stability,similarity:s.similarity,autoRead:s.autoRead,range:s.range,volume:s.volume,values:structuredClone(s.values),rules:structuredClone(s.rules),days:s.days,draftRevision:s.revision??0,synthetic:true}),confirmed:snapshot=>{if((snapshot.draftRevision??snapshot.revision)===(s.revision??0))s.dirty=false;}});footer.replaceChildren(el('span',{class:'so-status',role:'status'},status||'ElevenLabs 待配置'),save.root);if(!footer.isConnected)root.append(footer);ctx.onSlots?.({footer});}
+ function render(){if(disposed)return;footer.replaceChildren();footer.hidden=ctx.device==='phone'&&!mode;child?.dispose();child=null;save?.dispose();save=null;root.replaceChildren();root.dataset.featureDepth=ctx.device==='phone'?(mode?'4':'3'):'2';root.dataset.pageTitle=mode&&ctx.device==='phone'?tabs.find(x=>x[0]===mode)?.[1]??'声音':'声音';
+  if(ctx.device==='phone'&&!mode){const menu=el('div',{class:'so-menu'});for(const[id,title]of tabs)menu.append(button(title,()=>{++preview;mode=id;render();},{class:'so-menu-row','data-sound-tab':id}).appendChild(el('i',{},'›')).parentNode);root.append(menu);ctx.onSlots?.({footer});return;}
+  if(ctx.device==='desktop'){const nav=el('nav',{class:'so-tabs','aria-label':'声音分类'});for(const[id,title]of tabs)nav.append(button(title,()=>{++preview;mode=id;render();},{'data-sound-tab':id,'aria-pressed':mode===id}));root.append(nav);}
+  if(mode==='music'||mode==='call'){const host=el('div',{class:'so-child'});root.append(host);child=(mode==='music'?mountMusic:mountCall)({...ctx,host,onSlots:()=>{}});footer.replaceChildren(child.footer);if(!footer.isConnected)root.append(footer);ctx.onSlots?.({footer});return;}
+  if(mode==='voice')renderVoice(runtime);if(mode==='process')renderProcess(runtime);if(mode==='assets')renderMaterials(runtime);if(mode==='favorites')favorites();if(mode==='history')history();finish();
+ }
+ function favorites(){root.append(el('h2',{},'语音收藏'),el('details',{class:'so-fold'},el('summary',{},'硬盘位置'),el('p',{class:'so-muted'},'真实硬盘位置未读取；这里只展示合成占位。')),el('p',{class:'so-muted'},'播放生成后，点语音条旁的 ☆ 收藏。电话片段也能在记录里收藏。'));}
+ function history(){root.append(el('h2',{},'声音记录'),button('刷新记录',()=>render()),input('保留天数','days','number'),button('清理过期音频',async()=>{if(await confirmation(root,'仅清理本页合成记录？不会删除真实音频。')){s.jobs=[];status='合成过期记录已清理';render();}}),el('details',{class:'so-fold'},el('summary',{},'接口记录'),el('p',{class:'so-muted'},'这里还没有合成接口记录。')));}
+ render();return{footer,back(){if(ctx.device==='phone'&&mode){++preview;mode='';render();return true;}return false;},async beforeClose(){if(child?.beforeClose&&!await child.beforeClose())return false;if(save?.pending)return false;return !s.dirty||await confirmation(root,'声音设置尚未保存，确定离开吗？');},dispose(){disposed=true;++preview;child?.dispose();save?.dispose();root.remove();}};
+}

@@ -1,0 +1,6 @@
+html[data-sea-v2] [data-feature=devices] .sv-device-status{font:14px/1.7 var(--sv-serif);margin:12px 0}
+html[data-sea-v2] [data-feature=devices] .sv-device-progress{white-space:pre-wrap;font:13px/1.7 var(--sv-serif);overflow-wrap:anywhere}
+html[data-sea-v2] [data-feature=devices] .sv-device-stop{margin-bottom:10px;color:#af635c}
+html[data-sea-v2] [data-feature=devices] select{display:block;width:100%;max-width:100%;margin:12px 0;padding:8px;border:1px solid var(--sv-hair);border-radius:4px;background:var(--sv-card);color:var(--sv-ink)}
+html[data-sea-v2] [data-feature=devices] .sv-device-limits{border:0;padding:0;margin:0;min-width:0}
+html[data-sea-v2] [data-feature=devices] .sv-device-limits .sf-field input{width:6em;max-width:100%}

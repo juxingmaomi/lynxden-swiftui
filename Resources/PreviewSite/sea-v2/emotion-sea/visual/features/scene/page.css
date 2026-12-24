@@ -1,0 +1,16 @@
+html[data-sea-v2] [data-feature=scene]{--feature-card:#f4f2ec;--feature-hair:#ddd9cd;font-size:16px}
+html[data-sea-v2][data-theme=harbor] [data-feature=scene]{--feature-card:#1e2d40;--feature-hair:#35485e}
+html[data-sea-v2] [data-feature=scene] .sf-card{background:var(--feature-card)}
+html[data-sea-v2][data-device=phone] [data-feature=scene]{--feature-card:rgba(255,254,251,.56);font:16px/1.7 var(--sv-sans)}
+html[data-sea-v2][data-device=phone][data-theme=harbor] [data-feature=scene]{--feature-card:rgba(14,30,46,.54)}
+html[data-sea-v2][data-device=phone] [data-feature=scene] .sf-check{font:14px/1.55 var(--sv-sans)}
+html[data-sea-v2][data-device=phone] [data-feature=scene] button{font-family:var(--sv-sans)}
+html[data-sea-v2][data-device=phone] [data-feature=scene] .sf-field :is(input,select,textarea){font:14px/1.7 var(--sv-sans)}
+html[data-sea-v2] [data-feature=scene] .sf-field{font-size:14px;color:var(--sv-ink);margin-bottom:16px}
+html[data-sea-v2] [data-feature=scene] .sf-field :is(select,input){padding:8px 10px;font:13.5px/1.5 var(--sv-serif);border-radius:4px}
+html[data-sea-v2] [data-feature=scene] .scene-actions{display:flex;gap:14px;flex-wrap:wrap}
+html[data-sea-v2] [data-feature=scene] .scene-simulation{border-top:1px solid var(--sv-hair);margin:16px 0;padding-top:12px}
+html[data-sea-v2] [data-feature=scene] .scene-simulation summary{cursor:pointer;font-size:12px;color:var(--sv-soft)}
+html[data-sea-v2] [data-feature=scene] .scene-simulation button{margin:10px 8px 0 0}
+html[data-sea-v2][data-device=phone] [data-feature=scene] .sf-field :is(select,input){border-radius:14px}
+html[data-sea-v2][data-device=phone] [data-feature=scene] .sf-card{border-radius:4px;padding:14px 18px}

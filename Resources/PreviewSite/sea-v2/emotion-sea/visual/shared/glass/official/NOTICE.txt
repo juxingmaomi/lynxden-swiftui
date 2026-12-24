@@ -1,0 +1,14 @@
+{
+  "project": "bilalgursen/liquid-glass",
+  "url": "https://github.com/bilalgursen/liquid-glass",
+  "commit": "eb79ea775ff7f099145a2731c4468dc756337fbf",
+  "license": "MIT",
+  "source": "src/components/liquid-glass/engine.ts",
+  "sourceBytes": 181142,
+  "sourceSha256": "59740922602553684212aded79fae149e0284843b67629c0f46af0b89c3686d1",
+  "generated": "Node.js stripTypeScriptTypes mode strip; source, shaders and springs unchanged",
+  "esmBytes": 181142,
+  "esmGzipBytes": 51769,
+  "esmSha256": "b9eb492db8a033a0d5e99c7f545d11d7f5c16c4a19e8b0b1ff6209b7164bf3ca",
+  "imports": []
+}

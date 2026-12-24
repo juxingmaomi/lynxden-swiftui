@@ -1,0 +1,11 @@
+html[data-sea-v2] .sea-connection-line{font-size:12px;color:var(--sv-soft);margin:6px 0 12px}
+html[data-sea-v2] .sea-connection-choose{display:flex;align-items:center;gap:12px}
+html[data-sea-v2] .sea-connection-choose>span,html[data-sea-v2] .sea-connection-bottom>span{font-size:12px;color:var(--sv-soft)}
+html[data-sea-v2] .sea-connection-bottom{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--sv-hair);padding-top:14px;margin-top:12px}
+html[data-sea-v2] .sea-connection-bottom .sf-save{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+html[data-sea-v2] .sea-connection-bottom .sf-actions{margin-top:0}
+html[data-sea-v2] .sea-connection-quota{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+html[data-sea-v2] .sea-connection-quota>div{display:flex;flex-direction:column;gap:4px;padding:12px;background:var(--sv-card);border-radius:4px}
+html[data-sea-v2] .sea-connection-quota strong{font-size:20px;color:var(--sv-amber);font-weight:500}
+html[data-sea-v2] .sea-connection-quota :is(span,small){font-size:11px;color:var(--sv-soft)}
+html[data-sea-v2][data-device=phone] .sea-connection-quota{grid-template-columns:1fr}

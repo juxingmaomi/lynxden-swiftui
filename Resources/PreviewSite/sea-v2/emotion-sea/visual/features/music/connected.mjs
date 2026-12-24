@@ -1,0 +1,61 @@
+import {begin,loadStyle,el,button,field,toggle,select,confirmation} from '../../shared/controls.mjs';
+import {createMediaSession} from '../sound/media-session.mjs';
+import {playMusicTrack} from './playback.mjs';
+import {playlistTrack} from './track.mjs';
+import {featureAudio} from '../sound/feature-audio.mjs';
+
+export function mountConnectedMusic(ctx){
+ const root=begin(ctx.host,'music');loadStyle(new URL('./page.css',import.meta.url));
+ const footer=el('div',{class:'mu-footer'});let disposed=false,session,saveButton,actions=[];
+ session=createMediaSession(ctx,'music','musicId',render);const state=session.state,form=state.form;const audio=featureAudio(ctx.state??new Map(),'music.audio',audioChanged);
+ root.dataset.pageTitle='音乐';root.dataset.featureDepth=ctx.device==='phone'?'4':'2';
+ const card=(title,...children)=>el('section',{class:'mu-card'},el('h3',{},title),...children),value=()=>session.snapshot().value??{},draft=()=>state.draft??{};
+ function update(){if(saveButton)saveButton.disabled=!session.canSave('music-settings');for(const item of actions)item.node.disabled=item.disabled();}
+ function action(label,kind,payload=()=>({}),{target=()=>({}),disabled=()=>false,...attrs}={}){
+  if(value().streamPath&&['music-play','music-pause','music-previous','music-next'].includes(kind)){const allowed=()=>session.snapshot().status==='ready'&&session.snapshot().capabilities['music-play']===true&&!!value().streamPath&&!disabled();return button(label,()=>{if(!allowed())return;if(kind==='music-pause')audio.player.pause();else if(kind==='music-next'||kind==='music-previous')next(kind==='music-next'?1:-1);else playSelected();},{'data-media-action':kind,...attrs,disabled:!allowed()});}const blocked=()=>!session.can(kind)||Object.values(target()).some(id=>typeof id!=='string'||!id.trim())||disabled(),node=button(label,()=>{if(!blocked())void session.submit(kind,payload(),{target:target()});},{'data-media-action':kind,...attrs});actions.push({node,disabled:blocked});node.disabled=blocked();return node;
+ }
+ function input(label,key,type='text',object=form,settings=false){const f=field(label,object[key]??'',type,type==='range'?{min:0,max:1,step:.01}:{});f.input.disabled=settings&&(state.draft===null||!Object.hasOwn(object,key));f.input.oninput=()=>{object[key]=type==='number'||type==='range'?Number(f.input.value):f.input.value;if(settings&&key==='volume')audio.player.setVolume(object[key]);update();};return f.root;}
+ function status(){const s=session.snapshot(),partial=s.status==='ready'&&!['music-play','music-search'].some(kind=>s.capabilities[kind]===true)?'播放与搜索尚未接入；已保存的歌单和偏好仍可查看。':'',box=el('div',{class:'mu-status',role:'status','data-media-status':'music'},session.message()||audio.player.error||partial);
+  if(s.pending)box.append(button('核对原请求',()=>session.check(),{'data-media-action':'check',disabled:s.working}));
+  else if(['failed','expired','unavailable'].includes(s.status)||s.issue)box.append(button(s.issue==='saved-refresh'?'只重读':'重新读取',()=>session.load(),{'data-media-action':'read'}));
+  if(session.conflict())box.append(el('p',{},'歌单设置已变化，请核对最新内容。'),el('details',{},el('summary',{},'最新设置'),el('pre',{},JSON.stringify(value().settings,null,2))),button('核对好了，保留我的设置',()=>session.rebase(),{disabled:session.locked()}));return box;}
+ function selectTrack(track){form.trackId=track.id;form.trackSource=track.source;state.notice='已选择歌曲；播放需要明确点击。';render();}
+ function render(){
+  if(disposed||!session)return;session.sync();actions=[];const v=value();if(v.settings)audio.player.setVolume(draft().volume);form.source??=v.settings?.source;const current=v.streamPath?audio.player.item:v.current,selected=[...(v.playlist??[]),...(v.search?.results??[])].find(track=>track.id===form.trackId&&(!form.trackSource||track.source===form.trackSource))??current,playback=v.streamPath?audio.player:v.playback??audio.player;
+  root.replaceChildren(el('h2',{},'音乐'));
+  const progress=field('播放进度',playback.position??'','range',{min:0,max:playback.duration??0,'data-music-progress':''}),canSeek=()=>session.snapshot().capabilities[v.streamPath?'music-play':'music-seek']===true&&playback.duration>0&&typeof current?.id==='string'&&!!current.id.trim();progress.input.disabled=!canSeek();progress.input.onchange=()=>{if(canSeek()){if(v.streamPath)audio.player.seek(Number(progress.input.value));else void session.submit('music-seek',{position:Number(progress.input.value)},{target:{trackId:current.id}});}};
+  const order=select('播放顺序',[['','尚未读到'],['sequence','顺序'],['random','随机'],['repeat','单曲']],audio.player.order,v=>{audio.player.order=v;update();});order.input.disabled=session.snapshot().capabilities['music-play']!==true;
+  const transport=el('div',{class:'mu-transport'},action('上一首','music-previous'),action(playback.status==='playing'?'暂停':'播放',playback.status==='playing'?'music-pause':'music-play',()=>({}),{target:()=>selected?{trackId:selected.id}:{},disabled:()=>!selected}),action('下一首','music-next'));
+  root.append(card(selected?selected.name+' · '+selected.artist:'选一首歌，一起听',el('div',{class:'mu-control'},transport,el('div',{class:'mu-play-options'},order.root,button('悬浮播放器',()=>{form.floating=!form.floating;render();}))),progress.root,lyricPanel()));
+  const query=input('歌名或歌手','query','search'),sources=v.catalog?.sources??[],source=select('搜索来源',[['','选择来源'],...sources.map(item=>[item.id,item.label??item.id])],form.source??'',value=>{form.source=value;render();});
+  const search=v.search&&v.search.query===form.query&&v.search.source===form.source?v.search.results??[]:[];
+  const searchButton=action('搜索','music-search',()=>({query:form.query.trim(),source:form.source}),{disabled:()=>!form.query?.trim()||!sources.some(source=>source.id===form.source)});query.querySelector('input').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing){event.preventDefault();if(!searchButton.disabled)searchButton.click();}});
+  root.append(card('找歌',el('div',{class:'mu-search'},query,source.root,searchButton),
+   el('div',{class:'mu-results'},...search.map(track=>el('div',{class:'mu-song'},button(track.name+' · '+track.artist,()=>selectTrack(track)),action('加入歌单','music-playlist-add',()=>({track}),{target:()=>({trackId:track.id})})))),el('p',{class:'mu-status'},v.search?.query===form.query&&!search.length?'这个查询还没有歌曲。':'')));
+  root.append(card('我的歌单',el('div',{class:'mu-control'},button('导入歌单',()=>{form.importing=!form.importing;render();}),button('导出歌单',()=>{const blob=new Blob([JSON.stringify(v.playlist??[],null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=el('a',{href:url,download:'lynx-playlist.json'});link.click();setTimeout(()=>URL.revokeObjectURL(url),0);form.exporting=true;render();},{'data-media-action':'music-playlist-export',disabled:session.snapshot().capabilities['music-playlist-export']!==true})),
+   ...(v.playlist??[]).map(track=>el('div',{class:'mu-song'},button(track.name+' · '+track.artist,()=>selectTrack(track)),action('移除','music-playlist-remove',()=>({source:track.source}),{target:()=>({trackId:track.id})}))),el('p',{class:'mu-status'},v.playlist?.length?'':'歌单还是空的。')));
+  if(form.importing)root.append(card('导入歌单预览',input('歌单 JSON','importText','textarea'),button('核对并导入歌单',()=>{
+   if(!session.can('music-playlist-import'))return;let tracks;try{tracks=parseMusicPlaylist(form.importText??'');}catch(error){state.notice=error.message;render();return;}void session.submit('music-playlist-import',{tracks});
+  },{'data-media-action':'music-playlist-import',disabled:!session.can('music-playlist-import')})));
+  if(form.exporting)root.append(el('details',{class:'mu-json',open:true},el('summary',{},'歌单 JSON 预览'),el('pre',{},JSON.stringify(v.playlist??[],null,2))));
+  const auto=toggle('小克点歌后自动播放',draft().autoPlay===true,value=>{draft().autoPlay=value;update();});auto.querySelector('input').disabled=typeof draft().autoPlay!=='boolean';
+  const settingsBox=el('details',{class:'mu-settings',open:form.settingsOpen===true},el('summary',{},'音乐设置'),auto,input('音乐音量','volume','range',draft(),true),input('说话时音乐保留音量','speakingVolume','range',draft(),true),button('复制原版点歌提示词',async()=>{try{await copyPrompt(await ctx.features.musicPrompt());}catch(error){state.notice=error.message;render();}},{disabled:typeof ctx.features.musicPrompt!=='function'}));settingsBox.addEventListener('toggle',()=>{if(settingsBox.isConnected)form.settingsOpen=settingsBox.open;});root.append(settingsBox);
+  saveButton=button('保存设置',()=>session.save('music-settings'),{class:'sf-primary','data-media-action':'music-settings',disabled:!session.canSave('music-settings')});footer.replaceChildren(status(),saveButton);root.append(footer);ctx.onSlots?.({footer});
+  if(form.floating)root.append(el('aside',{class:'mu-floating','aria-label':'本页播放器'},el('span',{},selected?.name??'还没有选歌'),action(playback.status==='playing'?'暂停':'播放',playback.status==='playing'?'music-pause':'music-play',()=>({}),{target:()=>selected?{trackId:selected.id}:{},disabled:()=>!selected}),button('收起',()=>{form.floating=false;render();})));
+ }
+ function lyricPanel(){const player=audio.player,lines=player.lyricMode==='translated'?player.translatedLyrics:player.originalLyrics,box=el('div',{class:'mu-lyrics'},...(lines??[]).map(line=>el('div',{'data-lyric-time':line.time},line.text)));if(!lines?.length)box.textContent=player.lyricsStatus==='loading'?'正在读取歌词…':player.lyricsStatus==='failed'?'歌词读取失败，音乐仍可播放。':'';if(player.translatedLyrics?.length)box.append(button(player.lyricMode==='translated'?'原文歌词':'翻译歌词',()=>{player.lyricMode=player.lyricMode==='translated'?'original':'translated';render();}));return box;}
+ function paintLyricTime(){const lines=[...root.querySelectorAll('[data-lyric-time]')],index=lines.findLastIndex(line=>Number(line.dataset.lyricTime)<=audio.player.position);lines.forEach((line,i)=>line.classList.toggle('active',i===index));}
+ function selected(){return [...(value().playlist??[]),...(value().search?.results??[])].find(t=>t.id===form.trackId&&(!form.trackSource||t.source===form.trackSource))??audio.player.item;}
+ async function copyPrompt(text){try{if(ctx.onCopyText)await ctx.onCopyText(text);else await navigator.clipboard.writeText(text);if(!disposed){state.notice='已复制，可放入提示词编辑区。';render();}}catch{if(disposed)return;const input=field('可复制点歌提示词',text,'textarea');input.input.readOnly=true;const dialog=el('dialog',{class:'sea-v2-dialog'},input.root,button('关闭',()=>dialog.close()));root.append(dialog);dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();input.input.focus();input.input.select();}}
+ function audioChanged(reason){if(disposed)return;if(['timeupdate','durationchange'].includes(reason)){const slider=root.querySelector('[data-music-progress]');if(slider){slider.max=audio.player.duration;slider.disabled=!audio.player.duration;if(document.activeElement!==slider)slider.value=audio.player.position;}paintLyricTime();return;}render();}
+ function playSelected(){const track=selected();if(!track||!value().streamPath)return;audio.player.setVolume(draft().volume);void playMusicTrack(ctx.features,audio.player,track,value().streamPath);}
+ function next(delta){const tracks=value().playlist??[],current=audio.player.item;if(!tracks.length)return;let index=tracks.findIndex(t=>t.id===current?.id&&t.source===current?.source);index=audio.player.order==='random'?Math.floor(Math.random()*tracks.length):audio.player.order==='repeat'&&index>=0?index:(index+delta+tracks.length)%tracks.length;selectTrack(tracks[index]);playSelected();}
+ audio.player.onEnded=()=>next(1);
+ render();void session.load();return {footer,resource:session.resource,async beforeClose(){return !session.dirty()&&!form.importText||await confirmation(root,'音乐设置或导入草稿尚未保存，确定离开吗？本页草稿会保留。');},dispose(){disposed=true;audio.dispose();session.dispose();root.querySelectorAll('dialog').forEach(dialog=>dialog.dispatchEvent(new Event('cancel',{cancelable:true})));root.remove();}};
+}
+
+export function parseMusicPlaylist(text){
+ const tracks=JSON.parse(text);if(!Array.isArray(tracks)||tracks.length>500)throw Error('歌单需要最多 500 首歌曲的列表。');
+ if(tracks.some(track=>!track||typeof track.id!=='string'||!track.id.trim()||typeof track.name!=='string'||!track.name.trim()||typeof track.source!=='string'||!track.source.trim()))throw Error('每首歌需要原歌曲编号、名称和来源。');
+ return tracks.map(playlistTrack);
+}

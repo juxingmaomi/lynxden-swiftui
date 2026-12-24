@@ -1,0 +1,16 @@
+html[data-sea-v2] .sea-appearance-avatar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+html[data-sea-v2] .sea-appearance-avatar img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+html[data-sea-v2] .sea-appearance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:4px}
+html[data-sea-v2] .sea-appearance-slot{background:var(--sv-card);border-radius:4px;padding:10px;min-width:0}
+html[data-sea-v2] .sea-appearance-thumb{height:84px;border-radius:4px;background-size:cover;background-position:center;position:relative;overflow:hidden}
+html[data-sea-v2] .sea-appearance-now{position:absolute;left:6px;top:6px;padding:2px 6px;background:var(--sv-amber);color:white;border-radius:3px;font-size:10px}
+html[data-sea-v2] .sea-appearance-meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:8px;font-size:12px}
+html[data-sea-v2] .sea-appearance-meta span{color:var(--sv-soft);font-size:10px}
+html[data-sea-v2] .sea-appearance-library{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;margin-bottom:9px}
+html[data-sea-v2] .sea-feature button.sea-appearance-option{display:block;width:56px;height:40px;min-height:40px;padding:0;border:0;border-radius:4px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px var(--sv-hair)}
+html[data-sea-v2] .sea-feature button.sea-appearance-option[aria-pressed=true]{box-shadow:0 0 0 2px var(--sv-amber)}
+html[data-sea-v2] .sea-appearance-cell{position:relative}
+html[data-sea-v2] .sea-feature button.sea-appearance-remove{position:absolute;right:-6px;top:-6px;width:18px;height:18px;min-height:18px;border-radius:50%;padding:0;background:var(--sv-card-solid);font-size:12px}
+html[data-sea-v2][data-device=phone] .sea-appearance-grid{grid-template-columns:1fr}
+html[data-sea-v2] .sea-appearance-placeholder{display:flex;align-items:center;justify-content:center;height:100%;min-height:42px;color:var(--sv-soft);font-size:12px}
+html[data-sea-v2] .sea-appearance-selection{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 0}

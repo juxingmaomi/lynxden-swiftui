@@ -1,0 +1,2 @@
+html[data-sea-v2] [data-feature=storage] textarea{min-height:280px;font:12px/1.65 var(--sv-mono)}
+html[data-sea-v2] [data-feature=storage] .sf-card button{display:block;margin:8px 0;text-align:left}

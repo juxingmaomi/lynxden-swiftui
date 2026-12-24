@@ -1,0 +1,19 @@
+import {el,button,begin,loadStyle,field,note,section,confirmation} from '../../shared/controls.mjs';
+import {mountConnectedBackup} from './connected.mjs';
+const phases=['snapshot','validating','packing','verifying'],names={snapshot:'正在整理资料副本…',validating:'正在核对备份内容…',packing:'正在压缩并加密…',verifying:'正在校验加密文件…'};
+export function mountPage(ctx) {
+  if(ctx.features!==undefined)return mountConnectedBackup(ctx);
+  loadStyle(new URL('./backup.css',import.meta.url));const root=begin(ctx.host,'backup'),password=field('备份密码（至少10个字符）','','password',{autocomplete:'new-password',maxLength:1024}),repeat=field('再输入一次密码','','password',{autocomplete:'new-password',maxLength:1024});
+  let job=ctx.state.get('visual-backup-job')??null,disposed=false,serial=0,pending=false;
+  const storage=note('合成存储状态：可用。没有读取真实设备。'),status=el('p',{class:'sf-status',role:'status','data-backup-status':''}),detail=el('p',{class:'sf-status'}),actions=el('div',{class:'sf-actions'}),saved=el('details',{class:'sv-backup-saved'},el('summary',{},'其他临时备份'),note('合成临时备份.xkb · 1.4 MiB · 校验通过'),button('下载这份备份',()=>ctx.notify('合成下载预览，未保存文件。')),button('删除这份临时备份',async()=>{if(await confirmation(root,'删除这份合成临时备份？没有真实文件会被删除。')){saved.hidden=true;ctx.notify('已移除本页合成临时备份。');}}));
+  const start=button('生成整套加密备份',()=>beginJob(),{class:'sf-primary'}),cancel=button('取消生成',()=>cancelJob()),advance=button('下一阶段 · 模拟',()=>{if(job?.state!=='running')return;const index=phases.indexOf(job.phase);job=index===3?{...job,state:'ready'}:{...job,phase:phases[index+1]};save();paint();}),download=button('下载整套加密备份',()=>ctx.notify('合成备份下载预览，未生成加密文件。')),prepare=button('再生成一份…',()=>{job=null;save();paint();password.input.focus();});
+  actions.append(download,prepare,cancel,button('刷新备份状态',()=>{paint();ctx.notify('合成状态已重读。');}),advance,button('恢复聊天备份…',()=>ctx.navigate('restore')),button('存储状态',()=>ctx.navigate('storage')));
+  const form=el('div',{class:'sv-backup-form'},password.root,repeat.root,start);root.append(section('整套加密备份',note('包含聊天、请求记录、图片、短期记忆、Serein 数据库、独立工作窗资料与配置。此页只演示合成流程，不读取或打包这些资料。'),storage,form,status,detail,actions,saved,note('合成任务状态只在本页会话内保留。正式备份的关闭恢复、回执与下载另待接线验收。')));
+  for(const f of [password,repeat])f.input.addEventListener('input',paint);
+  const valid=()=>password.input.value.length>=10&&password.input.value===repeat.input.value;
+  function save(){ctx.state.set('visual-backup-job',job);}
+  function paint(){start.disabled=pending||!valid();form.hidden=!!job;cancel.hidden=job?.state!=='running';advance.hidden=job?.state!=='running';download.hidden=job?.state!=='ready';prepare.hidden=!job||job.state==='running';status.textContent=job?`模拟：${job.state==='running'?names[job.phase]:job.state==='ready'?'校验通过，可查看下载流程。':job.state==='cancelled'?'已取消生成。':'结果待核对，保留同一任务身份。'}`:'';detail.textContent=job?.state==='ready'?'合成临时备份.xkb · 1.4 MiB；没有生成文件。':'';}
+  async function beginJob(){if(pending||!valid())return;const id=++serial;pending=true;paint();status.textContent='正在准备 · 模拟';const requestId=crypto.randomUUID();try{const receipt=await ctx.source.perform({kind:'backup-preview',requestId,target:{format:'synthetic'},payload:{passwordProvided:true}});if(disposed||id!==serial)return;job={requestId,state:receipt.outcome==='confirmed'?'running':['pending','unknown'].includes(receipt.outcome)?'unknown':'failed',phase:'snapshot'};save();if(receipt.outcome==='confirmed'){password.input.value=repeat.input.value='';}}finally{pending=false;if(!disposed)paint();}}
+  async function cancelJob(){if(job?.state!=='running')return;const requestId=job.requestId,id=++serial;const result=await ctx.source.perform({kind:'backup-cancel-preview',requestId,target:{jobId:requestId},payload:{}});if(disposed||id!==serial)return;if(result.outcome==='confirmed'&&job?.requestId===requestId){job={...job,state:'cancelled'};save();paint();}}
+  paint();return{dispose(){disposed=true;serial++;password.input.value=repeat.input.value='';root.remove();}};
+}

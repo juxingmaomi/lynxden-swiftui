@@ -1,0 +1,9 @@
+import {el,button,field,toggle,select} from '../../shared/controls.mjs';
+import {processGroups} from './model.mjs';
+export function renderProcess(runtime){const{root,s,ctx,input,row,heading,render}=runtime;root.append(el('h2',{},'声音处理'));for(const[title,fields]of processGroups){const group=heading(title);for(const[label,key,type,value]of fields){if(type==='check')group.append(toggle(label,s.values[key]??false,v=>{s.values[key]=v;s.dirty=true;s.revision=(s.revision??0)+1;}));else{const f=field(label,s.values[key]??value,type);f.input.oninput=()=>{s.values[key]=Number(f.input.value);s.dirty=true;s.revision=(s.revision??0)+1;};group.append(f.root);}}
+   if(title==='检查声音')group.append(el('p',{class:'so-muted'},'听写和重做会增加请求；0 表示不自动重做。此处仅模拟设置。'));
+   if(title==='素材与混音')for(const[label,key,options]of [['气息素材','breathAsset',[['','不添加'],['synthetic','合成气息']]],['气息位置','breathPosition',[['before','开口前'],['between','句间停顿']]],['背景氛围','ambient',[['','不添加'],['synthetic','合成海风']]]])group.append(select(label,options,s.values[key]??options[0][0],v=>{s.values[key]=v;s.dirty=true;s.revision=(s.revision??0)+1;}).root);
+   if(title==='声音盒')group.append(button('开启场景音效',()=>ctx.notify('场景音效仅模拟开启，没有播放素材')));root.append(group);
+  }
+  const rules=el('details',{class:'so-fold'},el('summary',{},'场景音效规则'),button('添加规则',()=>{s.rules.push({match:'',asset:'synthetic',volume:.4});s.dirty=true;s.revision=(s.revision??0)+1;render();}));for(const item of s.rules){const match=field('规则匹配文字',item.match);match.input.oninput=()=>{item.match=match.input.value;s.dirty=true;s.revision=(s.revision??0)+1;};rules.append(match.root,button('删除规则',()=>{s.rules=s.rules.filter(x=>x!==item);render();}));}root.append(rules,el('details',{class:'so-fold'},el('summary',{},'处理程序'),input('ffmpeg 路径','ffmpeg'),button('检查处理程序',()=>ctx.notify('仅模拟检查，没有执行处理程序'))));
+ }

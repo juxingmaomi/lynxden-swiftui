@@ -1,0 +1,9 @@
+/* Material contract for the independent native-DOM adapter. */
+html [data-sea-glass] .sea-glass-canvas{position:absolute;pointer-events:none;z-index:0}
+html [data-sea-glass] .sea-glass-selection{z-index:1;opacity:1}
+html [data-sea-glass] button{position:relative;z-index:2}
+html [data-sea-glass][data-glass-mode=mature]{background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+html [data-sea-glass][data-glass-mode=mature] button[aria-selected=true]{background:transparent;box-shadow:none}
+html [data-sea-glass][data-glass-mode=opaque]{backdrop-filter:none;-webkit-backdrop-filter:none;background:#eef6f9}
+html [data-sea-glass][data-glass-mode=opaque] button{backdrop-filter:none;-webkit-backdrop-filter:none}
+.lab-scene-night [data-sea-glass][data-glass-mode=opaque]{background:#132a3c}

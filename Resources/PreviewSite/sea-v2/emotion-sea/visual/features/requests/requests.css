@@ -1,0 +1,16 @@
+html[data-sea-v2] [data-feature=requests] .sv-request-record{padding:12px 0;border-bottom:1px solid var(--sv-hair);color:var(--sv-ink)}
+html[data-sea-v2] [data-feature=requests] .sv-request-record>summary{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;cursor:pointer;list-style:none;font:12px/1.7 var(--sv-serif)}
+html[data-sea-v2] [data-feature=requests] .sv-request-when{color:var(--sv-faint);font:11px var(--sv-mono)}
+html[data-sea-v2] [data-feature=requests] .sv-request-chip{padding:1px 5px;border-radius:4px;background:var(--sv-card);color:var(--sv-soft);font-size:10px}
+html[data-sea-v2] [data-feature=requests] .sv-request-lead{flex:1;min-width:100px}
+html[data-sea-v2] [data-feature=requests] .sv-request-failed{font-size:10px;color:#af635c}
+html[data-sea-v2] [data-feature=requests] .sv-request-block{padding:8px 12px;border-left:1px solid var(--sv-hair);margin:8px 0}
+html[data-sea-v2] [data-feature=requests] .sv-request-block[open]{border-left-color:var(--sv-amber)}
+html[data-sea-v2] [data-feature=requests] pre{font:12px/1.75 var(--sv-serif);white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
+html[data-sea-v2] [data-feature=requests] [hidden]{display:none!important}
+html[data-sea-v2][data-device=phone] .sea-feature[data-feature=requests] .sv-request-menu{background:var(--sv-card);border-radius:18px;overflow:hidden;padding-inline:16px}
+html[data-sea-v2][data-device=phone] .sea-feature[data-feature=requests] .sv-request-menu button{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:48px;background:none;color:var(--sv-ink);font:16px var(--sv-serif);border:0;border-radius:0;padding:0}
+html[data-sea-v2][data-device=phone] .sea-feature[data-feature=requests] .sv-request-menu button+button{border-top:1px solid var(--sv-hair)}
+html[data-sea-v2][data-device=phone] .sea-feature[data-feature=requests] .sv-request-menu button::after{content:'›';opacity:.55}
+html[data-sea-v2] [data-feature=requests] .sf-segmented{flex-wrap:wrap}
+html[data-sea-v2] .sv-request-body label input[type=checkbox]{width:auto}

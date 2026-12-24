@@ -1,0 +1,20 @@
+html[data-sea-v2] [data-feature=presence]{--feature-card:#f4f2ec;--feature-hair:#ddd9cd;font-size:16px}
+html[data-sea-v2][data-theme=harbor] [data-feature=presence]{--feature-card:#1e2d40;--feature-hair:#35485e}
+html[data-sea-v2] [data-feature=presence] .sf-card{background:var(--feature-card)}
+html[data-sea-v2][data-device=phone] [data-feature=presence]{--feature-card:rgba(255,254,251,.56);font:16px/1.7 var(--sv-sans)}
+html[data-sea-v2][data-device=phone][data-theme=harbor] [data-feature=presence]{--feature-card:rgba(14,30,46,.54)}
+html[data-sea-v2][data-device=phone] [data-feature=presence] .sf-check{font:14px/1.55 var(--sv-sans)}
+html[data-sea-v2][data-device=phone] [data-feature=presence] button{font-family:var(--sv-sans)}
+html[data-sea-v2][data-device=phone] [data-feature=presence] .sf-field :is(input,select,textarea){font:14px/1.7 var(--sv-sans)}
+html[data-sea-v2] [data-feature=presence] .presence-heading{margin:16px 0 12px;font:16px/1.5 var(--sv-serif)}
+html[data-sea-v2] [data-feature=presence] .presence-toggle{margin:18px 0 20px}
+html[data-sea-v2] [data-feature=presence] .presence-toggle .sf-check{font-size:13.5px;align-items:flex-start;gap:9px;line-height:1.7}
+html[data-sea-v2] [data-feature=presence] .presence-toggle .sf-note{font-size:12px;line-height:1.8}
+html[data-sea-v2] [data-feature=presence] .presence-token-state{font-size:12px;color:var(--sv-soft);margin-top:20px}
+html[data-sea-v2] [data-feature=presence] .presence-fold{margin:14px 0;border-top:1px solid var(--sv-hair);padding:12px 0}
+html[data-sea-v2] [data-feature=presence] .presence-fold summary{cursor:pointer;font-size:13px}
+html[data-sea-v2] [data-feature=presence] .presence-line{display:flex;gap:16px;align-items:baseline;font-size:12px;margin:14px 0}
+html[data-sea-v2] [data-feature=presence] .presence-line time{flex:none;color:var(--sv-soft)}
+html[data-sea-v2] [data-feature=presence] .presence-fold pre{white-space:pre-wrap;font:12px/1.8 var(--sv-serif)}
+html[data-sea-v2] [data-feature=presence] .presence-sleep{margin-top:20px;padding:12px 16px;background:var(--feature-card);border-radius:16px}
+html[data-sea-v2][data-device=phone] [data-feature=presence] .presence-toggle{padding:12px 16px;border:1px solid var(--sv-edge);border-radius:20px;background:var(--feature-card);backdrop-filter:var(--sv-card-blur)}

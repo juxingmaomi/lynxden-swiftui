@@ -1,0 +1,91 @@
+.sea-wait-wrap { display:flex; flex-direction:column; align-items:flex-start; gap:7px; max-width:100%; }
+.sea-wait-wrap[hidden] { display:none; }
+.sea-wait-trail { display:flex; align-items:center; justify-content:space-between; width:min(460px,100%); height:30px; padding:6px 4px; --paw-color:#c2780c; }
+html[data-theme="harbor"] .sea-wait-trail { --paw-color:#f0b646; }
+.sea-wait-trail i { width:14px; height:14px; flex:none; background:var(--paw-color); -webkit-mask:url('../../assets/lynx-paw.svg') center/contain no-repeat; mask:url('../../assets/lynx-paw.svg') center/contain no-repeat; opacity:0; animation:sea-paw-walk 3.4s cubic-bezier(.34,0,.24,1) infinite; animation-delay:calc(var(--paw-i)*.25s); }
+@keyframes sea-paw-walk { 0% {opacity:0;transform:translateY(var(--paw-y)) rotate(var(--paw-rot)) scale(.76)} 12% {opacity:.96;transform:translateY(var(--paw-y)) rotate(var(--paw-rot)) scale(1.04)} 36% {opacity:.62;transform:translateY(var(--paw-y)) rotate(var(--paw-rot)) scale(.96)} 58%,100% {opacity:0;transform:translateY(var(--paw-y)) rotate(var(--paw-rot)) scale(.9)} }
+
+/* 等待回复 · 阶段与读秒清透玻璃胶囊（对接前端读秒 + 后端阶段事件） */
+html[data-sea-v2] .sea-wait-pill {
+  display:inline-flex; align-items:center; gap:7px; max-width:100%;
+  padding:6px 13px; border:1px solid var(--sv-glass-edge); border-radius:999px;
+  background:var(--sv-glass-bg-panel); box-shadow:var(--sv-glass-shadow);
+  color:var(--sv-soft); font:12.5px/1.4 var(--sv-serif); letter-spacing:.02em;
+  text-shadow:var(--sv-halo); animation:sea-pill-in 220ms ease both;
+}
+html[data-sea-v2] .sea-wait-pill[hidden] { display:none; }
+html[data-sea-v2] .sea-wait-dot {
+  width:6px; height:6px; border-radius:50%; flex:none;
+  background:var(--sv-thought-accent, var(--sv-phosphor));
+  box-shadow:0 0 8px var(--sv-thought-accent, var(--sv-phosphor));
+  animation:sea-wait-pulse 1.8s ease-in-out infinite;
+}
+html[data-sea-v2] .sea-wait-stage { color:var(--sv-ink); }
+html[data-sea-v2] .sea-wait-sep { color:var(--sv-faint); opacity:.7; }
+html[data-sea-v2] .sea-wait-sec { font:11.5px/1.4 var(--sv-mono); color:var(--sv-soft); white-space:nowrap; }
+@keyframes sea-wait-pulse { 0%,100%{opacity:.5;transform:scale(.86)} 50%{opacity:1;transform:scale(1.18)} }
+@keyframes sea-pill-in { from{opacity:0;transform:translateY(3px)} to{opacity:1;transform:none} }
+
+/* 系统提示 · 本轮未完成 / 异常通知清透玻璃卡片（区分于小克正文气泡） */
+html[data-sea-v2] .sea-system-notice {
+  display:flex; flex-direction:column; gap:8px; width:min(460px, 100%); max-width:100%;
+  padding:12px 15px 13px; border:1px solid var(--sv-glass-edge); border-left:2.5px solid var(--sv-amber);
+  border-radius:14px; background:var(--sv-glass-bg-panel); box-shadow:var(--sv-glass-shadow);
+  color:var(--sv-ink); text-shadow:var(--sv-halo);
+}
+html[data-sea-v2] .sea-system-notice[data-tone="error"] { border-left-color:#e27c72; }
+html[data-sea-v2] .sea-system-notice-head {
+  display:flex; align-items:center; gap:7px; font:600 13.5px/1.45 var(--sv-serif); color:var(--sv-ink);
+}
+html[data-sea-v2] .sea-system-notice-dot {
+  width:6.5px; height:6.5px; border-radius:50%; flex:none;
+  background:var(--sv-amber); box-shadow:0 0 7px color-mix(in srgb, var(--sv-amber) 72%, transparent);
+}
+html[data-sea-v2] .sea-system-notice[data-tone="error"] .sea-system-notice-dot {
+  background:#e27c72; box-shadow:0 0 7px rgba(226,124,114,.65);
+}
+html[data-sea-v2] .sea-system-notice-body {
+  margin:0; font:13px/1.68 var(--sv-serif); color:var(--sv-soft);
+}
+html[data-sea-v2] .sea-system-notice-acts {
+  display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin-top:2px;
+}
+html[data-sea-v2] .sea-system-notice-btn {
+  display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border-radius:999px;
+  border:1px solid var(--sv-glass-edge); background:var(--sv-glass-bg); color:var(--sv-soft);
+  font:12px/1.4 var(--sv-serif); cursor:pointer; transition:border-color 150ms ease,color 150ms ease,background-color 150ms ease;
+}
+html[data-sea-v2] .sea-system-notice-btn:hover:not(:disabled) {
+  border-color:var(--sv-amber-edge); background:var(--sv-amber-soft); color:var(--sv-amber);
+}
+html[data-sea-v2] .sea-system-notice-btn.is-primary {
+  border-color:var(--sv-amber-edge); background:var(--sv-amber-soft); color:var(--sv-amber); font-weight:500;
+}
+
+/* 删除小克回复后的「生成回复」清透胶囊按钮 */
+html[data-sea-v2] .sea-regen-prompt {
+  display:flex; align-items:center; justify-content:flex-end; margin-top:6px;
+}
+html[data-sea-v2] .sea-regen-btn {
+  display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border-radius:999px;
+  border:1px solid var(--sv-amber-edge); background:var(--sv-glass-bg-panel);
+  box-shadow:var(--sv-glass-shadow); color:var(--sv-amber);
+  font:500 12.5px/1.4 var(--sv-serif); letter-spacing:.04em; text-shadow:var(--sv-halo);
+  cursor:pointer; transition:background-color 150ms ease,border-color 150ms ease,transform 120ms ease;
+}
+html[data-sea-v2] .sea-regen-btn svg { width:14px; height:14px; flex:none; }
+html[data-sea-v2] .sea-regen-btn:hover:not(:disabled) {
+  background:var(--sv-amber-soft); border-color:var(--sv-amber);
+}
+html[data-sea-v2] .sea-regen-btn:active:not(:disabled) { transform:scale(.97); }
+html[data-sea-v2] .sea-regen-btn:disabled { opacity:.45; cursor:default; }
+
+@media(prefers-reduced-motion:reduce) { .sea-wait-trail i,.sea-wait-dot,.sea-wait-pill { animation:none !important; } .sea-wait-trail i { opacity:calc(.18 + var(--paw-i)*.08); transform:translateY(var(--paw-y)) rotate(var(--paw-rot)) scale(.95); } }
+.sea-live-status:empty { display:none; }
+.sea-live-reply[hidden],.sea-pending-user[hidden],.sea-wait-trail[hidden] { display:none; }
+html[data-sea-v2][data-device="desktop"] .sea-scroll .ai .split-reply > .bubble:is([data-block="speech"],[data-block="action"],[data-block="aside"]) { padding:10px 15px; margin-bottom:9px; border:0; border-radius:10px; background:rgba(255,255,255,.34); box-shadow:none; }
+html[data-sea-v2][data-device="desktop"][data-theme="harbor"] .sea-scroll .ai .split-reply > .bubble:is([data-block="speech"],[data-block="action"],[data-block="aside"]) { background:rgba(191,210,225,.075); }
+.sea-voice-block { margin:6px 0; max-width:100%; }
+html[data-sea-v2] .sea-send-status.is-streaming { background:transparent; border:0; box-shadow:none; padding:0; }
+html[data-sea-v2] .sea-send-status.is-streaming > p { display:none; }
+html[data-sea-v2] .sea-send-status.is-streaming .sea-send-actions { justify-content:flex-end; }

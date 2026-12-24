@@ -1,0 +1,3 @@
+html[data-sea-v2] [data-feature=more] .sf-card>button{display:block;width:100%;margin:4px 0;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--sv-hair);border-radius:0;padding:10px 0}
+html[data-sea-v2] [data-feature=more] .sf-card>button:last-child{border-bottom:0}
+html[data-sea-v2] [data-feature=more] .sf-card>a[data-more-action]{display:block;width:100%;margin:4px 0;padding:10px 0;border-bottom:1px solid var(--sv-hair);color:inherit;text-align:left;text-decoration:none}

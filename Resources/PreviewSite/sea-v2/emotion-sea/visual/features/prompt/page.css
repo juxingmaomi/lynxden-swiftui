@@ -1,0 +1,20 @@
+html[data-sea-v2] .sea-prompt-mode-menu{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--sv-card)}
+html[data-sea-v2] .sea-feature .sea-prompt-mode-menu button{text-align:left;border:0;border-bottom:1px solid var(--sv-hair);border-radius:0;padding:16px;font-size:15px}
+html[data-sea-v2] .sea-prompt-zone{margin:16px 0 10px;min-width:0}
+html[data-sea-v2] .sea-prompt-zone h4{font-size:12px;color:var(--sv-soft);font-weight:400;margin:12px 0}
+html[data-sea-v2] .sea-prompt-item{margin:10px 0;border:1px solid var(--sv-hair);border-radius:4px;background:var(--sv-card);min-width:0;overflow:hidden}
+html[data-sea-v2] .sea-prompt-head{display:flex;align-items:center;gap:7px;cursor:pointer;padding:9px 10px;list-style:none}
+html[data-sea-v2] .sea-prompt-head::-webkit-details-marker{display:none}
+html[data-sea-v2] .sea-prompt-title{font-size:13px;flex:1;min-width:0;overflow-wrap:anywhere}
+html[data-sea-v2] .sea-prompt-head small{font-size:10px;color:var(--sv-soft)}
+html[data-sea-v2] .sea-prompt-controls{display:flex;gap:3px;flex-wrap:wrap}
+html[data-sea-v2] .sea-feature .sea-prompt-controls button,html[data-sea-v2] .sea-feature button.sea-prompt-handle{padding:3px 6px;border:0;background:transparent;font-size:11px;min-height:25px}
+html[data-sea-v2] .sea-prompt-body{padding:12px;border-top:1px solid var(--sv-hair)}
+html[data-sea-v2] .sea-prompt-placeholder{padding:10px;border:1px solid var(--sv-hair);background:var(--sv-card);margin:8px 0;font-size:12px}
+html[data-sea-v2] .sea-prompt-placeholder summary{display:flex;justify-content:space-between;gap:8px;cursor:pointer}
+html[data-sea-v2] .sea-prompt-placeholder small{color:var(--sv-soft);font-size:10px}
+html[data-sea-v2] .sea-prompt-preview,html[data-sea-v2] .sea-prompt-placeholder pre{white-space:pre-wrap;font:12px/1.7 var(--sv-mono);overflow-wrap:anywhere}
+html[data-sea-v2][data-device=phone] .sea-prompt-item{border-radius:15px}
+html[data-sea-v2] .sea-prompt-desktop-tabs{display:flex;gap:6px;padding:0 0 12px;border-bottom:1px solid var(--sv-hair);margin-bottom:16px}
+html[data-sea-v2] .sea-feature .sea-prompt-desktop-tabs button{border:0;background:transparent;padding:7px 12px}
+html[data-sea-v2] .sea-prompt-desktop-tabs button[aria-pressed=true]{background:var(--sv-amber-soft);color:var(--sv-amber)}

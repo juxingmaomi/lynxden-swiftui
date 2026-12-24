@@ -1,0 +1,16 @@
+html[data-sea-v2] [data-feature=usage] .sv-usage-row{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid var(--sv-hair)}
+html[data-sea-v2] [data-feature=usage] .sv-usage-row strong{font-size:13px;color:var(--sv-amber)}
+/* P desktop-journal-preview.css 361–460: direct four-gauge skyline drawer. */
+html[data-sea-v2] .sv-usage-gauges{display:flex;flex-direction:column;gap:10px}
+html[data-sea-v2] .sv-usage-gauge{display:flex;flex-direction:column;gap:4px}
+html[data-sea-v2] .sv-usage-top{display:flex;justify-content:space-between;align-items:baseline;font:11px/1.4 'Microsoft YaHei',sans-serif;color:var(--sv-soft)}
+html[data-sea-v2] .sv-usage-value{font-family:'Cascadia Mono',Consolas,ui-monospace,monospace;color:var(--sv-ink)}
+html[data-sea-v2] .sv-usage-value small{font-size:9.5px;color:var(--sv-faint);margin-left:5px}
+html[data-sea-v2] .sv-usage-track{height:3.5px;border-radius:3px;background:var(--sv-hair);overflow:hidden}
+html[data-sea-v2] .sv-usage-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#0d8f84,#0b6fa4)}
+html[data-sea-v2][data-theme=harbor] .sv-usage-fill{background:linear-gradient(90deg,#5eead4,#7dd3fc)}
+html[data-sea-v2] .sv-usage-fill.is-amber{background:linear-gradient(90deg,var(--sv-amber),#f7d17e)}
+html[data-sea-v2] .sv-usage-model-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+html[data-sea-v2] .sv-usage-model-menu{margin-top:10px;border-top:1px solid var(--sv-hair);padding-top:8px}
+html[data-sea-v2] .sv-usage-model-options .sf-card{background:transparent;padding:6px 0;margin:0}
+html[data-sea-v2] .sv-usage-model-options button{margin:3px 5px 3px 0}

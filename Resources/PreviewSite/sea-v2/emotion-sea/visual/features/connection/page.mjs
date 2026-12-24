@@ -1,0 +1,30 @@
+import {begin,loadStyle,el,button,note,section,field,select,toggle,switchRow,segmented,saveAction,confirmation} from '../appearance/ui.mjs';
+import {mountConnectedConnection} from './connected.mjs';
+const modes=[['account','订阅'],['api','API']],name=id=>id==='api'?'API':'订阅';
+const automatic=['CC 身份句','主工作目录','额外工作目录','是否为 Git 仓库','操作系统平台','命令行 Shell','操作系统版本','其他自动环境信息','当前日期','跨日提醒','模型名称与介绍','Token 用量提醒'];
+const defaults=()=>({account:{model:'',effort:'',thinking:'inherit',transcribe:false,capacity:200000,content:Object.fromEntries(automatic.map(key=>[key,true]))},api:{model:'合成模型',effort:'',thinking:'inherit',transcribe:false,capacity:200000,compatibility:'auto',maximum:'',protocol:'anthropic',address:'https://example.invalid/v1',profile:'合成档案'}});
+export function mountPage(ctx){
+ if(ctx.features!==undefined)return mountConnectedConnection(ctx);
+ const root=begin(ctx.host,'connection');loadStyle(new URL('./page.css',import.meta.url));const state=ctx.state??new Map(),saved=structuredClone(state.get('connection.saved')??defaults()),drafts=structuredClone(state.get('connection.drafts')??saved);let view='account',target=state.get('connection.mode')??'account',dirty=false,disposed=false;
+ const header=el('div'),detail=el('div'),footer=el('div',{class:'sea-connection-bottom'}),status=el('p',{class:'sf-status',role:'status'}),actions=[];
+ function change(key,value){drafts[view][key]=value;dirty=true;state.set('connection.drafts',structuredClone(drafts));}
+ function paint(){
+  if(disposed)return;header.replaceChildren(section('聊天连接',el('p',{class:'sea-connection-line'},`当前使用：${name(state.get('connection.mode')??'account')} · 正在查看：${name(view)} · 切换目标：${name(target)}`),el('div',{class:'sea-connection-choose'},el('span',{},'查看'),segmented('查看哪一份连接设置',modes,view,id=>{view=id;paint();})),note('上面只查看和编辑这一份；保存设置不切换连接。底部只切到已保存的连接。 · 合成')));
+  const save=saveAction(ctx,{kind:'connection-save',target:()=>({mode:view}),payload:()=>({mode:view,settings:structuredClone(drafts[view])}),confirmed:snapshot=>{saved[snapshot.mode]=snapshot.settings;state.set('connection.saved',structuredClone(saved));dirty=JSON.stringify(drafts)!==JSON.stringify(saved);},label:'保存设置'});actions.push(save);header.firstChild.append(save.root);
+  const draft=drafts[view],model=view==='account'?select('模型',[['','跟随 Claude Code'],['opus55','Opus 5.5'],['opus46','Opus 4.6'],['sonnet46','Sonnet 4.6'],['haiku45','Haiku 4.5']],draft.model,value=>change('model',value)):field('模型名称（手填）',draft.model);
+  if(view==='api')model.input.addEventListener('input',()=>change('model',model.input.value));
+  const effort=select('think 档位',[['',view==='account'?'跟随 Claude Code 设置':'跟随模型设置'],['low','低'],['medium','中'],['high','高'],['xhigh','更高'],['max','最高']],draft.effort,value=>change('effort',value)),thinking=select('原生思考（thinking）',[['inherit','跟随模型'],['true','希望开启'],['false','希望关闭']],draft.thinking,value=>change('thinking',value));
+  const modelCard=section('模型与思考',model.root,effort.root,thinking.root,switchRow('照片转录',draft.transcribe,value=>change('transcribe',value)));detail.replaceChildren(modelCard);
+  if(view==='account')detail.append(section('CC 自动内容',note('开启表示保留并发送，关闭表示过滤。这里只更改合成开关；提示词与工具设置各自保留。'),automatic.map(key=>switchRow(key,draft.content[key],value=>{draft.content[key]=value;dirty=true;state.set('connection.drafts',structuredClone(drafts));}))));
+  else{
+   const compatible=select('API 兼容模式',[['auto','自动识别'],['glm','GLM 兼容'],['generic','通用接口']],draft.compatibility,value=>change('compatibility',value)),max=field('最大输出 tokens',draft.maximum,'number',{min:256,max:131072,placeholder:'留空使用默认值'});max.input.addEventListener('input',()=>change('maximum',max.input.value));modelCard.append(compatible.root,max.root,note('接口协议在 API 配置内单独选择；兼容说明只供模拟，不保证真实模型能力。'));
+   const profile=field('档案名称',draft.profile),address=field('API 地址（合成）',draft.address,'url'),protocol=select('接口协议',[['anthropic','Anthropic'],['openai','OpenAI']],draft.protocol,value=>change('protocol',value));profile.input.addEventListener('input',()=>change('profile',profile.input.value));address.input.addEventListener('input',()=>change('address',address.input.value));
+   detail.append(section('API 配置',note('合成档案，不读取或保存真实密钥。选择档案只查看，保存设置才保留当前合成配置。'),profile.root,address.root,protocol.root,el('div',{class:'sf-actions'},button('新增档案',()=>{draft.profile='新合成档案';dirty=true;paint();}),button('复制档案',()=>{draft.profile+='（副本）';dirty=true;paint();}),button('删除档案',async()=>{if(await confirmation(root,'删除这份合成档案？')){draft.profile='合成档案';dirty=true;paint();}}))));
+  }
+  const capacity=field('上下文上限 Token',draft.capacity,'number',{min:16384,max:2000000});capacity.input.addEventListener('input',()=>change('capacity',Number(capacity.input.value)));detail.append(section('上下文容量',capacity.root,note('按实际模型上限填写，订阅与 API 分别保留。本地估算只提醒，不禁止发送。 · 模拟')));
+  if(view==='account')detail.append(section('用量与额度',el('div',{class:'sea-connection-quota'},[['38%','5 小时','约 2 小时 36 分后重置'],['24%','7 天','4 天 4 小时后重置'],['未知','缓存命中','暂无用量回执']].map(([value,label,time])=>el('div',{},el('strong',{},value),el('span',{},label),el('small',{},time)))),note('数字沿用预览室合成样例，未知不补造 0。')));
+  const modeSave=saveAction(ctx,{kind:'connection-mode',target:{mode:target},payload:()=>({mode:target}),confirmed:snapshot=>{state.set('connection.mode',snapshot.mode);paint();},label:'保存连接模式'});actions.push(modeSave);footer.replaceChildren(el('span',{},'切换到'),segmented('切到哪一份已保存连接',modes,target,id=>{target=id;paint();}),modeSave.root);
+ }
+ root.append(header,detail,footer,status);paint();
+ return {footer,async beforeClose(){if(actions.some(a=>a.pending))return false;if(dirty){const accepted=await confirmation(root,'连接设置还有未保存的合成修改。确认放弃并返回？');if(accepted)state.set('connection.drafts',structuredClone(saved));return accepted;}return true;},setReadState(value){status.textContent=value==='failed'?'连接读取失败，已有合成草稿保留。':value==='waiting'?'正在读取连接，已有合成草稿保留。':value==='empty'?'已读到：没有合成连接。':'';},dispose(){disposed=true;actions.forEach(a=>a.dispose());root.remove();}};
+}

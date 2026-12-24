@@ -1,0 +1,13 @@
+html[data-sea-v2] [data-feature=watch]{--feature-card:#f4f2ec;--feature-hair:#ddd9cd;font-size:16px}
+html[data-sea-v2][data-theme=harbor] [data-feature=watch]{--feature-card:#1e2d40;--feature-hair:#35485e}
+html[data-sea-v2] [data-feature=watch] .sf-card{background:var(--feature-card)}
+html[data-sea-v2][data-device=phone] [data-feature=watch]{--feature-card:rgba(255,254,251,.56);font:16px/1.7 var(--sv-sans)}
+html[data-sea-v2][data-device=phone][data-theme=harbor] [data-feature=watch]{--feature-card:rgba(14,30,46,.54)}
+html[data-sea-v2][data-device=phone] [data-feature=watch] .sf-check{font:14px/1.55 var(--sv-sans)}
+html[data-sea-v2][data-device=phone] [data-feature=watch] button{font-family:var(--sv-sans)}
+html[data-sea-v2][data-device=phone] [data-feature=watch] .sf-field :is(input,select,textarea){font:14px/1.7 var(--sv-sans)}
+html[data-sea-v2] [data-feature=watch] .watch-fold{border-top:1px solid var(--sv-hair);margin:14px 0;padding:12px 0}
+html[data-sea-v2] [data-feature=watch] .watch-fold summary{font-size:13px;cursor:pointer}
+html[data-sea-v2] [data-feature=watch] .watch-history p{display:flex;gap:16px;align-items:baseline;font-size:12px;line-height:1.8;margin:12px 0}
+html[data-sea-v2] [data-feature=watch] .watch-history time{flex:none;color:var(--sv-soft)}
+html[data-sea-v2] [data-feature=watch] .watch-card{white-space:pre-wrap;padding:12px;border-radius:12px;background:var(--feature-card);font:13px/1.8 var(--sv-serif)}

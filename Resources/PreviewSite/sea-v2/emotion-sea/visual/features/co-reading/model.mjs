@@ -1,0 +1,3 @@
+export function sampleBook(){return{bookId:'synthetic-book',title:'灯塔旁的一页（合成）',lastChunkId:null,chunks:[{id:'chapter-1',title:'第一节 · 海风',text:'海风经过窗边，纸页上的字像一条慢慢亮起的路。'},{id:'chapter-2',title:'第二节 · 灯塔',text:'灯塔为归来的小船留着一盏暖灯。一起读，不必急着翻到最后。'},{id:'chapter-3',title:'第三节 · 回程',text:'我们把这一页轻轻合上，明天再来。'}]};}
+export function createReading(){return{enabled:false,books:[],annotations:[],bookId:null,chunkId:null,shown:null,busy:false,error:'',unconfirmed:null};}
+export function chapterDraft(book,chunk){return book&&chunk?'小克，想和你聊《'+book.title+'》的这一段。\n书籍编号：'+book.bookId+'\n片段编号：'+chunk.id+'\n请先查我的阅读进度，再一起读这段；不要提前讲后面的情节。':'';}

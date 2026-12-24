@@ -1,0 +1,2 @@
+export const requiresJobId=new Set(['theater-generate','theater-regenerate','illustration-job-create','illustration-prompt-create','illustration-job-render','illustration-gallery-replay','voice-preview','sound-collect','sound-box-generate']);
+export function sameTarget(a,b){if(a===b)return true;if(!a||!b||typeof a!=='object'||typeof b!=='object')return false;return Object.keys(a).length===Object.keys(b).length&&Object.keys(b).every(key=>sameTarget(a[key],b[key]));}

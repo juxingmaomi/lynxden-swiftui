@@ -1,0 +1,13 @@
+Night Ferry by miya-tonya, MIT license.
+Source: https://github.com/miya-tonya/night-ferry
+Pinned upstream commit: 24ad0cee1d63e812a7c11cd34f9ff473be1ab3b8.
+
+The independent Emotion Sea visual demo retains the original static moonsea.jpg
+cover artwork (SHA256 a81272e5d9fd13094b3cc5a13d14a82f095c06d46140722e4a5990d955ecf125)
+and visible cover arrangement, with new synthetic navigation and reading views.
+The original application bundle, WebGL sea animation, backend integration,
+article/image transport and writer tools are not loaded by this demo.
+
+LICENSE.txt retains the upstream MIT license. UPSTREAM-NOTICE.txt preserves the
+source project's historical integration notes; those notes do not describe the
+capabilities or deployment of this independent demo.

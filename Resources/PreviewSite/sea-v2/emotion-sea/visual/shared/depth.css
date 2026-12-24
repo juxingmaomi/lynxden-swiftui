@@ -1,0 +1,19 @@
+/* P clear-chat-preview.css 829–918: static layer, opacity-only changes. */
+html[data-sea-v2] .sea-depth-wall,html[data-sea-v2] .sea-depth-veil{display:none;position:fixed;inset:0;width:100vw;height:100dvh;z-index:0;pointer-events:none;opacity:0;transition:opacity 460ms cubic-bezier(.32,.72,0,1)}
+html[data-sea-v2][data-device=phone] .sea-depth-wall,html[data-sea-v2][data-device=phone] .sea-depth-veil{display:block}
+html[data-sea-v2][data-device=phone] .sea-depth-wall{background-image:radial-gradient(ellipse 85% 58% at 24% 16%,rgba(255,252,244,.44),transparent 68%),radial-gradient(ellipse 75% 55% at 80% 78%,rgba(168,212,232,.24),transparent 66%),linear-gradient(180deg,rgba(226,238,245,.4),rgba(214,230,240,.14) 48%,rgba(204,222,235,.32)),var(--sv-wall);background-size:100% 100%,100% 100%,100% 100%,cover;background-position:center;filter:blur(20px) saturate(1.16);transform:scale(1.1) translateZ(0)}
+html[data-sea-v2][data-device=phone][data-theme=harbor] .sea-depth-wall{background-image:radial-gradient(ellipse 80% 52% at 28% 18%,rgba(122,178,216,.14),transparent 68%),radial-gradient(ellipse 78% 54% at 78% 82%,rgba(210,162,104,.1),transparent 65%),linear-gradient(180deg,rgba(9,21,34,.36),rgba(11,26,42,.18) 48%,rgba(8,19,31,.44)),var(--sv-wall)}
+html[data-sea-v2] .sea-depth-veil{background:rgba(242,248,252,.66)}
+html[data-sea-v2][data-theme=harbor] .sea-depth-veil{background:rgba(6,16,28,.66)}
+html[data-sea-v2][data-depth='2'] .sea-depth-wall{opacity:.78}
+html[data-sea-v2][data-depth='2'] .sea-depth-veil{opacity:.36}
+html[data-sea-v2][data-depth='3'] .sea-depth-wall{opacity:.96}
+html[data-sea-v2][data-depth='3'] .sea-depth-veil{opacity:.68}
+html[data-sea-v2][data-depth='4'] .sea-depth-wall,html[data-sea-v2][data-depth='4'] .sea-depth-veil{opacity:1}
+html[data-sea-v2]:is([data-no-blur=true],[data-glass=off]) .sea-depth-wall{filter:none}
+html[data-sea-v2]:is([data-no-blur=true],[data-glass=off]) :is(.sea-v2-route,.sea-v2-route-head,.sea-v2-route-back){backdrop-filter:none}
+html[data-sea-v2] .sea-v2-route-gear{border:0;background:transparent;border-radius:50%;padding:6px;color:var(--sv-soft);font:20px/1 system-ui,sans-serif}
+html[data-sea-v2] .sea-v2-demo-mark{position:fixed;z-index:110;bottom:3px;left:50%;transform:translateX(-50%);font:9px/1.4 system-ui,sans-serif;letter-spacing:.06em;color:var(--sv-faint);pointer-events:none}
+html[data-sea-v2][data-device=desktop] .sea-v2-demo-mark{left:16px;bottom:10px;transform:none}
+html[data-sea-v2][data-device=phone]{--sv-sans:-apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif}
+@media(prefers-reduced-motion:reduce){html[data-sea-v2] .sea-depth-wall,html[data-sea-v2] .sea-depth-veil{transition:none}}

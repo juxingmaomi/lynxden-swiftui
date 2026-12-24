@@ -1,0 +1,95 @@
+html[data-sea-v2] .sea-v2-now{padding:14px 18px 18px;display:flex;flex-direction:column;gap:11px;--now-ink:#122838;--now-soft:#143042c2;--now-faint:#14304285;--now-edge:#ffffffc2;--now-shadow:0 6px 20px #1630440d,inset 0 1px #ffffffd6,0 0 0 .5px #12344a1f;--now-hair:#12344a1c;--now-amber:#a56706;--now-aqua:#129487;--now-halo:0 0 10px #fffffff5,0 1px 14px #fafdffe6;color:var(--now-ink);font:17px/1.35 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;text-shadow:var(--now-halo)}
+html[data-sea-v2][data-theme=harbor] .sea-v2-now{--now-ink:#f2f7fc;--now-soft:#deecf8db;--now-faint:#c2daeca3;--now-edge:#d4eafc42;--now-shadow:0 8px 24px #02091129,inset 0 1px #e8f6ff38;--now-hair:#d4eafa29;--now-amber:#e8a317;--now-aqua:#2dd4bf;--now-halo:0 1px 10px #030a12e6,0 1px 3px #030a12b8}
+html[data-sea-v2] .sea-v2-now-card{position:relative;box-sizing:border-box;width:100%;margin:0;border:1px solid var(--now-edge);box-shadow:var(--now-shadow);background:transparent;color:inherit;text-align:left;font:inherit;contain:layout style paint}
+html[data-sea-v2] .sea-v2-now button{background:transparent;border:0;font:inherit}
+html[data-sea-v2] .sea-v2-now button.sea-v2-now-card{border:1px solid var(--now-edge)}
+html[data-sea-v2] .sea-v2-now-top{border-radius:26px;padding:17px 19px 13px;overflow:hidden}
+html[data-sea-v2] .sea-v2-now-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+html[data-sea-v2] .sea-v2-now-title-group{display:flex;align-items:center;gap:7px}
+html[data-sea-v2] .sea-v2-now-head strong{font-size:12.5px;line-height:1;font-weight:500;letter-spacing:.16em;color:var(--now-amber);white-space:nowrap}
+html[data-sea-v2] .sea-v2-now .sea-v2-now-refresh{width:24px;height:24px;border:1px solid var(--now-hair);border-radius:50%;padding:0;font-size:16px}
+html[data-sea-v2] .sea-v2-now-range{display:flex;border:1px solid var(--now-hair);border-radius:25px;padding:3px;font-size:10.5px;line-height:1}
+html[data-sea-v2] .sea-v2-now-range button{font:inherit;padding:4px 7px;border-radius:20px;min-width:27px}
+html[data-sea-v2] .sea-v2-now-range button[aria-pressed=true]{background:#a5670629;color:var(--now-amber)}
+html[data-sea-v2] .sea-v2-now-curve{display:block;width:100%;height:106px;overflow:visible;fill:none;stroke:none;touch-action:pan-y}
+html[data-sea-v2] .sea-v2-curve-grid{stroke:var(--now-hair,#12344a1c);stroke-width:.65}
+html[data-sea-v2] .sea-v2-curve-wake{stroke:var(--now-faint);stroke-width:1;stroke-dasharray:3 3}
+html[data-sea-v2] .sea-v2-curve-area{fill:var(--now-aqua);opacity:.1}
+html[data-sea-v2] .sea-v2-curve-longing{stroke:var(--now-aqua);stroke-width:1.5;fill:none}
+html[data-sea-v2] .sea-v2-curve-nervous{stroke:#b88d20;stroke-width:1.2;fill:none}
+html[data-sea-v2] .sea-v2-curve-nowline{stroke:var(--now-aqua);stroke-width:.8;opacity:.4}
+html[data-sea-v2] .sea-v2-curve-orb{fill:var(--now-aqua,#129487);stroke:#fff;stroke-width:1}
+html[data-sea-v2] .sea-v2-curve-tick{fill:var(--now-faint,#14304285);font:8px system-ui,sans-serif;stroke:none}
+html[data-sea-v2] .sea-v2-curve-tick.is-now{fill:var(--now-amber)}
+html[data-sea-v2] .sea-v2-curve-tick.is-next{fill:var(--now-aqua)}
+html[data-sea-v2] .sea-v2-now-mini-list{margin-top:6px;padding-top:6px;border-top:.5px solid var(--now-hair);display:flex;flex-direction:column;gap:2px}
+html[data-sea-v2] .sea-v2-now .sea-v2-now-mini-row{display:flex;align-items:center;justify-content:space-between;gap:7px;width:calc(100% + 12px);min-height:28px;padding:4px 6px;margin:0 -6px;border-radius:9px;text-align:left;font-size:12px;line-height:1.35;color:var(--now-soft)}
+html[data-sea-v2] .sea-v2-now-mini-left{display:flex;align-items:baseline;gap:5px;min-width:0}
+html[data-sea-v2] .sea-v2-now-mini-left strong{font-weight:500;white-space:nowrap}
+html[data-sea-v2] .sea-v2-now-mini-left em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-sea-v2] .sea-v2-now-mini-left i{display:block;width:5.5px;height:5.5px;flex:none;border-radius:50%;background:var(--now-aqua)}
+html[data-sea-v2] .sea-v2-now-mini-left i.is-next{border:1px solid var(--now-amber);background:transparent}
+html[data-sea-v2] .sea-v2-now-mini-row time{font-size:9px;white-space:nowrap;color:var(--now-faint)}
+html[data-sea-v2] .sea-v2-now-fluct{display:block;border-radius:26px;padding:17px 20px 15px}
+html[data-sea-v2] .sea-v2-now-fluct::before,html[data-sea-v2] .sea-v2-now-mine::before{content:'';position:absolute;inset:5px;border:0.5px solid var(--now-hair);border-radius:21px;pointer-events:none}
+html[data-sea-v2] .sea-v2-now-card-title{display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:.18em;color:var(--now-faint)}
+html[data-sea-v2] .sea-v2-now-fluct-main{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:10px}
+html[data-sea-v2] .sea-v2-now-fluct-main>strong{font:400 29px/1.25 "Clear Han Serif",serif;letter-spacing:.08em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-sea-v2] .sea-v2-now-fluct-main>strong.is-empty{font-size:19px;color:var(--now-faint);letter-spacing:.04em}
+html[data-sea-v2] .sea-v2-now-bpm{display:inline-flex;align-items:baseline;gap:3px;flex:none}
+html[data-sea-v2] .sea-v2-now-bpm b{font:400 26px/1 Didot,"Bodoni MT",Georgia,serif}
+html[data-sea-v2] .sea-v2-now-bpm small{font-size:10px;letter-spacing:.14em;color:var(--now-faint)}
+html[data-sea-v2] .sea-v2-now-fluct-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:.5px solid var(--now-hair);font-size:11.5px;color:var(--now-soft)}
+html[data-sea-v2] .sea-v2-now-readout{font-variant-numeric:tabular-nums;white-space:nowrap}
+html[data-sea-v2] .sea-v2-now-thought{padding:13px 19px 14px;border-radius:22px}
+html[data-sea-v2] .sea-v2-now-thought .sea-v2-now-card-title{font-size:10.5px;letter-spacing:.1em;margin-bottom:6px}
+html[data-sea-v2] .sea-v2-now-thought p{margin:0;font:15.5px/1.64 "Clear Han Serif",serif}
+html[data-sea-v2] .sea-v2-now-foot{display:grid;grid-template-columns:1.18fr 0.82fr;border-radius:22px;overflow:hidden}
+html[data-sea-v2] .sea-v2-now-foot button{display:flex;flex-direction:column;justify-content:space-between;gap:5px;width:100%;margin:0;padding:13px 16px;text-align:left;min-width:0;border-radius:0}
+html[data-sea-v2] .sea-v2-now-foot button+button{border-left:.5px solid var(--now-hair)}
+html[data-sea-v2] .sea-v2-now-foot-k{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;letter-spacing:.08em;color:var(--now-faint)}
+html[data-sea-v2] .sea-v2-now-foot-arr{opacity:.85;flex:none}
+html[data-sea-v2] .sea-v2-now-foot strong{display:block;margin-top:0;font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--now-ink)}
+html[data-sea-v2] .sea-v2-now-mine{padding:16px 19px 12px;border-radius:26px}
+html[data-sea-v2] .sea-v2-now-my-chart{display:flex;align-items:center;justify-content:flex-end;gap:14px}
+html[data-sea-v2] .sea-v2-now-my-chart svg{display:block;flex:1;min-width:0;height:70px;overflow:visible}
+html[data-sea-v2] .sea-v2-my-heart-line{fill:none;stroke:#b88d20;stroke-width:1.5}
+html[data-sea-v2] .sea-v2-now-my-bpm{text-align:right;min-width:58px;padding-bottom:6px}
+html[data-sea-v2] .sea-v2-now-my-bpm strong{display:block;font:400 28px/1.04 Didot,Georgia,"Clear Han Serif",serif;letter-spacing:-.02em;white-space:nowrap}
+html[data-sea-v2] .sea-v2-now-my-bpm small{display:block;margin-top:4px;font-size:9.5px;letter-spacing:.14em;color:var(--now-faint);white-space:nowrap}
+html[data-sea-v2] .sea-v2-now-my-stats{margin-top:10px;padding:10px 0 8px;border-top:.5px solid var(--now-hair);border-bottom:.5px solid var(--now-hair);display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+html[data-sea-v2] .sea-v2-now-my-stats div{padding:0 8px;min-width:0}
+html[data-sea-v2] .sea-v2-now-my-stats div:first-child{padding-left:0}
+html[data-sea-v2] .sea-v2-now-my-stats div+div{border-left:.5px solid var(--now-hair)}
+html[data-sea-v2] .sea-v2-now-my-stats small{display:block;font-size:10.5px;letter-spacing:.08em;color:var(--now-faint);line-height:1.25}
+html[data-sea-v2] .sea-v2-now-my-stats strong{display:block;margin-top:4px;font:500 14.5px/1.25 Didot,Georgia,"Clear Han Serif",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-sea-v2] .sea-v2-now-mine .sea-v2-now-mini-row{margin-top:4px}
+html[data-sea-v2] .sea-v2-now.is-compact{height:100%;padding:0;gap:0;color:inherit;font-size:12px;text-shadow:var(--sv-halo)}
+html[data-sea-v2] .sea-v2-now.is-compact .sea-v2-now-top{display:flex;flex-direction:column;height:100%;padding:0;border:0;border-radius:0;overflow:visible;box-shadow:none;contain:none}
+html[data-sea-v2] .sea-v2-now.is-compact .sea-v2-now-head{flex:none;margin-bottom:8px;align-items:center}
+html[data-sea-v2] .sea-v2-now.is-compact .sea-v2-now-head strong{font:500 15px/1.4 "Clear Han Serif",serif;letter-spacing:.05em;color:inherit;padding:0;overflow:visible}
+html[data-sea-v2] .sea-v2-now.is-compact .sea-v2-now-title-group{min-width:0;gap:7px;padding:0;align-items:baseline}
+html[data-sea-v2] .sea-v2-now.is-compact .sea-v2-now-title-group strong{min-width:0;overflow:visible;line-height:1.4}
+html[data-sea-v2] .sea-v2-now.is-compact .sea-v2-now-title-group small{flex:none;white-space:nowrap;font:500 11.5px/1 Consolas,monospace;color:var(--now-aqua);padding:2px 6px;border-radius:999px;background:color-mix(in srgb,var(--now-aqua) 14%,transparent)}
+html[data-sea-v2] .sea-v2-now.is-compact .sea-v2-now-refresh{flex:none;width:20px;height:20px;font-size:13px}
+html[data-sea-v2] .sea-v2-now.is-compact .sea-v2-now-range{flex:none;border:0;padding:0;font-size:10.5px;gap:2px}
+html[data-sea-v2] .sea-v2-now.is-compact .sea-v2-now-range button{padding:3px 5px;min-width:24px}
+html[data-sea-v2] .sea-v2-now.is-compact p[role=status]{margin:4px 0 0;color:var(--now-faint);font-size:11px;line-height:1.4}
+html[data-sea-v2] .sea-v2-now.is-compact .sea-v2-now-curve{flex:1 1 auto;min-height:82px;height:auto}
+html[data-sea-v2] .sea-v2-now.is-compact .sea-v2-curve-longing{stroke-width:2}
+html[data-sea-v2] .sea-v2-now.is-compact .sea-v2-curve-nervous{stroke-width:1.6}
+html[data-sea-v2] .sea-v2-now.is-compact .sea-v2-curve-tick{font-size:10px}
+html[data-sea-v2] .sea-v2-curve-her-dot{fill:var(--now-amber);opacity:.78}
+html[data-sea-v2] .sea-v2-curve-hover{stroke:var(--now-amber);stroke-width:.9;stroke-dasharray:2 2;opacity:.75;pointer-events:none}
+html[data-sea-v2] .sea-v2-now-compact-foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding-top:7px;border-top:.5px solid var(--now-hair);font-size:11.5px;color:var(--now-soft)}
+html[data-sea-v2] .sea-v2-now-compact-legend{display:inline-flex;align-items:center;gap:9px;min-width:0;font-variant-numeric:tabular-nums;overflow:hidden}
+html[data-sea-v2] .sea-v2-now-compact-at:empty{display:none}
+html[data-sea-v2] .sea-v2-now-compact-at{color:var(--now-amber);font-size:11px;white-space:nowrap}
+html[data-sea-v2] .sea-v2-now-compact-legend span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+html[data-sea-v2] .sea-v2-now-compact-legend i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--now-aqua)}
+html[data-sea-v2] .sea-v2-now-compact-legend i.is-warm{background:var(--now-amber)}
+html[data-sea-v2] .sea-v2-now-compact-more{flex:none;padding:2px 7px;border-radius:999px;font-size:11px;color:var(--now-amber) !important;border:.6px solid color-mix(in srgb,var(--now-amber) 38%,transparent) !important}
+html[data-sea-v2] .sea-v2-now-compact-more:hover{background:color-mix(in srgb,var(--now-amber) 14%,transparent)}
+html[data-sea-v2][data-device=desktop] .sea-v2-now:not(.is-compact){max-width:440px;margin:auto}
+@media(prefers-reduced-motion:no-preference){html[data-sea-v2] .sea-v2-now button:active{background:#ffffff2e}html[data-sea-v2] .sea-v2-now-refresh.is-spinning{animation:sea-v2-refresh 700ms ease}}
+@keyframes sea-v2-refresh{to{transform:rotate(360deg)}}

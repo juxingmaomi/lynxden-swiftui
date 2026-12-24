@@ -1,0 +1,4 @@
+Worldbook visual components adapt the layout and selected CSS structure of lorecards ui by tsuru0805 (MIT).
+Source: https://github.com/tsuru0805/lorecards-mcp/blob/b217aa9bd3b406cdba199257f4810a67caad5783/lorecards/ui/index.html
+The independent components do not import or execute the legacy Lynx den/lorecards runtime.
+Data and every operation are synthetic, in memory only.

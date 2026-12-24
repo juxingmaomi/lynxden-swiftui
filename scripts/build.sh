@@ -9,7 +9,10 @@ mkdir -p build/artifacts
   xcodegen --version
 } > build/artifacts/toolchain.txt
 
+python3 scripts/sync-preview.py
 xcodegen generate
+swiftc Sources/Infrastructure/PreviewHTTPRouter.swift scripts/router-tests.swift -o build/router-tests
+build/router-tests Resources/PreviewSite > build/artifacts/offline-router-tests.txt
 
 xcodebuild \
   -project LynxDenProbe.xcodeproj \

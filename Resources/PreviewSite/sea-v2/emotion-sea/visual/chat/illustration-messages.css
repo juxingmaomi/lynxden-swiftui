@@ -1,0 +1,12 @@
+html[data-sea-v2] .sea-illustration-card{margin:10px 0;color:var(--sv-soft)}
+html[data-sea-v2] .sea-illustration-picture>summary{cursor:pointer;list-style:none;font-size:14px;padding:8px 0}
+html[data-sea-v2] .sea-illustration-zoom{display:block;border:0;background:transparent;padding:0;max-width:100%}
+html[data-sea-v2] .sea-illustration-zoom img{display:block;max-width:100%;max-height:65vh;width:auto;height:auto;object-fit:contain;border-radius:14px}
+html[data-sea-v2] .sea-illustration-card .il-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+html[data-sea-v2] .sea-illustration-card :is(.il-actions button,.sea-illustration-menu>a){border:1px solid var(--sv-hair);border-radius:999px;background:color-mix(in srgb,var(--sv-card) 80%,transparent);color:var(--sv-soft);font:11.5px/1.4 var(--sv-serif);padding:5px 11px;text-decoration:none}
+html[data-sea-v2] .sea-illustration-card :is(.il-actions button,.sea-illustration-menu>a):hover{border-color:var(--sv-amber-edge);color:var(--sv-amber);background:var(--sv-amber-soft)}
+html[data-sea-v2][data-device=phone] .sea-illustration-card :is(.il-actions button,.sea-illustration-menu>a){font-size:13px}
+html[data-sea-v2] .sea-illustration-picture[data-size=small] img{max-width:min(220px,100%)}
+html[data-sea-v2] .sea-illustration-picture[data-size=medium] img{max-width:min(360px,100%)}
+html[data-sea-v2] .sea-illustration-picture[data-size=large] img{max-width:min(520px,100%)}
+html[data-sea-v2] .sea-illustration-menu>summary{cursor:pointer;font-size:20px;list-style:none;color:var(--sv-amber)}

@@ -1,0 +1,4 @@
+export function createMusic(){return{query:'',source:'netease',sequence:0,results:[],playlist:[],current:null,playing:false,position:0,order:'sequence',autoPlay:false,volume:.7,speakingVolume:.18,dirty:false};}
+export function invalidateSearch(state){return ++state.sequence;}
+export function acceptSearch(state,request,results){if(state.sequence!==request.sequence||state.query!==request.query||state.source!==request.source)return false;state.results=results;return true;}
+export function importPlaylist(text){const list=JSON.parse(text);if(!Array.isArray(list)||list.length>500)throw Error('歌单需要最多500首歌曲的列表。');return list.map((item,i)=>{if(!item||typeof item.name!=='string'||!item.name.trim())throw Error('每首歌都需要名称。');return{id:String(item.id??'synthetic-'+i),name:item.name,artist:String(item.artist??''),source:String(item.source??'synthetic')};});}

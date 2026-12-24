@@ -1,0 +1,22 @@
+html[data-sea-v2] [data-feature=summary]{--feature-card:#f4f2ec;--feature-hair:#ddd9cd;font-size:16px}
+html[data-sea-v2][data-theme=harbor] [data-feature=summary]{--feature-card:#1e2d40;--feature-hair:#35485e}
+html[data-sea-v2] [data-feature=summary] .sf-card{background:var(--feature-card)}
+html[data-sea-v2][data-device=phone] [data-feature=summary]{--feature-card:rgba(255,254,251,.76);font:16px/1.7 var(--sv-sans)}
+html[data-sea-v2][data-device=phone][data-theme=harbor] [data-feature=summary]{--feature-card:rgba(14,30,46,.76)}
+html[data-sea-v2][data-device=phone] [data-feature=summary] .sf-check{font:14px/1.55 var(--sv-sans)}
+html[data-sea-v2][data-device=phone] [data-feature=summary] button{font-family:var(--sv-sans)}
+html[data-sea-v2][data-device=phone] [data-feature=summary] .sf-field :is(input,select,textarea){font:14px/1.7 var(--sv-sans)}
+html[data-sea-v2] [data-feature=summary] .summary-toolbar,html[data-sea-v2] [data-feature=summary] .summary-tags{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+html[data-sea-v2] [data-feature=summary] .summary-tag{display:inline-flex;margin:0 6px 6px 0;padding:2px 8px;border-radius:12px;color:var(--sv-soft);background:var(--sv-amber-soft);font:11px/1.6 var(--sv-serif)}
+html[data-sea-v2] [data-feature=summary] .summary-record-text{white-space:pre-wrap;line-height:1.8;margin:10px 0;font-size:14px}
+html[data-sea-v2] [data-feature=summary] .summary-fold{margin-top:12px;border:1px solid var(--sv-hair);border-radius:4px;background:var(--feature-card)}
+html[data-sea-v2] [data-feature=summary] .summary-fold summary{padding:10px 12px;cursor:pointer;font-size:12px}
+html[data-sea-v2] [data-feature=summary] .summary-fold pre{padding:0 12px 12px;font:12px/1.7 var(--sv-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+html[data-sea-v2] .summary-editor{width:min(620px,90vw);max-height:80dvh;margin:auto;overflow:auto;padding:20px;border:1px solid var(--sv-edge);border-radius:16px;background:var(--sv-card-solid);color:var(--sv-ink);font:14px/1.7 var(--sv-serif)}
+html[data-sea-v2] .summary-editor header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+html[data-sea-v2] .summary-editor h2{font-size:16px;margin:0}
+html[data-sea-v2] .summary-editor::backdrop{background:#10233155;backdrop-filter:blur(6px)}
+html[data-sea-v2] .summary-editor textarea{min-height:200px}
+html[data-sea-v2] .sea-feature[data-nested=true]{padding:0}
+html[data-sea-v2][data-device=phone] [data-feature=summary] .summary-fold{border-radius:16px}
+html[data-sea-v2] [data-feature=summary] .summary-record-text{overflow-wrap:anywhere}

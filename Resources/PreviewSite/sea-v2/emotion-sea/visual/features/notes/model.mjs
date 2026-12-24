@@ -1,0 +1,2 @@
+export function createNotes(){return{items:[],query:'',filter:'all',sort:'new',editor:null,pending:null,version:1};}
+export function notesList(state){const needle=state.query.trim().toLowerCase(),rows=state.items.filter(n=>(n.text+' '+n.at).toLowerCase().includes(needle)&&(state.filter!=='links'||/https?:\/\/|www\./i.test(n.text))).sort((a,b)=>b.at.localeCompare(a.at));return state.sort==='old'?rows.reverse():rows;}

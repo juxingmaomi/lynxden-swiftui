@@ -1,0 +1,31 @@
+html[data-sea-v2] .sea-send-status{margin:5px 0 10px;padding:10px 13px;border:1px solid var(--sv-glass-edge);border-left:2.5px solid var(--sv-amber);border-radius:14px;background:var(--sv-glass-bg-panel);box-shadow:var(--sv-glass-shadow);font:12.5px/1.6 var(--sv-serif);color:var(--sv-ink);text-shadow:var(--sv-halo);max-height:min(28dvh,220px);overflow:auto;pointer-events:auto}
+html[data-sea-v2] .sea-send-status p{margin:0 0 7px}
+html[data-sea-v2] .sea-send-actions{display:flex;flex-wrap:wrap;gap:7px}
+html[data-sea-v2] .sea-send-actions button{border:1px solid var(--sv-amber-edge);border-radius:999px;padding:5px 12px;background:var(--sv-amber-soft);color:var(--sv-amber);font:12px/1.45 var(--sv-serif);cursor:pointer}
+html[data-sea-v2] .sea-attachment-menu label{display:flex;flex-direction:column;gap:6px;margin:12px 0;font:12px/1.6 var(--sv-sans)}
+html[data-sea-v2] .sea-attachment-menu select{border:1px solid var(--sv-hair);border-radius:12px;padding:7px;background:var(--sv-card);color:var(--sv-ink);font:13px var(--sv-sans)}
+html[data-sea-v2] .sea-generation-card{padding:10px 14px;margin:8px;border:1px solid var(--sv-edge);border-radius:16px;background:var(--sv-card);color:var(--sv-soft);font:12px/1.7 var(--sv-sans)}
+html[data-sea-v2] .sea-generation-card pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.7 var(--sv-serif)}
+html[data-sea-v2] .sea-generation-card .sea-generation-tool[data-tool-state=failed]{color:#c56860}
+html[data-sea-v2] .sea-generation-card .sea-generation-tool[data-tool-state=running]{color:var(--sv-amber)}
+html[data-sea-v2] .sea-composer-menu{position:fixed;z-index:92;width:210px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;padding:7px;border:1px solid var(--sv-glass-edge);border-radius:16px;background:var(--sv-card-solid);box-shadow:var(--sv-glass-shadow)}
+html[data-sea-v2] .sea-composer-menu button{display:block;width:100%;text-align:left;padding:9px 12px;border:0;border-radius:10px;background:transparent;color:var(--sv-ink);font:13px/1.6 var(--sv-serif)}
+html[data-sea-v2] .sea-composer-menu button:hover{background:var(--sv-amber-soft)}
+html[data-sea-v2] .sea-composer-menu .sea-composer-routine{color:var(--sv-amber)}
+html[data-sea-v2] .sea-composer-simulation{border-top:.5px solid var(--sv-hair);margin:3px 5px 0;padding:5px 7px 0;font:11px/1.5 var(--sv-serif);color:var(--sv-soft)}
+html[data-sea-v2] .sea-composer-simulation summary{cursor:pointer}
+html[data-sea-v2] .sea-composer{flex-shrink:0}
+html[data-sea-v2] .sea-composer textarea{max-height:180px;overflow-y:auto;resize:none}
+html[data-sea-v2] .sea-composer .composer-symbols{display:none;align-items:center;justify-content:center;gap:6px;flex-wrap:nowrap;margin-top:6px;pointer-events:auto}
+html[data-sea-v2][data-device="phone"] .sea-composer.is-input-open .composer-symbols,
+html[data-sea-v2][data-device="phone"] .sea-composer:has(#input:focus) .composer-symbols,
+html[data-sea-v2][data-device="phone"][data-keyboard="true"] .sea-composer .composer-symbols{display:flex}
+html[data-sea-v2] .sea-composer .composer-symbol{flex:0 0 auto;min-width:36px;height:28px;padding:0 11px;display:grid;place-items:center;border-radius:999px;border:1px solid var(--sv-edge);background:var(--sv-card);color:var(--sv-soft);font:13px/1 var(--sv-serif);touch-action:manipulation;transition:color 140ms ease,border-color 140ms ease,background-color 140ms ease}
+html[data-sea-v2] .sea-composer .composer-symbol:hover,html[data-sea-v2] .sea-composer .composer-symbol:active{color:var(--sv-amber);border-color:var(--sv-amber-edge);background:var(--sv-amber-soft)}
+html[data-sea-v2][data-device="desktop"] .sea-composer .composer-symbols{display:none !important}
+html[data-sea-v2] .sea-composer .sea-send-button.is-stopping{border-color:var(--sv-amber-edge);background:var(--sv-amber-soft);color:var(--sv-amber)}
+html[data-sea-v2] .sea-composer .sea-send-button.is-stopping svg{width:15px;height:15px;transform:none !important}
+html[data-sea-v2] .sea-live-status{font:12px/1.6 var(--sv-sans);color:var(--sv-soft);margin:0 0 6px}
+html[data-sea-v2] .sea-live-reply pre.bubble{white-space:pre-wrap;overflow-wrap:anywhere}
+html[data-sea-v2] .sea-edit-drafts{border-top:1px solid var(--sv-amber-edge);padding-top:10px}
+html[data-sea-v2] .sea-edit-drafts::before{content:'消息已变化 · 旧编辑草稿';font:12px/1.6 var(--sv-sans);color:var(--sv-amber)}

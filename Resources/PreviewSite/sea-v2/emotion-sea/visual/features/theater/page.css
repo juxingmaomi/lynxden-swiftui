@@ -1,0 +1,21 @@
+html[data-sea-v2] .sea-feature[data-feature=theater]{padding:18px;font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+html[data-sea-v2] .th-menu{border:1px solid var(--sv-edge);border-radius:20px;overflow:hidden;background:rgba(255,254,251,.36)}
+html[data-sea-v2] .sea-feature[data-feature=theater] .th-menu-row{display:block;width:100%;min-height:50px;padding:12px 18px;border:0;border-radius:0;background:transparent;font-size:16px;line-height:1.55;font-family:inherit;text-align:left}
+html[data-sea-v2] .th-menu-row+.th-menu-row{border-top:1px solid var(--sv-hair)!important}
+html[data-sea-v2] .th-menu-row i{float:right;font:20px/1.2 system-ui;color:var(--sv-faint)}
+html[data-sea-v2] .th-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:16px;border-bottom:1px solid var(--sv-hair);padding-bottom:8px}
+html[data-sea-v2] .th-tabs button[aria-pressed=true]{background:var(--sv-amber-soft);color:var(--sv-amber)}
+html[data-sea-v2] .th-note,html[data-sea-v2] .th-status{font-size:12px;line-height:1.7;color:var(--sv-soft);margin:16px 0}
+html[data-sea-v2] .th-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+html[data-sea-v2] .th-episode,html[data-sea-v2] .th-prompt,html[data-sea-v2] .th-log,html[data-sea-v2] .th-rules,html[data-sea-v2] .th-backup{border:1px solid var(--sv-edge);border-radius:18px;padding:14px 16px;margin:14px 0;background:var(--sv-card)}
+html[data-sea-v2] .th-episode summary,html[data-sea-v2] .th-prompt summary,html[data-sea-v2] .th-log summary{cursor:pointer;font-size:14px;font-weight:500}
+html[data-sea-v2] .th-story{white-space:pre-wrap;font:16px/1.8 var(--sv-serif)}
+html[data-sea-v2] .th-rules h3{font-size:14px;margin:0 0 12px}
+html[data-sea-v2] .th-backup pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 monospace}
+html[data-sea-v2] .sea-feature[data-feature=theater] .th-primary{background:var(--sv-amber-soft);color:var(--sv-amber)}
+html[data-sea-v2][data-theme=harbor] .th-menu{background:rgba(14,28,44,.3)}
+
+html[data-sea-v2] .th-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 0;width:100%}
+html[data-sea-v2] .th-footer[hidden]{display:none}
+html[data-sea-v2] .th-footer>.sf-save{margin-left:auto}
+html[data-sea-v2] .th-footer .sf-actions{margin:0}

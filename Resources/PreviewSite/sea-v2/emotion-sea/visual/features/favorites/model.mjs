@@ -1,0 +1,2 @@
+export function createFavorites(){return{query:'',filter:'all',sort:'new',selected:null,items:[{id:'fav-visual',text:'灯塔为归来的小船留着一盏暖灯。',savedAt:'2026-12-20T00:30:00Z',createdAt:'2026-12-20T00:20:00Z',episodes:[{id:'episode-1',title:'窗边的午后（合成）',text:'阳光落在摊开的书页上，杯子里的茶还温着。',read:false}]}]};}
+export function favoriteRows(s){let rows=s.items.filter(x=>(x.text+' '+x.savedAt).includes(s.query.trim())&&(s.filter==='all'||x.episodes.length&&(s.filter==='episodes'||x.episodes.some(e=>!e.read))));return s.sort==='old'?rows.reverse():rows;}

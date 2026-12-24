@@ -1,0 +1,17 @@
+.lynxden-offline-badge {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 7px);
+  right: 12px;
+  z-index: 1000;
+  padding: 4px 9px;
+  border: 1px solid rgba(140, 170, 184, .3);
+  border-radius: 12px;
+  background: rgba(238, 247, 249, .78);
+  color: #42646e;
+  font: 11px -apple-system, sans-serif;
+  pointer-events: none;
+}
+html[data-theme="harbor"] .lynxden-offline-badge {
+  color: #d4e8ef;
+  background: rgba(25, 49, 64, .78);
+}
