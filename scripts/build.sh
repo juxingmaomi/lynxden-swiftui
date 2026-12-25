@@ -35,8 +35,8 @@ from pathlib import Path
 app = Path(sys.argv[1])
 info = plistlib.loads((app / 'Info.plist').read_bytes())
 assert info['CFBundleIdentifier'] == 'dev.weiwei.lynxdenprobe'
-assert info['CFBundleVersion'] == '2', 'Incorrect generated build number'
-assert info['CFBundleShortVersionString'] == '0.2.0', 'Incorrect generated version'
+assert info['CFBundleVersion'] == '3', 'Incorrect generated build number'
+assert info['CFBundleShortVersionString'] == '0.2.1', 'Incorrect generated version'
 assert (app / 'PreviewSite/preview/app.mjs').is_file(), 'Missing offline preview'
 print('Built offline app metadata and resource entry verified.')
 PY

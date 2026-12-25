@@ -9,13 +9,14 @@ struct PreviewWebView: UIViewRepresentable {
     func makeUIView(context: Context) -> WKWebView {
         let configuration = WKWebViewConfiguration()
         configuration.websiteDataStore = .nonPersistent()
-        let webView = WKWebView(frame: .zero, configuration: configuration)
+        let webView = PreviewKeyboardWebView(frame: .zero, configuration: configuration)
         webView.navigationDelegate = context.coordinator
         webView.isOpaque = false
         webView.backgroundColor = .systemBackground
         webView.scrollView.contentInsetAdjustmentBehavior = .never
         webView.scrollView.bounces = false
         webView.allowsBackForwardNavigationGestures = false
+        WebFormKeyboard.hideAccessoryBar(in: webView)
         webView.load(URLRequest(url: url))
         return webView
     }
@@ -29,6 +30,10 @@ struct PreviewWebView: UIViewRepresentable {
     final class Coordinator: NSObject, WKNavigationDelegate {
         var origin: URL
         init(origin: URL) { self.origin = origin }
+
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            WebFormKeyboard.hideAccessoryBar(in: webView)
+        }
 
         func webView(_ webView: WKWebView,
                      decidePolicyFor navigationAction: WKNavigationAction,
