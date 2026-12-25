@@ -28,6 +28,18 @@ xcodebuild \
   }
 
 device_app=build/device/Build/Products/Release-iphoneos/LynxDenProbe.app
+python3 - "$device_app" <<'PY'
+import plistlib
+import sys
+from pathlib import Path
+app = Path(sys.argv[1])
+info = plistlib.loads((app / 'Info.plist').read_bytes())
+assert info['CFBundleIdentifier'] == 'dev.weiwei.lynxdenprobe'
+assert info['CFBundleVersion'] == '2', 'Incorrect generated build number'
+assert info['CFBundleShortVersionString'] == '0.2.0', 'Incorrect generated version'
+assert (app / 'PreviewSite/preview/app.mjs').is_file(), 'Missing offline preview'
+print('Built offline app metadata and resource entry verified.')
+PY
 # Reserve a valid signature container for the local Linux signing tool.
 # This ad-hoc signature contains no developer credentials or provisioning profile.
 /usr/bin/codesign --force --sign - "$device_app"

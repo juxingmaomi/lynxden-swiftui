@@ -19,6 +19,8 @@ targets:
       path: Resources/Info.plist
       properties:
         CFBundleDisplayName: LynxDen 试验
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
         LSRequiresIPhoneOS: true
         LSApplicationCategoryType: public.app-category.social-networking
         UIApplicationSceneManifest:
